@@ -13,7 +13,7 @@ make run
 
 ## Usage
 
-Start on Today and follow the roadmap. Each lesson teaches one idea, with something to play, something to try, and a quick question. Examples can be saved as MIDI for Live.
+Press Start on Home each day. A session mixes a few new lessons with reviews, and each right answer pushes the next review further away. Lessons are grouped by artist. Examples can be saved as MIDI for Live.
 
 ```sh
 open build/Vocabuild.app

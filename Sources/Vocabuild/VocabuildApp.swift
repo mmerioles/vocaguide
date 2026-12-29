@@ -22,19 +22,25 @@ struct VocabuildApp: App {
 }
 
 struct RootView: View {
-  @AppStorage("page") private var page = "today"
+  @AppStorage("page") private var page = "home"
   @Environment(ProgressStore.self) private var store
   @Environment(Player.self) private var player
+  @State private var session: StudySession?
 
   private let sections = [
-    ("today", "Today", "sun.max"), ("roadmap", "Roadmap", "map"),
-    ("artists", "Artists", "music.mic"), ("chords", "Chords", "pianokeys"),
+    ("home", "Home", "house"), ("lessons", "Lessons", "rectangle.stack"),
+    ("chords", "Chords", "pianokeys"),
   ]
 
   private var selection: Binding<String?> {
     Binding(
-      get: { page.hasPrefix("lesson:") ? "roadmap" : page },
-      set: { if let section = $0 { open(section) } })
+      get: { page },
+      set: {
+        guard let section = $0 else { return }
+        player.stop()
+        session = nil
+        page = section
+      })
   }
 
   var body: some View {
@@ -58,20 +64,22 @@ struct RootView: View {
   }
 
   @ViewBuilder private var content: some View {
-    if page.hasPrefix("lesson:"), let lesson = lesson(String(page.dropFirst(7))) {
-      LessonView(lesson: lesson, open: open).id(lesson.id)
+    if let session {
+      SessionView(session: session) {
+        player.stop()
+        self.session = nil
+      }
     } else {
       switch page {
-      case "roadmap": RoadmapView(open: open)
-      case "artists": ArtistsView(open: open)
+      case "lessons": LessonsView(start: start)
       case "chords": ChordsView()
-      default: TodayView(open: open)
+      default: HomeView(start: start)
       }
     }
   }
 
-  private func open(_ destination: String) {
+  private func start(_ session: StudySession) {
     player.stop()
-    page = destination
+    self.session = session
   }
 }

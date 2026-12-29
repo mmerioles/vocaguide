@@ -4,7 +4,6 @@ import VocabuildCore
 struct TrackView: View {
   @Environment(ProgressStore.self) private var store
   @Environment(Player.self) private var player
-  @AppStorage("answerSounds") private var answerSounds = true
 
   private var doneCount: Int { allLessons.filter(store.progress.isDone).count }
 
@@ -21,14 +20,9 @@ struct TrackView: View {
       Text("Every lesson adds a piece. The faint notes are still to come.")
         .foregroundStyle(Theme.quiet)
       PianoRoll(
-        example: track, startedAt: isPlaying ? player.startedAt : nil, missing: trackNotes
-      )
-      .frame(height: 170)
-      HStack {
-        TrackButton()
-        Spacer()
-        Toggle("Answer sounds", isOn: $answerSounds).toggleStyle(.checkbox)
-      }
+        example: track, startedAt: isPlaying ? player.startedAt : nil, missing: trackNotes,
+        isCompact: true)
+      TrackButton()
     }
   }
 }

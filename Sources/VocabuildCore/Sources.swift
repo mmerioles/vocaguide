@@ -10,6 +10,7 @@ enum Links {
   static let roomStems = Source("部屋に照らされた光: official stems", "https://bit.ly/3W1ft3h")
   static let lyric = Source("リリックコンプレックス", "https://youtu.be/Uv-KsU9IuT0")
   static let lyricMIDI = Source("リリックコンプレックス: official MIDI", "http://bit.ly/3ZmWUrK")
+  static let rei = Source("レイのつぶやき", "https://vocadb.net/S/640216")
   static let nihoshikaPage = Source("にほしか on piapro", "https://piapro.jp/nihosika")
   static let hitoMania = Source("人マニア", "https://vocadb.net/S/520007")
   static let igaku = Source("イガク", "https://vocadb.net/S/588814")

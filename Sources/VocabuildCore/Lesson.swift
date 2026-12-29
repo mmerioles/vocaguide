@@ -66,6 +66,7 @@ public struct Question: Sendable {
 /// One idea, one thing to try, and one question.
 public struct Lesson: Identifiable, Sendable {
   public let id: String
+  public let deck: DeckID
   public let title: String
   public let idea: String
   public let exampleIDs: [String]
@@ -74,10 +75,12 @@ public struct Lesson: Identifiable, Sendable {
   public let question: Question
 
   init(
-    _ id: String, _ title: String, _ idea: String, examples: [String] = [], heard: Heard? = nil,
+    _ id: String, _ deck: DeckID, _ title: String, _ idea: String, examples: [String] = [],
+    heard: Heard? = nil,
     tryIt: Step, question: Question
   ) {
     self.id = id
+    self.deck = deck
     self.title = title
     self.idea = idea
     self.exampleIDs = examples

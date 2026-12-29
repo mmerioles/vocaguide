@@ -1,0 +1,161 @@
+import SwiftUI
+import VocabuildCore
+
+/// Laid out like Live's MIDI editor: one row for every half step, with drums in their own rows.
+struct PianoRoll: View {
+  let example: Example
+  let startedAt: Date?
+  /// Notes still to be earned, drawn faintly.
+  var missing: [Note] = []
+  /// Compact rolls show only the shape, without names.
+  var isCompact = false
+
+  private var row: Double { isCompact ? 4 : 12 }
+  private var gutter: Double { isCompact ? 0 : 34 }
+  private var chordLane: Double { isCompact || example.chords.isEmpty ? 0 : 20 }
+  private var allNotes: [Note] { example.notes + missing }
+  private var pitches: ClosedRange<Int>? {
+    let used = allNotes.filter { $0.part != .drums }.map(\.pitch)
+    guard let low = used.min(), let high = used.max() else { return nil }
+    return (low - 1)...(high + 1)
+  }
+  private var drumRows: [Int] {
+    Set(allNotes.filter { $0.part == .drums }.map(\.pitch)).sorted(by: >)
+  }
+  private var pitchHeight: Double { Double(pitches?.count ?? 0) * row }
+  private var drumTop: Double { chordLane + pitchHeight + (pitches == nil ? 0 : row / 2) }
+  private var height: Double {
+    drumRows.isEmpty ? chordLane + pitchHeight : drumTop + Double(drumRows.count) * row
+  }
+
+  var body: some View {
+    TimelineView(.animation(paused: startedAt == nil)) { timeline in
+      Canvas { context, size in
+        drawRows(in: context, size: size)
+        drawGrid(in: context, size: size)
+        drawChords(in: context, size: size)
+        for note in missing { draw(note, opacity: 0.12, in: context, size: size) }
+        for note in example.notes { draw(note, opacity: 1, in: context, size: size) }
+        if let startedAt {
+          let beats = timeline.date.timeIntervalSince(startedAt) * example.tempo / 60
+          let beat = beats.truncatingRemainder(dividingBy: example.beats)
+          context.fill(
+            Path(CGRect(x: x(beat, size), y: 0, width: 2, height: size.height)),
+            with: .color(Theme.text))
+        }
+      }
+    }
+    .frame(height: height)
+    .background(Theme.background, in: RoundedRectangle(cornerRadius: 6))
+    .clipShape(RoundedRectangle(cornerRadius: 6))
+    .accessibilityElement()
+    .accessibilityLabel("Notes for \(example.title). \(example.caption)")
+  }
+
+  private func x(_ beat: Double, _ size: CGSize) -> Double {
+    gutter + (size.width - gutter) * beat / example.beats
+  }
+
+  private func y(_ note: Note) -> Double? {
+    if note.part == .drums {
+      return drumRows.firstIndex(of: note.pitch).map { drumTop + Double($0) * row }
+    }
+    return pitches.map { chordLane + Double($0.upperBound - note.pitch) * row }
+  }
+
+  private func drawRows(in context: GraphicsContext, size: CGSize) {
+    let used = Set(allNotes.filter { $0.part != .drums }.map(\.pitch))
+    if let pitches {
+      for pitch in pitches {
+        let top = chordLane + Double(pitches.upperBound - pitch) * row
+        let isBlack = [1, 3, 6, 8, 10].contains(pitch % 12)
+        if isBlack {
+          context.fill(
+            Path(CGRect(x: gutter, y: top, width: size.width - gutter, height: row)),
+            with: .color(.black.opacity(0.22)))
+        }
+        if pitch % 12 == 0 {
+          context.fill(
+            Path(CGRect(x: 0, y: top + row, width: size.width, height: 0.5)),
+            with: .color(Theme.line))
+        }
+        guard !isCompact else { continue }
+        context.fill(
+          Path(CGRect(x: 0, y: top + 0.5, width: gutter - 3, height: row - 1)),
+          with: .color(isBlack ? Color(white: 0.2) : Color(white: 0.8)))
+        if used.contains(pitch) || pitch % 12 == 0 {
+          context.draw(
+            Text(liveNoteName(pitch)).font(.system(size: 9, weight: .medium))
+              .foregroundStyle(isBlack ? Color(white: 0.9) : Color(white: 0.1)),
+            at: CGPoint(x: gutter - 6, y: top + row / 2), anchor: .trailing)
+        }
+      }
+    }
+    guard !isCompact else { return }
+    for (index, pitch) in drumRows.enumerated() {
+      context.draw(
+        Text(drumName(pitch)).font(.system(size: 9)).foregroundStyle(Theme.quiet),
+        at: CGPoint(x: gutter - 6, y: drumTop + (Double(index) + 0.5) * row), anchor: .trailing)
+    }
+  }
+
+  private func drawGrid(in context: GraphicsContext, size: CGSize) {
+    for beat in 0..<Int(example.beats) {
+      context.fill(
+        Path(CGRect(x: x(Double(beat), size), y: 0, width: 1, height: size.height)),
+        with: .color(Theme.line.opacity(beat % 4 == 0 ? 1 : 0.45)))
+    }
+  }
+
+  /// Chords repeat until the example ends, because some examples play their loop twice.
+  private func drawChords(in context: GraphicsContext, size: CGSize) {
+    guard chordLane > 0 else { return }
+    var beat = 0.0
+    var index = 0
+    while beat < example.beats {
+      let chord = example.chords[index % example.chords.count]
+      let width = x(beat + chord.beats, size) - x(beat, size) - 6
+      let label = context.resolve(
+        Text(chord.name).font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.text))
+      let natural = label.measure(in: size)
+      let scale = min(1, width / natural.width)
+      context.draw(
+        label,
+        in: CGRect(
+          x: x(beat, size) + 4, y: (chordLane - natural.height * scale) / 2,
+          width: natural.width * scale, height: natural.height * scale))
+      beat += chord.beats
+      index += 1
+    }
+  }
+
+  private func draw(_ note: Note, opacity: Double, in context: GraphicsContext, size: CGSize) {
+    guard let top = y(note) else { return }
+    let left = x(note.beat, size)
+    let box = CGRect(
+      x: left + 1, y: top + 0.5, width: max(2, x(note.end, size) - left - 1.5), height: row - 1)
+    context.fill(
+      Path(roundedRect: box, cornerRadius: isCompact ? 1 : 2),
+      with: .color(Theme.color(for: note.part).opacity(opacity)))
+    guard !isCompact, note.part != .drums else { return }
+    // Short notes drop the octave, then shrink, so every note keeps its name.
+    let name = liveNoteName(note.pitch)
+    let short = String(name.dropLast())
+    for (text, points, margin) in [(name, 9.0, 3.0), (short, 9, 2), (short, 7, 0.5)] {
+      let label = context.resolve(
+        Text(text).font(.system(size: points, weight: .semibold)).foregroundStyle(Theme.background))
+      if label.measure(in: size).width + margin * 2 <= box.width {
+        context.draw(label, at: CGPoint(x: box.minX + margin, y: box.midY), anchor: .leading)
+        return
+      }
+    }
+  }
+
+  private func drumName(_ pitch: Int) -> String {
+    switch pitch {
+    case DrumPitch.kick: "Kick"
+    case DrumPitch.snare: "Snare"
+    default: "Hat"
+    }
+  }
+}

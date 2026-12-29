@@ -10,10 +10,7 @@ import Testing
     #expect(Set(lesson.question.options).count == 3, "\(lesson.id)")
     for id in lesson.exampleIDs { #expect(findExample(id) != nil, "\(lesson.id): \(id)") }
   }
-  for id in artists.flatMap(\.studyLessonIDs) + traits.map(\.lessonID) {
-    #expect(lesson(id) != nil, "\(id)")
-  }
-  for id in traits.compactMap(\.exampleID) { #expect(Examples.find(id) != nil, "\(id)") }
+  for deck in decks { #expect(deck.lessons.count >= 5, "\(deck.name)") }
 }
 
 @Test func everyClaimAboutAnArtistHasASource() {
@@ -91,21 +88,13 @@ import Testing
   #expect(liveNoteName(39) == "E♭1")
 }
 
-@Test func finishingALessonMovesToTheNextOne() {
-  var progress = LessonProgress()
-  let first = allLessons[0]
-  progress.finishedLessons.insert(first.id)
-  #expect(progress.isDone(first))
-  #expect(progress.nextLesson(in: allLessons)?.id == allLessons[1].id)
-}
-
 @Test func progressSurvivesSavingAndADamagedFileIsReported() throws {
   let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
   defer { try? FileManager.default.removeItem(at: folder) }
   let file = folder.appending(path: "progress.json")
   #expect(try loadProgress(from: file) == LessonProgress())
   var progress = LessonProgress()
-  progress.finishedLessons = ["night"]
+  progress.answer(allLessons[0], isRight: true, on: 5)
   try saveProgress(progress, to: file)
   #expect(try loadProgress(from: file) == progress)
   try Data("broken".utf8).write(to: file)

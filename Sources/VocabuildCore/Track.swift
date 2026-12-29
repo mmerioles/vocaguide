@@ -27,6 +27,8 @@ private let harmony: [[Int]] = [
 private let bassLine: Phrase = [
   (0, 1.4, 48), (2, 1.4, 41), (4, 1.4, 46), (6, 1.4, 39), (8, 1.4, 44), (10, 1.4, 38),
   (12, 1.4, 43), (14, 1.4, 48), (3.5, 0.4, 45), (11.5, 0.4, 42),
+  (1.5, 0.4, 48), (5.5, 0.4, 46), (7.5, 0.4, 39), (9.5, 0.4, 44), (13.5, 0.4, 43),
+  (15.5, 0.4, 43),
 ]
 private let melody: [Phrase] = [
   [(0, 0.5, 75), (0.5, 0.5, 74), (1, 0.75, 72)],
@@ -36,7 +38,7 @@ private let melody: [Phrase] = [
   [(8, 0.5, 72), (8.5, 0.5, 70), (9, 0.75, 72)],
   [(10, 0.5, 72), (10.5, 0.5, 74), (11, 0.75, 77)],
   [(12, 0.5, 75), (12.5, 0.5, 74), (13, 0.75, 71)],
-  [(14, 1.75, 72)],
+  [(14, 1.75, 72)], [(5.75, 0.25, 72)], [(15.75, 0.25, 74)],
 ]
 private let sparkle: Phrase = [
   (1.75, 0.25, 79), (3.75, 0.25, 80), (7.75, 0.25, 82), (9.75, 0.25, 84), (11.75, 0.25, 80),
@@ -58,6 +60,7 @@ let trackPieces: [TrackPiece] =
     drumPiece("the first hats", "xxxxxxxxxxxxxxxx", DrumPitch.hat),
     drumPiece("the last hats", "................xxxxxxxxxxxxxxxx", DrumPitch.hat),
     drumPiece("an offbeat kick", ".....x.......x.......x.......x..", DrumPitch.kick),
+    drumPiece("a last snare", "...............................x", DrumPitch.snare),
   ]
   + melody.map { piece("a melody phrase", .lead, $0) }
   + sparkle.map { piece("a high sparkle", .lead, velocity: 60, [$0]) }
@@ -84,7 +87,8 @@ public func chime(for lesson: Lesson) -> Example? {
   else { return nil }
   let ladder = [60, 63, 67, 70, 72, 74, 75, 79, 82, 84, 86]
   let isLast = index == stage.lessons.count - 1
-  let pitches = isLast ? [60, 67, 70, 74, 75, 79] : [ladder[index], ladder[index + 1]]
+  let rung = index * (ladder.count - 2) / max(1, stage.lessons.count - 1)
+  let pitches = isLast ? [60, 67, 70, 74, 75, 79] : [ladder[rung], ladder[rung + 1]]
   return example(
     "chime", "Chime", "", tempo: 120, bars: 1,
     notes: pitches.enumerated().map { step, pitch in

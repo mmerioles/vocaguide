@@ -7,7 +7,7 @@ import Testing
   var progress = LessonProgress()
   var count = 0
   for lesson in allLessons {
-    progress.finishedLessons.insert(lesson.id)
+    progress.answer(lesson, isRight: true, on: 1)
     let notes = track(for: progress).notes
     #expect(notes.count > count, "\(lesson.id)")
     #expect(notes.allSatisfy { $0.beat >= 0 && $0.end <= 16 })
