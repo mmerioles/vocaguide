@@ -1,56 +1,12 @@
-/// The chords of one song.
-public struct SongChords: Identifiable, Sendable {
-  public enum Trust: String, CaseIterable, Sendable {
-    case exact = "Exact"
-    case clear = "Clear"
-    case rough = "Rough"
-  }
-
-  public let id: String
-  public let title: String
-  public let note: String
-  public let tempo: Double
-  public let trust: Trust
-  public let evidence: Evidence
-  public let chords: [Chord]
-  public let loop: Example?
-
-  init(
-    id: String, title: String, note: String, tempo: Double, trust: Trust = .exact,
-    evidence: Evidence? = nil, chords: [Chord], loop: [Chord] = []
-  ) {
-    self.id = id
-    self.title = title
-    self.note = note
-    self.tempo = tempo
-    self.trust = trust
-    self.evidence = evidence ?? (trust == .exact ? .file : .measured)
-    self.chords = chords
-    let beats = loop.reduce(0) { $0 + $1.beats }
-    self.loop =
-      loop.isEmpty
-      ? nil
-      : VocaguideCore.example(
-        "\(id)-loop", "One pass through the chords", "The rhythm and voicings are this app's.",
-        tempo: tempo, bars: Int((beats / 4).rounded(.up)), chords: loop,
-        notes: comp(loop, hits: [(beat: 0, length: 3.9), (beat: 4, length: 3.9)]))
-  }
-
-  /// Every chord held for one bar, for saving as a single MIDI file.
-  public var example: Example {
-    VocaguideCore.example(
-      "\(id)-chords", title, note, tempo: tempo, bars: chords.count, chords: chords,
-      notes: comp(chords, hits: [(beat: 0, length: 3.8)]))
-  }
-}
-
 private func chord(_ name: String, _ bass: Int, _ keys: [Int], _ feeling: String) -> Chord {
   Chord(name, bass: bass, keys: keys, feeling: feeling)
 }
 
-let exactSongs = [
-  SongChords(
-    id: "heya", title: "部屋に照らされた光", note: "In C minor, as released.", tempo: 110,
+/// Every distinct voicing in the MIDI にほしか released, checked note by note against the files.
+let exactNihoshikaSongs = [
+  Song(
+    id: "heya", artist: .nihoshika, url: "https://vocadb.net/S/456856", title: "部屋に照らされた光",
+    note: "In C minor, as released.", tempo: 110,
     chords: [
       chord("Fm9", 41, [56, 60, 63, 67], "Opens the loop"),
       chord("G7(♯9♭13)", 43, [55, 59, 63, 65, 70], "The tense one"),
@@ -63,8 +19,9 @@ let exactSongs = [
       chord("A♭maj9", 44, [58, 60, 63, 67], "Replaces Fm9 for a moment"),
       chord("F♯dim7", 42, [57, 60, 63, 66], "Slides down into Fm9"),
     ]),
-  SongChords(
-    id: "lyric", title: "リリックコンプレックス", note: "In C minor, as released.", tempo: 161,
+  Song(
+    id: "lyric", artist: .nihoshika, url: "https://vocadb.net/S/486158", title: "リリックコンプレックス",
+    note: "In C minor, as released.", tempo: 161,
     chords: [
       chord("Cm9", 36, [58, 62, 63, 67], "Starts the main loop"),
       chord("E♭7", 39, [58, 61, 63, 67], "Points at A♭"),
@@ -87,8 +44,8 @@ let exactSongs = [
       chord("B♭9(♯11)", 34, [56, 60, 64], "Bright and odd"),
       chord("E♭add9", 39, [55, 58, 65], "A clear, open landing"),
     ]),
-  SongChords(
-    id: "rei", title: "レイのつぶやき",
+  Song(
+    id: "rei", artist: .nihoshika, url: "https://vocadb.net/S/640216", title: "レイのつぶやき",
     note: "Moved to C minor. To play along with the song, go up a half step.", tempo: 123,
     chords: [
       chord("Cm7", 36, [48, 63, 67, 70], "Home, plain"),
@@ -106,5 +63,3 @@ let exactSongs = [
       chord("E♭m9", 51, [61, 65, 66, 70], "The surprise ending"),
     ]),
 ]
-
-public let nihoshikaSongs = exactSongs + surveyedSongs

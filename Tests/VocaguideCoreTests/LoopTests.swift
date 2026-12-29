@@ -2,6 +2,8 @@ import Testing
 
 @testable import VocaguideCore
 
+private let allSongs = Artist.allCases.flatMap(\.songs)
+
 private let letters = ["C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11]
 private let qualities: [String: Set<Int>] = [
   "": [0, 4, 7], "m": [0, 3, 7], "aug": [0, 4, 8], "6": [0, 4, 7, 9], "add9": [0, 2, 4, 7],
@@ -24,7 +26,7 @@ private func root(_ name: Substring) -> (pitch: Int, rest: Substring)? {
 
 @Test func everyLoopChordIsSpelledTheWayItIsNamed() throws {
   let inLoops = loops.flatMap(\.example.chords)
-  let inSongs = nihoshikaSongs.flatMap { $0.chords + ($0.loop?.chords ?? []) }
+  let inSongs = allSongs.flatMap { $0.chords + $0.sections.flatMap(\.chords) }
   let inLessons = conceptExamples.flatMap(\.chords)
   for chord in Chords.palette + inLoops + inSongs + inLessons {
     let name = chord.name.replacing(" augmented", with: "aug").replacing(" (open)", with: "")
@@ -51,11 +53,23 @@ private func root(_ name: Substring) -> (pitch: Int, rest: Substring)? {
   for mood in Mood.allCases { #expect(loops.contains { $0.mood == mood }) }
 }
 
-@Test func songChordsAreDistinctAndExportOnePerBar() {
-  for song in nihoshikaSongs {
-    #expect(Set(song.chords.map(\.id)).count == song.chords.count)
-    if let loop = song.loop { #expect(loop.notes.allSatisfy { $0.end <= loop.beats }) }
+@Test func songsAreCompleteAndExportOneChordPerBar() {
+  #expect(Set(allSongs.map(\.id)).count == allSongs.count)
+  #expect(Set(allSongs.flatMap(\.sections).map(\.id)).count == allSongs.flatMap(\.sections).count)
+  for song in allSongs {
+    #expect(song.url.hasPrefix("https://"), "\(song.title)")
+    #expect(!song.chords.isEmpty, "\(song.title)")
+    #expect(Set(song.chords.map(\.id)).count == song.chords.count, "\(song.title)")
     #expect(song.example.beats == Double(song.chords.count * 4))
     #expect(song.example.notes.allSatisfy { $0.end <= song.example.beats })
+    for section in song.sections {
+      #expect(section.chords.reduce(0) { $0 + $1.beats } == section.beats, "\(section.id)")
+      #expect(section.notes.allSatisfy { $0.end <= section.beats + 0.001 }, "\(section.id)")
+    }
   }
+}
+
+@Test func artistLoopsAndGeneralLoopsCoverEverything() {
+  let shown = Artist.allCases.flatMap(\.loops) + loops.filter { Mood.general.contains($0.mood) }
+  #expect(Set(shown.map(\.id)) == Set(loops.map(\.id)))
 }

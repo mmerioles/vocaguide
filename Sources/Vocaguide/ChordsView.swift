@@ -3,125 +3,121 @@ import VocaguideCore
 
 struct ChordsView: View {
   @Environment(Player.self) private var player
-  @AppStorage("chordsTab") private var tab = "songs"
-  @AppStorage("loopMood") private var mood = Mood.nihoshika
-  @AppStorage("chordSong") private var songID = "heya"
-  @State private var problem: String?
+  @AppStorage("chordsTab") private var tab = Artist.nihoshika.rawValue
 
   var body: some View {
     Page(title: "Chords", subtitle: "Click any chord to hear it.") {
       Picker("Show", selection: $tab) {
-        Text("にほしか songs").tag("songs")
-        Text("Loops").tag("loops")
-        Text("Your key").tag("palette")
+        ForEach(Artist.allCases) { Text($0.rawValue).tag($0.rawValue) }
+        Text("General").tag("General")
       }
       .pickerStyle(.segmented)
       .labelsHidden()
       .onChange(of: tab) { player.stop() }
-      switch tab {
-      case "loops": loopSection
-      case "palette": palette
-      default: songSection
+      if let artist = Artist(rawValue: tab) {
+        ArtistChords(artist: artist).id(artist)
+      } else {
+        general
       }
     }
   }
 
-  @ViewBuilder private var palette: some View {
-    Text("Chords for C minor and E♭ major. Middle C is C3, as in Live.")
-      .foregroundStyle(Theme.quiet)
-    grid(Chords.palette)
-  }
-
-  @ViewBuilder private var loopSection: some View {
-    Picker("Mood", selection: $mood) {
-      ForEach(Mood.allCases) { Text($0.rawValue).tag($0) }
+  @ViewBuilder private var general: some View {
+    ForEach(Mood.general) { mood in
+      LoopList(title: mood.rawValue, loops: loops.filter { $0.mood == mood })
     }
-    .pickerStyle(.segmented)
-    .labelsHidden()
-    .onChange(of: mood) { player.stop() }
+    Text("Every chord in your key").font(.title2.bold()).padding(.top, 12)
+    Text("For C minor and E♭ major. Middle C is C3, as in Live.").foregroundStyle(Theme.quiet)
+    ChordGrid(chords: Chords.palette)
+  }
+}
+
+private struct LoopList: View {
+  let title: String
+  let loops: [Loop]
+
+  var body: some View {
+    Text(title).font(.title2.bold()).padding(.top, 12)
     LazyVStack(spacing: 14) {
-      ForEach(loops.filter { $0.mood == mood }) {
-        ExampleView(example: $0.example, evidence: $0.evidence)
-      }
+      ForEach(loops) { ExampleView(example: $0.example, evidence: $0.evidence) }
     }
   }
+}
 
-  @ViewBuilder private var songSection: some View {
-    let index = nihoshikaSongs.firstIndex { $0.id == songID } ?? 0
-    let song = nihoshikaSongs[index]
+/// One artist's songs, a song at a time, then loops written in your key.
+private struct ArtistChords: View {
+  let artist: Artist
+  @Environment(Player.self) private var player
+  @AppStorage private var songID: String
+  @State private var problem: String?
+
+  init(artist: Artist) {
+    self.artist = artist
+    _songID = AppStorage(wrappedValue: "", "song-\(artist)")
+  }
+
+  var body: some View {
+    let songs = artist.songs
+    let index = songs.firstIndex { $0.id == songID } ?? 0
+    picker(songs, index: index)
+    details(songs[index])
+    LoopList(title: "Loops in your key", loops: artist.loops)
+  }
+
+  private func picker(_ songs: [Song], index: Int) -> some View {
     HStack {
-      Picker("Song", selection: $songID) {
-        ForEach(SongChords.Trust.allCases, id: \.self) { trust in
-          Section(trust.rawValue) {
-            ForEach(nihoshikaSongs.filter { $0.trust == trust }) { Text($0.title).tag($0.id) }
+      Picker("Song", selection: Binding(get: { songs[index].id }, set: { songID = $0 })) {
+        ForEach(Song.Trust.allCases, id: \.self) { trust in
+          let group = songs.filter { $0.trust == trust }
+          if !group.isEmpty {
+            Section(trust.rawValue) { ForEach(group) { Text($0.title).tag($0.id) } }
           }
         }
       }
       .labelsHidden()
       .frame(maxWidth: 360)
-      Button("Previous song", systemImage: "chevron.left") { move(to: index - 1) }
+      Button("Previous song", systemImage: "chevron.left") { songID = songs[index - 1].id }
         .disabled(index == 0)
-      Button("Next song", systemImage: "chevron.right") { move(to: index + 1) }
-        .disabled(index == nihoshikaSongs.count - 1)
+      Button("Next song", systemImage: "chevron.right") { songID = songs[index + 1].id }
+        .disabled(index == songs.count - 1)
       Spacer()
-      Text("\(index + 1) of \(nihoshikaSongs.count)").foregroundStyle(Theme.quiet).monospacedDigit()
+      Text("\(index + 1) of \(songs.count)").foregroundStyle(Theme.quiet).monospacedDigit()
     }
     .labelStyle(.iconOnly)
     .onChange(of: songID) { player.stop() }
+  }
+
+  @ViewBuilder private func details(_ song: Song) -> some View {
     VStack(alignment: .leading, spacing: 5) {
       Text(song.title).font(.title2.bold())
-      Text("\(song.trust.rawValue). \(meaning(of: song.trust))")
+      Text("\(song.trust.rawValue). \(meaning(of: song))")
       Text(song.note).foregroundStyle(Theme.quiet)
-      EvidenceLabel(evidence: song.evidence)
+      HStack(spacing: 14) {
+        EvidenceLabel(evidence: song.evidence)
+        if let url = URL(string: song.url) {
+          Link("About the song", destination: url).font(.caption)
+        }
+      }
     }
-    if let loop = song.loop { ExampleView(example: loop) }
+    if !song.sections.isEmpty {
+      Text("The chords are from the song. The rhythm and voicings are this app's.")
+        .foregroundStyle(Theme.quiet)
+      ForEach(song.sections) { ExampleView(example: $0) }
+    }
     HStack {
       Text("\(song.chords.count) chords").font(.title3.bold())
       Spacer()
       SaveMIDIButton(title: "Save all as MIDI…", example: song.example, problem: $problem)
     }
     if let problem { Text(problem).foregroundStyle(Theme.warning) }
-    grid(song.chords)
+    ChordGrid(chords: song.chords)
   }
 
-  private func move(to index: Int) {
-    songID = nihoshikaSongs[index].id
-  }
-
-  private func meaning(of trust: SongChords.Trust) -> String {
-    switch trust {
-    case .exact: "These are the notes in the released MIDI."
-    case .clear: "Most bass notes should be right. Check the chord types by ear."
+  private func meaning(of song: Song) -> String {
+    switch song.trust {
+    case .exact: "Read from the released MIDI. Unusual chords get the closest simple name."
+    case .clear: "Most chords should be right. Check the small details by ear."
     case .rough: "A starting point only. Expect wrong chords."
     }
-  }
-
-  private func grid(_ chords: [Chord]) -> some View {
-    LazyVGrid(columns: [GridItem(.adaptive(minimum: 210), spacing: 12)], spacing: 12) {
-      ForEach(chords) { chord in chordButton(chord) }
-    }
-  }
-
-  private func chordButton(_ chord: Chord) -> some View {
-    let example = Examples.chord(chord)
-    let isPlaying = player.playingID == example.id
-    return Button {
-      player.toggle(example)
-    } label: {
-      VStack(alignment: .leading, spacing: 6) {
-        Text(chord.name).font(.title2.bold())
-        if !chord.feeling.isEmpty { Text(chord.feeling) }
-        Text(chord.keys.map(liveNoteName).joined(separator: " ")).foregroundStyle(Theme.quiet)
-        Text("Bass \(liveNoteName(chord.bass))").foregroundStyle(Theme.quiet)
-      }
-      .frame(maxWidth: .infinity, minHeight: 72, alignment: .topLeading)
-      .padding(14)
-      .background(Theme.panel, in: RoundedRectangle(cornerRadius: 10))
-      .overlay {
-        RoundedRectangle(cornerRadius: 10).stroke(Theme.accent, lineWidth: isPlaying ? 2 : 0)
-      }
-      .contentShape(Rectangle())
-    }
-    .buttonStyle(SoftPress())
   }
 }

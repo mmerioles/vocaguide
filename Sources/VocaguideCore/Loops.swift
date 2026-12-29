@@ -8,6 +8,30 @@ public enum Mood: String, CaseIterable, Identifiable, Sendable {
   case strange = "Strange"
 
   public var id: String { rawValue }
+
+  /// The moods that belong to no artist.
+  public static let general: [Mood] = [.dark, .bittersweet, .bright, .strange]
+}
+
+extension Artist {
+  public var loops: [Loop] {
+    let mood: Mood =
+      switch self {
+      case .nihoshika: .nihoshika
+      case .jamie: .jamie
+      case .haraguchi: .haraguchi
+      }
+    return VocaguideCore.loops.filter { $0.mood == mood }
+  }
+
+  /// Exact songs first, then the clearest readings.
+  public var songs: [Song] {
+    switch self {
+    case .nihoshika: exactNihoshikaSongs + readNihoshikaSongs
+    case .jamie: readJamieSongs
+    case .haraguchi: readHaraguchiSongs
+    }
+  }
 }
 
 public struct Loop: Identifiable, Sendable {
@@ -87,7 +111,6 @@ private let ebm9 = chord("E♭m9", 39, 58, 61, 65, 66)
 private let dHalf = chord("Dm7♭5", 38, 56, 60, 62, 65)
 private let d7Flat9 = chord("D7(♭9)", 38, 57, 60, 63, 66)
 private let dbMaj9 = chord("D♭maj9", 49, 56, 60, 63, 65)
-private let db7 = chord("D♭7", 49, 56, 59, 65)
 private let db9 = chord("D♭9", 49, 59, 63, 65)
 private let cOverD = chord("C/D", 50, 55, 60, 64)
 private let c7 = chord("C7", 48, 58, 64, 67)
@@ -202,9 +225,9 @@ private let jamieLoops = [
     [(ebMaj9, 4), (abMaj7, 4), (ebMaj9, 4), (abMaj7, 2), (abm7OverB, 2)]),
   loop(
     "rot", "The ROT chorus, in your key",
-    "ROT FOR CLOUT, from a listener's transcription, moved from D minor.",
-    .jamie, .listener, tempo: 172, .stabs,
-    [(fm7, 2), (db7, 2), (gm7, 2), (c7, 2), (fm7, 2), (db7, 2), (cm9, 2), (cm7, 2)]),
+    "ROT FOR CLOUT, read from the released stems and moved from D minor to C minor.",
+    .jamie, .measured, tempo: 172, .stabs,
+    [(abMaj7, 4), (db9, 4), (gm7, 4), (c7, 4), (fm9, 4), (db9, 4), (cm9, 8)]),
   loop(
     "falling-for-you", "Always moving",
     "I Wish That I Could Fall, from a listener's transcription, moved to E♭.",
@@ -230,7 +253,7 @@ private let haraguchiLoops = [
   loop(
     "hitomania", "Four strange steps",
     "人マニア, bars 11 and 12 of the released MIDI, in its own key. No chord feels like home.",
-    .haraguchi, .file, tempo: 152, .stabs,
+    .haraguchi, .file, tempo: 150, .stabs,
     [
       (chord("F♯9sus4", 42, 61, 68, 76, 83), 2), (chord("G9/D", 50, 67, 71, 77, 81), 2),
       (chord("Adim7", 45, 66, 72, 75, 78), 2), (chord("E♭aug/D", 38, 63, 67, 71), 2),

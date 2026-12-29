@@ -25,7 +25,7 @@ struct ExampleView: View {
       HStack(alignment: .top) {
         VStack(alignment: .leading, spacing: 4) {
           Text(example.title).font(.headline)
-          Text(example.caption).foregroundStyle(Theme.quiet)
+          if !example.caption.isEmpty { Text(example.caption).foregroundStyle(Theme.quiet) }
           if let evidence { EvidenceLabel(evidence: evidence) }
         }
         Spacer()

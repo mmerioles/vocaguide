@@ -32,14 +32,36 @@ Nobody listened to the songs to write this. Audio was measured, never heard. Art
 - Lyrics often deal with anxiety and self-blame, and a few songs touch on suicidal thoughts.
 - Files: MIDI <https://bit.ly/3BJEVmn>, stems <https://bit.ly/3W1ft3h>, リリック MIDI <http://bit.ly/3ZmWUrK>, レイトネス instrumental and drums <https://drive.google.com/drive/folders/1HxspG19eQUHT7yhCUKoVdqtCy8oWDYUd>. The レイのつぶやき readme forbids commercial use and redistribution.
 
-### Estimated chords
+### Chord catalog
 
-- 31 songs were estimated from official instrumentals: four whole songs, the rest 30-second store previews. (measured)
-- Method: constant-Q spectrum, overtones removed by non-negative least squares, then chord templates with a separate bass score.
-- Checked against the three MIDI songs, each left out of tuning in turn. Bass note right: 95%, 80%, 72%. Major, minor or dominant also right: 82%, 73%, 36%. The last is レイのつぶやき.
-- "Clear" and "rough" come from the average gap between the best and second-best root. With only three songs to check, the cut-off is a judgement.
-- アガリ症 uses a listener's chart, <https://music-chord.com/songs/アガリ症-にほしか/>. The estimate found most of the same roots.
-- Averaging repeats of a loop made results worse and was dropped.
+Each song in the Chords page has a trust label and a note on its source.
+
+- **Exact:** chord names read from released MIDI. A separate script compared every loop with the files.
+- **Clear:** read from released stems, from MIDI with some roots taken from audio, or from two sources that agree.
+- **Rough:** one estimate from a full mix or a 30-second official preview.
+
+Method: the bass note is tracked on every half beat, chord tones come from spectral peaks with overtones removed, and two readings are compared. Each song was then corrected by hand against its repeats. Nobody checked the results by ear.
+
+How often the program alone was right on strong beats, against released MIDI by にほしか:
+
+| Input | Root | Chord type |
+| --- | --- | --- |
+| Separate stems, 2 songs | 88 to 96% | 81 to 95% |
+| Full instrumental, 2 songs | 68 to 89% | 61 to 79% |
+| 30-second preview, 3 songs | 93%, 77%, 17% | 89%, 60%, 17% |
+
+On five 原口沙輔 songs with released MIDI it got only 40 to 66% of the roots, so their rough songs are doubtful.
+
+Sources:
+
+- Jamie Paige's stems: <https://jamies.page/stems>
+- FLAVOR FOLEY's stems, for songs Jamie Paige wrote with Vane Lily and rice: <https://flavorfoley.com/stems>
+- 原口沙輔's MIDI and instrumentals: Dropbox folders linked from their official video descriptions
+- にほしか's instrumentals: linked from official video descriptions
+- アガリ症 chart: <https://music-chord.com/songs/アガリ症-にほしか/>
+- イガク and 人マニア charts: <https://www.ufret.jp/song.php?data=158270>, <https://www.ufret.jp/song.php?data=179539>
+
+No audio, MIDI or lyrics from the artists are in this repository.
 
 ## 原口沙輔 (Haraguchi Sasuke)
 
@@ -66,7 +88,7 @@ Nobody listened to the songs to write this. Audio was measured, never heard. Art
 
 - **Keys from 30-second previews.** Usually wrong when checked against Jamie Paige's own labels.
 - **"にほしか mixes major and minor thirds."** No more than chance.
-- **レイトネス chords.** Every measured root was uncertain. It is an ear exercise instead.
+- **Three にほしか songs.** 生気地なし, なんで食べちゃったんだろ and 最期で最後 gave no steady reading from a short preview.
 - **レイのつぶやき vocal glides.** The audio did not line up with the MIDI.
 - **虚無さん** is not by にほしか.
 - **Live's device folder as proof of edition.** It lists Suite devices too. Drift, Analog, Simpler, Drum Rack, EQ Eight, Saturator, Overdrive, Reverb, Delay, Chorus-Ensemble, Glue Compressor and Utility are proven by an existing Set.

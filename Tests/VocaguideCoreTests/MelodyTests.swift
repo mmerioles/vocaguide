@@ -3,7 +3,8 @@ import Testing
 @testable import VocaguideCore
 
 private let progressions =
-  (loops.map(\.example) + Examples.all + conceptExamples + nihoshikaSongs.compactMap(\.loop))
+  (loops.map(\.example) + Examples.all + conceptExamples
+  + Artist.allCases.flatMap(\.songs).flatMap(\.sections))
   .filter { !$0.chords.isEmpty }
 
 @Test func everyProgressionCanHaveAMelody() {
