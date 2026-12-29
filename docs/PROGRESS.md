@@ -4,9 +4,12 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 
 ## Now
 
-- Nothing in progress.
+- Claude is generating private song parts for SongNotes.swift. Only heya, lyric and rei were available for にほしか. The other 29 songs passed section length and note bounds checks across 88 chart sections only.
+- The temporary checker rejects four verified MIDI starts on its 1/12-beat grid. Regenerating from part1.py can undo the corrections. The checked copy is in ~/Library/Application Support/com.mmerioles.vocaguide/review/checked.json.
 
 ## Next
+
+- Compare the remaining にほしか parts as they become available, then recheck the three corrected entries after installation.
 
 - Adjust lessons after the first few are tried in Live and Synthesizer V.
 
@@ -17,6 +20,8 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 - Are Vocoder, Corpus and Drum Buss available in this copy of Live?
 
 ## Done
+
+- Corrected 147 note events including three omitted bass notes in the private parts and songs.json, keeping study octaves. Compared all 3,210 notes in 11 sections with local MIDI and read back Swift exports within half an export tick. All 32 tests and lint passed.
 
 - Research on the three artists: `docs/RESEARCH.md`.
 - App with 51 one-idea lessons in 4 decks, studied in daily sessions with spaced reviews: `make test` passes, `make lint` is clean, a session with a missed card was run in a test copy.
