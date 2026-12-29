@@ -4,18 +4,24 @@ import VocaguideCore
 struct ExampleView: View {
   let original: Example
   let evidence: Evidence?
+  /// Songs only ever play their own melody. Loops can have one written by this app.
+  let canWriteMelody: Bool
   @Environment(Player.self) private var player
   @State private var problem: String?
   @State private var showsMelody: Bool
 
-  init(example: Example, evidence: Evidence? = nil) {
+  init(example: Example, evidence: Evidence? = nil, canWriteMelody: Bool = true) {
     original = example
     self.evidence = evidence
+    self.canWriteMelody = canWriteMelody
     _showsMelody = State(initialValue: example.hasMelody)
   }
 
   private var example: Example {
-    original.chords.isEmpty ? original : original.melody(showsMelody)
+    canToggleMelody ? original.melody(showsMelody) : original
+  }
+  private var canToggleMelody: Bool {
+    !original.chords.isEmpty && (original.hasMelody || canWriteMelody)
   }
   private var isPlaying: Bool { player.playingID == example.id }
 
@@ -41,7 +47,7 @@ struct ExampleView: View {
         }
         .buttonStyle(.borderedProminent)
         Toggle("Loop", isOn: $player.isLooping).toggleStyle(.checkbox).disabled(isPlaying)
-        if !original.chords.isEmpty {
+        if canToggleMelody {
           Toggle("Melody", isOn: $showsMelody).toggleStyle(.checkbox)
             .help(
               original.hasMelody ? "Turn the melody on or off" : "Add a melody written by this app"

@@ -48,6 +48,7 @@ private struct LoopList: View {
 private struct ArtistChords: View {
   let artist: Artist
   @Environment(Player.self) private var player
+  @Environment(SongBook.self) private var book
   @AppStorage private var songID: String
   @State private var problem: String?
 
@@ -60,7 +61,9 @@ private struct ArtistChords: View {
     let songs = artist.songs
     let index = songs.firstIndex { $0.id == songID } ?? 0
     picker(songs, index: index)
-    details(songs[index])
+    let song = songs[index]
+    let real = book.notes[song.id]
+    details(real.map(song.playing) ?? song, real: real)
     LoopList(title: "Loops in your key", loops: artist.loops)
   }
 
@@ -87,7 +90,7 @@ private struct ArtistChords: View {
     .onChange(of: songID) { player.stop() }
   }
 
-  @ViewBuilder private func details(_ song: Song) -> some View {
+  @ViewBuilder private func details(_ song: Song, real: SongNotes?) -> some View {
     VStack(alignment: .leading, spacing: 5) {
       Text(song.title).font(.title2.bold())
       Text("\(song.trust.rawValue). \(meaning(of: song))")
@@ -100,9 +103,13 @@ private struct ArtistChords: View {
       }
     }
     if !song.sections.isEmpty {
-      Text("The chords are from the song. The rhythm and voicings are this app's.")
-        .foregroundStyle(Theme.quiet)
-      ForEach(song.sections) { ExampleView(example: $0) }
+      Text(
+        real.map(describe)
+          ?? "The chords are from the song. The rhythm and voicings are this app's."
+      )
+      .foregroundStyle(Theme.quiet)
+      if let missing = book.problem { Text(missing).foregroundStyle(Theme.warning) }
+      ForEach(song.sections) { ExampleView(example: $0, canWriteMelody: false) }
     }
     HStack {
       Text("\(song.chords.count) chords").font(.title3.bold())
@@ -113,6 +120,31 @@ private struct ArtistChords: View {
     ChordGrid(chords: song.chords)
   }
 
+  /// Says where each part came from, so an estimate is never mistaken for the real thing.
+  private func describe(_ real: SongNotes) -> String {
+    let parts = [("chords", real.chords), ("bass", real.bass), ("melody", real.melody)]
+    let sources: [(SongNotes.Origin, String)] = [
+      (.midi, "from the released MIDI"),
+      (.projectFile, "from the released Synth V project"),
+      (.stem, "measured from the released stems, so expect small slips"),
+      (.estimate, "estimated from the recording, so check by ear"),
+      (.none, "missing, because it could not be read reliably"),
+    ]
+    var sentences = sources.compactMap { origin, words -> String? in
+      let names = parts.filter { $0.1 == origin }.map(\.0)
+      guard !names.isEmpty else { return nil }
+      return "\(names.formatted(.list(type: .and)).capitalizedFirst): \(words)."
+    }
+    if real.chords == .estimate {
+      sentences.append("Only notes that fit the named chords were kept.")
+    }
+    if let confirmed = real.melodyConfirmed {
+      let share = confirmed.formatted(.percent.precision(.fractionLength(0)))
+      sentences.append("A second reading or a repeat confirmed \(share) of the melody.")
+    }
+    return sentences.joined(separator: " ")
+  }
+
   private func meaning(of song: Song) -> String {
     switch song.trust {
     case .exact: "Read from the released MIDI. Unusual chords get the closest simple name."
@@ -120,4 +152,8 @@ private struct ArtistChords: View {
     case .rough: "A starting point only. Expect wrong chords."
     }
   }
+}
+
+extension String {
+  fileprivate var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
 }

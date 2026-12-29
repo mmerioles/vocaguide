@@ -4,7 +4,7 @@ This snapshot compares Vocaguide with the [artist’s uploads](https://www.youtu
 
 ## Vocaguide
 
-The first three MIDI studies cover selected sections. The other 29 entries had chord charts at the time of review. Check the private song files for later transcriptions.
+The first three MIDI studies cover selected sections. The other 29 entries had chord charts at the time of review and now have private transcriptions too. 生気地なし, なんで食べちゃったんだろ and 最期で最後 were added after this review.
 
 | Song | YouTube reference | Study source |
 | --- | --- | --- |

@@ -69,6 +69,22 @@ public struct Song: Identifiable, Sendable {
     }
   }
 
+  init(
+    id: String, artist: Artist, title: String, url: String, note: String, tempo: Double,
+    trust: Trust, evidence: Evidence, chords: [Chord], sections: [Example]
+  ) {
+    self.id = id
+    self.artist = artist
+    self.title = title
+    self.url = url
+    self.note = note
+    self.tempo = tempo
+    self.trust = trust
+    self.evidence = evidence
+    self.chords = chords
+    self.sections = sections
+  }
+
   /// Every chord held for one bar, for saving as a single MIDI file.
   public var example: Example {
     VocaguideCore.example(

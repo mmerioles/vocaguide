@@ -5,12 +5,15 @@ import VocaguideCore
 struct VocaguideApp: App {
   @State private var store = ProgressStore(
     file: URL.applicationSupportDirectory.appending(path: "com.mmerioles.vocaguide/progress.json"))
+  @State private var book = SongBook(
+    file: URL.applicationSupportDirectory.appending(path: "com.mmerioles.vocaguide/songs.json"))
   @State private var player = Player()
 
   var body: some Scene {
     Window("Vocaguide", id: "main") {
       RootView()
         .environment(store)
+        .environment(book)
         .environment(player)
         .preferredColorScheme(.dark)
         .tint(Theme.accent)

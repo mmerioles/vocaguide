@@ -57,11 +57,23 @@ Sources:
 - Jamie Paige's stems: <https://jamies.page/stems>
 - FLAVOR FOLEY's stems, for songs Jamie Paige wrote with Vane Lily and rice: <https://flavorfoley.com/stems>
 - 原口沙輔's MIDI and instrumentals: Dropbox folders linked from their official video descriptions
-- にほしか's instrumentals: linked from official video descriptions
+- にほしか's instrumentals: linked from official video descriptions, and <https://piapro.jp>
 - アガリ症 chart: <https://music-chord.com/songs/アガリ症-にほしか/>
 - イガク and 人マニア charts: <https://www.ufret.jp/song.php?data=158270>, <https://www.ufret.jp/song.php?data=179539>
 
 No audio, MIDI or lyrics from the artists are in this repository.
+
+### Rhythm, bass and melody
+
+The app plays each song's own notes from `songs.json` in its Application Support folder. That file is a private study transcription. It is not in this repository, and without it the app shows plain chords.
+
+- Exact parts come from released MIDI and Synth V projects. The rest are read from stems, or from official instrumentals and 30-second previews.
+- にほしか's piapro instrumentals cover nine songs.
+- Voice, bass and other instruments are separated with [Demucs](https://github.com/adefossez/demucs). Sung notes are read with two sizes of [GAME](https://github.com/openvpi/GAME), and chords with [Basic Pitch](https://github.com/spotify/basic-pitch).
+- On three にほしか songs with released MIDI, notes found by all four readings were right 92 to 98% of the time, three of four 65 to 82%, and two of four 39 to 52%.
+- A separate pitch tracker compared 2,418 melody notes in 26 songs with the separated or released voice: 97.5% had the same note name. This cannot catch errors made by the separation itself.
+- In every section of the 32 にほしか songs read from audio, the written harmony fits the recording better than the same notes in any other key. Chord notes outside the named chord were dropped, so a wrong name also gives wrong notes.
+- Nobody checked these parts by ear.
 
 ## 原口沙輔 (Haraguchi Sasuke)
 
@@ -88,7 +100,6 @@ No audio, MIDI or lyrics from the artists are in this repository.
 
 - **Keys from 30-second previews.** Usually wrong when checked against Jamie Paige's own labels.
 - **"にほしか mixes major and minor thirds."** No more than chance.
-- **Three にほしか songs.** 生気地なし, なんで食べちゃったんだろ and 最期で最後 gave no steady reading from a short preview.
 - **レイのつぶやき vocal glides.** The audio did not line up with the MIDI.
 - **虚無さん** is not by にほしか.
 - **Live's device folder as proof of edition.** It lists Suite devices too. Drift, Analog, Simpler, Drum Rack, EQ Eight, Saturator, Overdrive, Reverb, Delay, Chorus-Ensemble, Glue Compressor and Utility are proven by an existing Set.

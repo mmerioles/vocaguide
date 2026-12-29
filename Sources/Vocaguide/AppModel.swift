@@ -31,6 +31,25 @@ final class ProgressStore {
   }
 }
 
+/// The transcribed notes kept on this Mac. Without the file, songs show their chord names only.
+@MainActor @Observable
+final class SongBook {
+  private(set) var notes: [String: SongNotes] = [:]
+  private(set) var problem: String?
+
+  init(file: URL) {
+    guard FileManager.default.fileExists(atPath: file.path) else {
+      problem = "The songs' own notes are not on this Mac, so only plain chords are shown."
+      return
+    }
+    do {
+      notes = try loadSongNotes(from: file)
+    } catch {
+      problem = "The songs' own notes could not be read. \(error.localizedDescription)"
+    }
+  }
+}
+
 @MainActor @Observable
 final class Player {
   private(set) var playingID: String?

@@ -4,15 +4,14 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 
 ## Now
 
-- Claude is generating private song parts for SongNotes.swift. Only heya, lyric and rei were available for にほしか. The other 29 songs passed section length and note bounds checks across 88 chart sections only.
-- The temporary checker rejects four verified MIDI starts on its 1/12-beat grid. Regenerating from part1.py can undo the corrections. The checked copy is in ~/Library/Application Support/com.mmerioles.vocaguide/review/checked.json.
+- Nothing in progress.
 
 ## Next
 
-- Check notes independently of chord names. Claude’s p6/keys2.py and p7/build.py filter pitches by chart, and p7 can insert an onset at a chord boundary.
+- Check chord notes independently of chord names. Songs read from full recordings only keep pitches that fit the chart. The chord hits that were added at chord changes without being heard are now removed.
 - Check alignment before comparing vocal and instrumental editions. Apple lists different durations for 罪悪感と矛盾な自我と共に, 現在心行形, 最近やな夢を見ます, 10,000, アンハッピーバースデイ, 最期で最後 and リリックコンプレックス.
 
-- Compare the remaining にほしか parts as they become available, then recheck the three corrected entries after installation.
+- Read the にほしか melodies again from full songs with vocals. Most now cover only a 30-second preview.
 
 - Adjust lessons after the first few are tried in Live and Synthesizer V.
 
@@ -35,5 +34,6 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 - Every finished lesson adds a piece to one growing track, with a soft chime that can be turned off.
 - Playback: one-shot, loop, switching and fast clicks checked with muted output.
 - 45 loops, each with an optional melody.
-- Chord catalog of 105 songs, section by section, on a Chords page with one tab per artist and one for general loops: a test checks each chord name against its notes, and a separate script compared the Exact songs with the released MIDI. Not checked by ear.
+- Real rhythm and bass for 107 of 108 songs and a real melody for 105, kept outside the repository: every song loads in a test, the three corrected MIDI songs are unchanged after installation, and the checks are in `docs/RESEARCH.md`. 囚囚がつかない and 常日頃から have no melody, and 幽艶 has chord names only. Not checked by ear.
+- Chord catalog of 108 songs, section by section, on a Chords page with one tab per artist and one for general loops: a test checks each chord name against its notes, and a separate script compared the Exact songs with the released MIDI. Not checked by ear.
 - MIDI export: all 11 examples open in an independent reader.
