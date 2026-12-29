@@ -140,13 +140,16 @@ struct PianoRoll: View {
     // Short notes drop the octave, then shrink, so every note keeps its name.
     let name = liveNoteName(note.pitch)
     let short = String(name.dropLast())
-    for (text, points, margin) in [(name, 9.0, 3.0), (short, 9, 2), (short, 7, 0.5)] {
+    for (text, margin) in [(name, 3.0), (short, 2), (short, 0.5)] {
       let label = context.resolve(
-        Text(text).font(.system(size: points, weight: .semibold)).foregroundStyle(Theme.background))
-      if label.measure(in: size).width + margin * 2 <= box.width {
-        context.draw(label, at: CGPoint(x: box.minX + margin, y: box.midY), anchor: .leading)
-        return
-      }
+        Text(text).font(.system(size: 9, weight: .semibold)).foregroundStyle(Theme.background))
+      let scale = min(1, (box.width - margin * 2) / label.measure(in: size).width)
+      guard scale == 1 || margin == 0.5 else { continue }
+      var scaled = context
+      scaled.translateBy(x: box.minX + margin, y: box.midY)
+      scaled.scaleBy(x: scale, y: scale)
+      scaled.draw(label, at: .zero, anchor: .leading)
+      return
     }
   }
 
