@@ -1,6 +1,6 @@
 import AVFoundation
 import Observation
-import VocabuildCore
+import VocaguideCore
 
 @MainActor @Observable
 final class ProgressStore {

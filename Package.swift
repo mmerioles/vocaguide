@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-  name: "Vocabuild",
+  name: "Vocaguide",
   platforms: [.macOS(.v14)],
   targets: [
-    .target(name: "VocabuildCore"),
-    .executableTarget(name: "Vocabuild", dependencies: ["VocabuildCore"]),
-    .testTarget(name: "VocabuildCoreTests", dependencies: ["VocabuildCore"]),
+    .target(name: "VocaguideCore"),
+    .executableTarget(name: "Vocaguide", dependencies: ["VocaguideCore"]),
+    .testTarget(name: "VocaguideCoreTests", dependencies: ["VocaguideCore"]),
   ]
 )

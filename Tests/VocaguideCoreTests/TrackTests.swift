@@ -1,6 +1,6 @@
 import Testing
 
-@testable import VocabuildCore
+@testable import VocaguideCore
 
 @Test func everyLessonAddsOnePieceToTheTrack() {
   #expect(trackPieces.count == allLessons.count)

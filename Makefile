@@ -5,7 +5,7 @@ setup:
 
 run:
 	./scripts/bundle.sh
-	open build/Vocabuild.app
+	open build/Vocaguide.app
 
 test:
 	swift test --parallel

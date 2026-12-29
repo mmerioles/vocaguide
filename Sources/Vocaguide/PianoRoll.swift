@@ -1,5 +1,5 @@
 import SwiftUI
-import VocabuildCore
+import VocaguideCore
 
 /// Laid out like Live's MIDI editor: one row for every half step, with drums in their own rows.
 struct PianoRoll: View {

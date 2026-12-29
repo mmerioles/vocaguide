@@ -1,5 +1,5 @@
 import SwiftUI
-import VocabuildCore
+import VocaguideCore
 
 struct TrackView: View {
   @Environment(ProgressStore.self) private var store

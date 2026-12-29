@@ -1,5 +1,5 @@
 import SwiftUI
-import VocabuildCore
+import VocaguideCore
 
 struct ChordsView: View {
   @Environment(Player.self) private var player

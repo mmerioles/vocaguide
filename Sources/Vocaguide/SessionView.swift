@@ -1,5 +1,5 @@
 import SwiftUI
-import VocabuildCore
+import VocaguideCore
 
 struct SessionView: View {
   @State var session: StudySession

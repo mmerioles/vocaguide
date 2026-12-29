@@ -1,5 +1,5 @@
 import SwiftUI
-import VocabuildCore
+import VocaguideCore
 
 enum Theme {
   static let background = Color(red: 0.110, green: 0.114, blue: 0.122)

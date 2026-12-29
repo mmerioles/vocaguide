@@ -1,4 +1,4 @@
-<h1 align="center">vocabuild</h1>
+<h1 align="center">vocaguide</h1>
 
 <p align="center">learn to make vocaloid songs, one small build at a time</p>
 
@@ -16,5 +16,5 @@ make run
 Press Start on Home each day. A session mixes a few new lessons with reviews, and each right answer pushes the next review further away. Lessons are grouped by artist. Examples can be saved as MIDI for Live.
 
 ```sh
-open build/Vocabuild.app
+open build/Vocaguide.app
 ```

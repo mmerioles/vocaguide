@@ -1,6 +1,6 @@
 import Testing
 
-@testable import VocabuildCore
+@testable import VocaguideCore
 
 private let letters = ["C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11]
 private let qualities: [String: Set<Int>] = [

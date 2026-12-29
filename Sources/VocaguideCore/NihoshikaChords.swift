@@ -30,7 +30,7 @@ public struct SongChords: Identifiable, Sendable {
     self.loop =
       loop.isEmpty
       ? nil
-      : VocabuildCore.example(
+      : VocaguideCore.example(
         "\(id)-loop", "One pass through the chords", "The rhythm and voicings are this app's.",
         tempo: tempo, bars: Int((beats / 4).rounded(.up)), chords: loop,
         notes: comp(loop, hits: [(beat: 0, length: 3.9), (beat: 4, length: 3.9)]))
@@ -38,7 +38,7 @@ public struct SongChords: Identifiable, Sendable {
 
   /// Every chord held for one bar, for saving as a single MIDI file.
   public var example: Example {
-    VocabuildCore.example(
+    VocaguideCore.example(
       "\(id)-chords", title, note, tempo: tempo, bars: chords.count, chords: chords,
       notes: comp(chords, hits: [(beat: 0, length: 3.8)]))
   }

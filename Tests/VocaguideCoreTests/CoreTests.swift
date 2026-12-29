@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 
-@testable import VocabuildCore
+@testable import VocaguideCore
 
 @Test func lessonsLinkOnlyToThingsThatExist() {
   #expect(Set(allLessons.map(\.id)).count == allLessons.count)

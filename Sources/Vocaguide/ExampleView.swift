@@ -1,5 +1,5 @@
 import SwiftUI
-import VocabuildCore
+import VocaguideCore
 
 struct ExampleView: View {
   let original: Example
@@ -71,7 +71,7 @@ struct SaveMIDIButton: View {
   private func save() {
     let panel = NSSavePanel()
     panel.allowedContentTypes = [.midi]
-    panel.nameFieldStringValue = "Vocabuild \(example.id).mid"
+    panel.nameFieldStringValue = "Vocaguide \(example.id).mid"
     guard panel.runModal() == .OK, let url = panel.url else { return }
     do {
       try midiFile(for: example).write(to: url)

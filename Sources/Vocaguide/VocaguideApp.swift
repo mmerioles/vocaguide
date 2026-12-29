@@ -1,14 +1,14 @@
 import SwiftUI
-import VocabuildCore
+import VocaguideCore
 
 @main
-struct VocabuildApp: App {
+struct VocaguideApp: App {
   @State private var store = ProgressStore(
-    file: URL.applicationSupportDirectory.appending(path: "com.mmerioles.vocabuild/progress.json"))
+    file: URL.applicationSupportDirectory.appending(path: "com.mmerioles.vocaguide/progress.json"))
   @State private var player = Player()
 
   var body: some Scene {
-    Window("Vocabuild", id: "main") {
+    Window("Vocaguide", id: "main") {
       RootView()
         .environment(store)
         .environment(player)

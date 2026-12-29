@@ -1,5 +1,5 @@
 import SwiftUI
-import VocabuildCore
+import VocaguideCore
 
 /// A year of study at a glance: one column per week, with planned reviews ahead of today.
 struct HeatmapView: View {

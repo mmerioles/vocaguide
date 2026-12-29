@@ -1,5 +1,5 @@
 import SwiftUI
-import VocabuildCore
+import VocaguideCore
 
 struct LessonsView: View {
   let start: (StudySession) -> Void

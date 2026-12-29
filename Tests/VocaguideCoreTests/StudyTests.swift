@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 
-@testable import VocabuildCore
+@testable import VocaguideCore
 
 private let first = allLessons[0]
 

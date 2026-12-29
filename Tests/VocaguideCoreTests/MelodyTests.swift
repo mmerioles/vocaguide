@@ -1,6 +1,6 @@
 import Testing
 
-@testable import VocabuildCore
+@testable import VocaguideCore
 
 private let progressions =
   (loops.map(\.example) + Examples.all + conceptExamples + nihoshikaSongs.compactMap(\.loop))
