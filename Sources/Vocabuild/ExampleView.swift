@@ -34,13 +34,23 @@ struct ExampleView: View {
         .buttonStyle(.borderedProminent)
         Toggle("Loop", isOn: $player.isLooping).toggleStyle(.checkbox).disabled(isPlaying)
         Spacer()
-        Button("Save MIDI…", systemImage: "square.and.arrow.down", action: save)
-          .help("Save a MIDI file with one track per part, ready to drag into Live")
+        SaveMIDIButton(title: "Save MIDI…", example: example, problem: $problem)
       }
       if let message = problem ?? player.problem {
         Text(message).foregroundStyle(Theme.warning)
       }
     }
+  }
+}
+
+struct SaveMIDIButton: View {
+  let title: String
+  let example: Example
+  @Binding var problem: String?
+
+  var body: some View {
+    Button(title, systemImage: "square.and.arrow.down", action: save)
+      .help("Save a MIDI file with one track per part, ready to drag into Live")
   }
 
   private func save() {

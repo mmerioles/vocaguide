@@ -13,13 +13,13 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 ## Open questions
 
 - Which Synthesizer V version and Teto voicebank are in use? The scan found neither on this Mac.
-- Which にほしか song and moment matter most? It could reshape stage 1.
+- Which にほしか song and moment matter most? It could shape the examples.
 - Are Vocoder, Corpus and Drum Buss available in this copy of Live?
 
 ## Done
 
 - Research on the three artists: `docs/RESEARCH.md`.
-- App with 28 lessons in 6 stages: `make test` passes, `make lint` is clean, five pages checked by screenshot.
+- App with 42 one-idea lessons in 6 stages, each ending in a question: `make test` passes, `make lint` is clean.
 - Playback: one-shot, loop, switching and fast clicks checked with muted output.
-- 37 loops on the Chords page: a test checks each chord name against its notes.
+- 44 loops and 43 にほしか chords on the Chords page: a test checks each chord name against its notes.
 - MIDI export: all 11 examples open in an independent reader.

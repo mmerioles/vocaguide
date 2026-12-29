@@ -12,7 +12,6 @@ public enum Tool: String, Sendable {
   case ears = "Listen"
   case live = "Ableton"
   case synthV = "Synth V"
-  case paper = "Write"
 }
 
 public struct Step: Sendable {
@@ -37,30 +36,54 @@ public struct Source: Identifiable, Sendable {
   }
 }
 
+/// Where the idea shows up in the artists' music.
+public struct Heard: Sendable {
+  public let text: String
+  public let evidence: Evidence
+  public let sources: [Source]
+
+  init(_ evidence: Evidence, _ text: String, _ sources: Source...) {
+    self.text = text
+    self.evidence = evidence
+    self.sources = sources
+  }
+}
+
+public struct Question: Sendable {
+  public let text: String
+  public let options: [String]
+  public let answer: Int
+  public let because: String
+
+  init(_ text: String, _ options: [String], answer: Int, because: String) {
+    self.text = text
+    self.options = options
+    self.answer = answer
+    self.because = because
+  }
+}
+
+/// One idea, one thing to try, and one question.
 public struct Lesson: Identifiable, Sendable {
   public let id: String
   public let title: String
-  public let goal: String
-  public let why: String
-  public let evidence: Evidence
-  public let steps: [Step]
-  public let doneWhen: String
+  public let idea: String
   public let exampleIDs: [String]
-  public let sources: [Source]
+  public let heard: Heard?
+  public let tryIt: Step
+  public let question: Question
 
   init(
-    _ id: String, _ title: String, goal: String, why: String, evidence: Evidence, steps: [Step],
-    doneWhen: String, examples: [String] = [], sources: [Source] = []
+    _ id: String, _ title: String, _ idea: String, examples: [String] = [], heard: Heard? = nil,
+    tryIt: Step, question: Question
   ) {
     self.id = id
     self.title = title
-    self.goal = goal
-    self.why = why
-    self.evidence = evidence
-    self.steps = steps
-    self.doneWhen = doneWhen
+    self.idea = idea
     self.exampleIDs = examples
-    self.sources = sources
+    self.heard = heard
+    self.tryIt = tryIt
+    self.question = question
   }
 }
 

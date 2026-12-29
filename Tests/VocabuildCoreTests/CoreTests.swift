@@ -6,8 +6,9 @@ import Testing
 @Test func lessonsLinkOnlyToThingsThatExist() {
   #expect(Set(allLessons.map(\.id)).count == allLessons.count)
   for lesson in allLessons {
-    #expect(!lesson.steps.isEmpty)
-    for id in lesson.exampleIDs { #expect(Examples.find(id) != nil, "\(lesson.id): \(id)") }
+    #expect(lesson.question.options.indices.contains(lesson.question.answer), "\(lesson.id)")
+    #expect(Set(lesson.question.options).count == 3, "\(lesson.id)")
+    for id in lesson.exampleIDs { #expect(findExample(id) != nil, "\(lesson.id): \(id)") }
   }
   for id in artists.flatMap(\.studyLessonIDs) + traits.map(\.lessonID) {
     #expect(lesson(id) != nil, "\(id)")
@@ -15,9 +16,16 @@ import Testing
   for id in traits.compactMap(\.exampleID) { #expect(Examples.find(id) != nil, "\(id)") }
 }
 
-@Test func onlyThisAppsIdeasGoWithoutASource() {
-  for lesson in allLessons where lesson.evidence == .said || lesson.evidence == .file {
-    #expect(!lesson.sources.isEmpty, "\(lesson.id)")
+@Test func everyClaimAboutAnArtistHasASource() {
+  for lesson in allLessons {
+    if let heard = lesson.heard { #expect(!heard.sources.isEmpty, "\(lesson.id)") }
+  }
+}
+
+@Test func lessonsStayBiteSized() {
+  for lesson in allLessons {
+    #expect(lesson.idea.split(separator: " ").count <= 50, "\(lesson.id)")
+    #expect(lesson.tryIt.text.split(separator: " ").count <= 20, "\(lesson.id)")
   }
 }
 
@@ -83,10 +91,10 @@ import Testing
   #expect(liveNoteName(39) == "E♭1")
 }
 
-@Test func finishingEveryStepMovesToTheNextLesson() {
+@Test func finishingALessonMovesToTheNextOne() {
   var progress = LessonProgress()
   let first = allLessons[0]
-  for step in first.steps.indices { progress.toggleStep(step, in: first) }
+  progress.finishedLessons.insert(first.id)
   #expect(progress.isDone(first))
   #expect(progress.nextLesson(in: allLessons)?.id == allLessons[1].id)
 }
@@ -97,7 +105,7 @@ import Testing
   let file = folder.appending(path: "progress.json")
   #expect(try loadProgress(from: file) == LessonProgress())
   var progress = LessonProgress()
-  progress.lessonNotes["listen"] = "0:58"
+  progress.finishedLessons = ["night"]
   try saveProgress(progress, to: file)
   #expect(try loadProgress(from: file) == progress)
   try Data("broken".utf8).write(to: file)

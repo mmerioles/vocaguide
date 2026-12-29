@@ -9,6 +9,7 @@ private let qualities: [String: Set<Int>] = [
   "maj7": [0, 4, 7, 11], "maj9": [0, 2, 4, 7, 11], "maj7(♯5)": [0, 4, 8, 11],
   "maj7(♯11)": [0, 4, 6, 7, 11], "7": [0, 4, 7, 10], "9": [0, 2, 4, 7, 10],
   "7(♭9)": [0, 1, 4, 7, 10], "7(♯5)": [0, 4, 8, 10], "7(♯9♭13)": [0, 3, 4, 7, 8, 10],
+  "7(♯9)": [0, 3, 4, 7, 10], "7(♭13)": [0, 4, 7, 8, 10], "9(♭5)": [0, 2, 4, 6, 10],
   "9(♯11)": [0, 2, 4, 6, 7, 10], "9sus4": [0, 2, 5, 7, 10], "13sus4": [0, 2, 5, 7, 9, 10],
   "dim7": [0, 3, 6, 9], "m7♭5": [0, 3, 6, 10],
 ]
@@ -22,7 +23,10 @@ private func root(_ name: Substring) -> (pitch: Int, rest: Substring)? {
 }
 
 @Test func everyLoopChordIsSpelledTheWayItIsNamed() throws {
-  for chord in Chords.palette + loops.flatMap(\.example.chords) {
+  for chord in Chords.palette + loops.flatMap(\.example.chords)
+    + nihoshikaChords.flatMap(\.chords)
+    + conceptExamples.flatMap(\.chords)
+  {
     let name = chord.name.replacing(" augmented", with: "aug").replacing(" (open)", with: "")
     let halves = name.split(separator: "/")
     let top = try #require(root(halves[0]))
@@ -45,4 +49,12 @@ private func root(_ name: Substring) -> (pitch: Int, rest: Substring)? {
     #expect(example.chords.reduce(0) { $0 + $1.beats }.truncatingRemainder(dividingBy: 4) == 0)
   }
   for mood in Mood.allCases { #expect(loops.contains { $0.mood == mood }) }
+}
+
+@Test func songChordsAreDistinctAndExportOnePerBar() {
+  for song in nihoshikaChords {
+    #expect(Set(song.chords.map(\.id)).count == song.chords.count)
+    #expect(song.example.beats == Double(song.chords.count * 4))
+    #expect(song.example.notes.allSatisfy { $0.end <= song.example.beats })
+  }
 }

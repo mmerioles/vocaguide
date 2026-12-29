@@ -13,7 +13,7 @@ make run
 
 ## Usage
 
-Start on Today and follow the roadmap. Each lesson has steps, notes, and examples you can play or save as MIDI for Live.
+Start on Today and follow the roadmap. Each lesson teaches one idea, with something to play, something to try, and a quick question. Examples can be saved as MIDI for Live.
 
 ```sh
 open build/Vocabuild.app

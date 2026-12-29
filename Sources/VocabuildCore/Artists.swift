@@ -50,7 +50,7 @@ public let artists: [Artist] = [
         text: "Many lyrics deal with anxiety and self-blame. A few mention suicidal thoughts.",
         evidence: .idea),
     ],
-    studyLessonIDs: ["night", "door", "hook", "words", "layers"],
+    studyLessonIDs: ["night", "door", "drop", "passing", "hook", "words", "layers"],
     sources: [
       Links.sad, Links.lateness, Links.ienai, Links.room, Links.roomMIDI, Links.roomStems,
       Links.lyricMIDI, Links.latenessFiles, Links.nihoshikaPage,
@@ -71,7 +71,7 @@ public let artists: [Artist] = [
         text: "Names Haraguchi's work, above all イガク, as a massive influence on ROT FOR CLOUT.",
         evidence: .said),
     ],
-    studyLessonIDs: ["bright", "tuning", "quarter", "sections", "song2"],
+    studyLessonIDs: ["bright", "tuning", "quarter", "sections", "chorusfirst"],
     sources: [
       Links.machineLove, Links.rotForClout, Links.rotNotes, Links.jamieStems,
       Links.jamieInterview, Links.jamiePitch,

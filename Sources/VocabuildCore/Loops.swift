@@ -1,5 +1,6 @@
 public enum Mood: String, CaseIterable, Identifiable, Sendable {
-  case artists = "From the artists"
+  case nihoshika = "にほしか"
+  case artists = "Jamie + Haraguchi"
   case dark = "Dark"
   case bittersweet = "Bittersweet"
   case bright = "Bright"
@@ -43,9 +44,9 @@ private func loop(
       notes: comp(timed, hits: feel.hits)))
 }
 
-private func reuse(_ id: String, _ evidence: Evidence) -> Loop {
+private func reuse(_ id: String, _ mood: Mood, _ evidence: Evidence) -> Loop {
   guard let example = Examples.find(id) else { preconditionFailure("No example \(id)") }
-  return Loop(mood: .artists, evidence: evidence, example: example)
+  return Loop(mood: mood, evidence: evidence, example: example)
 }
 
 private func chord(_ name: String, _ bass: Int, _ keys: Int...) -> Chord {
@@ -62,6 +63,9 @@ private let gm9 = chord("Gm9", 43, 57, 58, 62, 65)
 private let gm11 = chord("Gm11", 43, 58, 62, 65, 69, 72)
 private let gAlt = Chords.alteredG
 private let g7 = Chords.g7
+private let gFlat13 = chord("G7(♭13)", 43, 55, 59, 63, 65)
+private let gClose = chord("G7(♯9♭13)", 43, 58, 59, 63, 65)
+private let cm9OverG = chord("Cm9/G", 43, 58, 62, 63, 67)
 private let abMaj7 = Chords.aFlatMajor7
 private let abMaj9 = chord("A♭maj9", 44, 58, 60, 63, 67)
 private let abm6 = chord("A♭m6", 44, 59, 63, 65)
@@ -94,37 +98,93 @@ private let bMaj7 = chord("Bmaj7", 47, 58, 63, 66)
 
 public let loops: [Loop] =
   [
-    reuse("night", .file), reuse("door", .file), reuse("bright", .measured),
-  ] + artistLoops + darkLoops + bittersweetLoops + brightLoops + strangeLoops
+    reuse("night", .nihoshika, .file), reuse("door", .nihoshika, .file),
+    reuse("bright", .artists, .measured),
+  ] + nihoshikaLoops + artistLoops + darkLoops + bittersweetLoops + brightLoops + strangeLoops
 
-private let artistLoops = [
+private let nihoshikaLoops = [
   loop(
     "drop", "The chromatic drop",
-    "にほしか, 部屋に照らされた光, from about bar 18. The bass slips from F♯ down to F.",
-    .artists, .file, tempo: 110, .push, [(cm9, 2), (fSharpDim7, 2), (fm9, 2), (gAlt, 2)]),
+    "部屋に照らされた光, from about bar 18. The bass slips from F♯ down to F.",
+    .nihoshika, .file, tempo: 110, .push, [(cm9, 2), (fSharpDim7, 2), (fm9, 2), (gAlt, 2)]),
   loop(
     "step-down", "Step down to home",
-    "にほしか, 部屋に照らされた光, bars 17 and 18. The bass walks A♭, G, then C.",
-    .artists, .file, tempo: 110, .push, [(abMaj9, 2), (gAlt, 2), (cm9, 4)]),
+    "部屋に照らされた光, bars 17 and 18. The bass walks A♭, G, then C.",
+    .nihoshika, .file, tempo: 110, .push, [(abMaj9, 2), (gAlt, 2), (cm9, 4)]),
   loop(
     "restless", "The restless climb",
-    "にほしか, レイのつぶやき, moved down a half step to fit C minor.",
-    .artists, .file, tempo: 123, .stabs, [(cm7, 2), (fm9, 2), (cOverD, 2), (dbMaj9, 2)]),
+    "レイのつぶやき, moved down a half step to fit C minor.",
+    .nihoshika, .file, tempo: 123, .stabs, [(cm7, 2), (fm9, 2), (cOverD, 2), (dbMaj9, 2)]),
   loop(
     "swerve", "Same path, new ending",
-    "にほしか, the later section of レイのつぶやき, down a half step. E♭m9 swerves at the end.",
-    .artists, .file, tempo: 123, .push,
+    "The later section of レイのつぶやき, down a half step. E♭m9 swerves at the end.",
+    .nihoshika, .file, tempo: 123, .push,
     [
       (fm9, 2), (bbm9, 2), (c7Sharp5, 2), (fm9, 2), (fm9, 2), (bbm9, 2), (c7Sharp5, 2), (ebm9, 2),
     ]),
   loop(
     "long-way", "The long way round",
-    "にほしか, the later section of リリックコンプレックス. Eight chords before it repeats.",
-    .artists, .file, tempo: 161, .push,
+    "The later section of リリックコンプレックス. Eight chords before it repeats.",
+    .nihoshika, .file, tempo: 161, .push,
     [
       (cm9, 2), (fm9, 2), (d7Flat9, 2), (g7, 2), (fSharpHalf, 2), (fm9, 2), (bb9Sharp11, 2),
       (ebAdd9, 2),
     ]),
+  loop(
+    "float", "Home that floats",
+    "部屋に照らされた光, bars 13 and 14. The bass moves to G while the keys stay on Cm9.",
+    .nihoshika, .file, tempo: 110, .push, [(fm9, 2), (gFlat13, 2), (cm9, 2), (cm9OverG, 2)]),
+  loop(
+    "whole-section", "A whole section",
+    "部屋に照らされた光, bars 17 to 24. Hear how he reorders the same few chords.",
+    .nihoshika, .file, tempo: 110, .push,
+    [
+      (abMaj9, 2), (gAlt, 2), (cm9, 2), (fm9, 2), (gAlt, 2), (cm9, 2), (fSharpDim7, 2), (fm9, 2),
+      (gFlat13, 2), (cm9, 4), (fm9, 2), (gAlt, 2), (cm9, 2), (fSharpDim7, 2), (fm9, 2),
+    ]),
+  loop(
+    "every-step", "The A♭ door, every step",
+    "リリックコンプレックス, the main loop with its quick passing chords left in.",
+    .nihoshika, .file, tempo: 161, .push,
+    [
+      (cm9, 3.5), (eb7, 2.5), (chord("E♭7", 39, 61, 67, 70), 1),
+      (chord("D♭/E♭", 39, 61, 65, 68), 0.5),
+      (chord("D♭/F", 41, 61, 65, 68), 0.5), (abMaj7, 3.5), (bbm9, 2.5),
+      (chord("E♭9sus4", 39, 58, 61, 65, 68), 1), (chord("E♭7(♭9)", 39, 58, 61, 64, 67), 1),
+    ]),
+  loop(
+    "break", "The break",
+    "リリックコンプレックス, bars 40 to 43. The third bar swaps the first two chords.",
+    .nihoshika, .file, tempo: 161, .push,
+    [(cm9, 2), (bbm9, 2), (fm9, 2), (gClose, 2), (bbm9, 2), (cm9, 2), (fm9, 2), (gAlt, 2)]),
+  loop(
+    "other-half", "The long way, other half",
+    "リリックコンプレックス, from bar 48. Same route, but B♭m9 replaces the first Fm9.",
+    .nihoshika, .file, tempo: 161, .push,
+    [
+      (cm9, 2), (bbm9, 2), (d7Flat9, 2), (g7, 2), (fSharpHalf, 2), (fm9, 2), (bb9Sharp11, 2),
+      (ebAdd9, 2),
+    ]),
+  loop(
+    "restless-full", "The restless climb, every step",
+    "レイのつぶやき, bars 17 to 20, down a half step, with the passing chords left in.",
+    .nihoshika, .file, tempo: 123, .push,
+    [
+      (cOverD, 1), (chord("C9(♭5)", 48, 62, 66, 70), 1), (dbMaj9, 2), (cm7, 2), (fm9, 1), (fm7, 1),
+      (cOverD, 1), (chord("Caug/D", 50, 64, 68, 72), 1), (dbMaj9, 2), (cm7, 1),
+      (chord("A♭add9/C", 48, 63, 68, 70), 1), (fm9, 2),
+    ]),
+  loop(
+    "low-road", "The low road",
+    "レイのつぶやき, bars 65 to 68, down a half step. B♭ goes under D♭maj9 the first time.",
+    .nihoshika, .file, tempo: 123, .stabs,
+    [
+      (fm9, 2), (chord("B♭m11", 46, 61, 63, 65, 68, 72), 2), (cm7, 2), (fm9, 2), (cOverD, 2),
+      (dbMaj9, 2), (cm7, 2), (fm9, 1), (fm7, 1),
+    ]),
+]
+
+private let artistLoops = [
   loop(
     "machine-turn", "The chorus turns away",
     "Jamie Paige, the second half of the Machine Love chorus, ending with the A♭ door.",
@@ -256,3 +316,9 @@ private let strangeLoops = [
     .strange, tempo: 156, .gallop,
     [(abMaj7, 4), (bb, 4), (chord("C", 48, 60, 64, 67), 8)]),
 ]
+
+/// Looks through lesson examples and the loop library.
+public func findExample(_ id: String) -> Example? {
+  Examples.find(id) ?? conceptExamples.first { $0.id == id }
+    ?? loops.first { $0.id == id }?.example
+}

@@ -30,7 +30,8 @@ public struct Chord: Identifiable, Equatable, Sendable {
   public let beats: Double
   public let feeling: String
 
-  public var id: String { name }
+  /// Includes the notes, because one song can voice the same chord in several ways.
+  public var id: String { "\(name) \(bass) \(keys)" }
 
   public init(_ name: String, bass: Int, keys: [Int], beats: Double = 4, feeling: String = "") {
     self.name = name

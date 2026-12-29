@@ -29,7 +29,6 @@ struct RootView: View {
   private let sections = [
     ("today", "Today", "sun.max"), ("roadmap", "Roadmap", "map"),
     ("artists", "Artists", "music.mic"), ("chords", "Chords", "pianokeys"),
-    ("notes", "Notes", "note.text"),
   ]
 
   private var selection: Binding<String?> {
@@ -66,7 +65,6 @@ struct RootView: View {
       case "roadmap": RoadmapView(open: open)
       case "artists": ArtistsView(open: open)
       case "chords": ChordsView()
-      case "notes": NotesView(open: open)
       default: TodayView(open: open)
       }
     }

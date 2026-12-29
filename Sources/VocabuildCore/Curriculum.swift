@@ -1,424 +1,478 @@
 public let curriculum: [Stage] = [
   Stage(
-    id: 1, title: "Ears", outcome: "You know what you love and can say why.",
+    id: 1, title: "Building chords", outcome: "You can read a chord name and find its notes.",
     lessons: [
       Lesson(
-        "session", "Set up one song file",
-        goal: "Make a single Live Set you will use for every lesson.",
-        why:
-          "Small pieces that live in one place turn into songs. Scattered experiments rarely do.",
-        evidence: .idea,
-        steps: [
-          Step(.live, "Create a Live Set called Vocabuild Practice. Set the tempo to 110."),
-          Step(.live, "Make four MIDI tracks named Keys, Bass, Lead and Drums."),
-          Step(.live, "Put Drift on Keys, Bass and Lead. Put a Drum Rack kit on Drums."),
-          Step(.live, "Save the MIDI above, drag it into Live, and put each clip on its track."),
-        ],
-        doneWhen: "Pressing play in Live gives you the loop on your own sounds.",
-        examples: ["night"]),
+        "key", "One set of notes, two homes",
+        "C minor and E♭ major share the same seven notes: C D E♭ F G A♭ B♭. What changes is which note feels like home. Rest on C and it sounds sad. Rest on E♭ and it sounds bright.",
+        examples: ["idea-key"],
+        tryIt: Step(.live, "Hold E♭ G B♭ on Keys. Put C under it, then E♭."),
+        question: Question(
+          "What separates C minor from E♭ major?",
+          ["Different notes", "Which note feels like home", "How high you play"], answer: 1,
+          because: "The notes are the same. The home note changes the feeling.")),
       Lesson(
-        "listen", "Listen to three songs, three times",
-        goal: "Find the exact moments that get you.",
-        why:
-          "This app was built by measuring songs, not hearing them. Your ears have to supply the part it cannot.",
-        evidence: .idea,
-        steps: [
-          Step(.ears, "Play all three songs once without doing anything else."),
-          Step(.ears, "Play them again. Write down the time of every moment you react to."),
-          Step(
-            .ears,
-            "Third time, name what changed at each moment: chord, rhythm, voice, sound, or silence."
-          ),
-          Step(.paper, "Finish this sentence in your notes: I love it when a song…"),
-        ],
-        doneWhen: "You have at least three times written down with a reason next to each.",
-        sources: [Links.sad, Links.igaku, Links.machineLove]),
+        "triad", "Stack every other note",
+        "Start on a note of the key and skip every other one. C, skip D, E♭, skip F, G. That is C minor. The three notes are called the root, the 3rd and the 5th.",
+        examples: ["idea-triad"],
+        tryIt: Step(.live, "Start on A♭ and stack every other note: A♭ C E♭."),
+        question: Question(
+          "Start on F in C minor and stack. What do you get?", ["F G A♭", "F B♭ C", "F A♭ C"],
+          answer: 2,
+          because: "Skip G, take A♭. Skip B♭, take C. That is F minor.")),
       Lesson(
-        "transcribe", "Work out レイトネス by ear",
-        goal: "Find the bass notes of eight bars without help.",
-        why:
-          "No source gives these chords, and measuring them failed. にほしか shared a version without drums, which makes it good ear practice.",
-        evidence: .idea,
-        steps: [
-          Step(.ears, "Download the no-drums version and pick eight bars you like."),
-          Step(.live, "Drop it in Live, set the tempo to 151 and loop the eight bars."),
-          Step(.live, "On the Bass track, hunt for the lowest note of each bar. Hum it first."),
-          Step(.paper, "Write the notes down. Mark the ones you are unsure of."),
-        ],
-        doneWhen: "Your bass line plays along without sounding wrong for eight bars.",
-        sources: [Links.latenessFiles, Links.lateness]),
+        "third", "The 3rd sets the mood",
+        "A 3rd that is four half steps above the root sounds major. Three half steps sounds minor. Moving that one note changes the whole feeling.",
+        examples: ["idea-third"],
+        tryIt: Step(.live, "Play C E G, then lower only the E."),
+        question: Question(
+          "How do you turn C E G into a minor chord?",
+          ["Lower E to E♭", "Lower G to G♭", "Raise C to D♭"], answer: 0,
+          because: "The 3rd decides major or minor. E is the 3rd of C.")),
+      Lesson(
+        "seventh", "Add a 7th",
+        "A 7 in a chord name means the note a whole step below the root. For E♭7 that is D♭. A maj7 is only a half step below, so A♭maj7 has G. The 7 pushes forward. The maj7 glows.",
+        examples: ["idea-seventh"],
+        tryIt: Step(.live, "Play A♭ C E♭ G, then lower the G to G♭."),
+        question: Question(
+          "What is the 7 in G7?", ["F♯", "E", "F"], answer: 2,
+          because: "F is a whole step below G. F♯ would make it Gmaj7.")),
+      Lesson(
+        "ninth", "The 9th is the 2nd, up high",
+        "Count up from C: 1 is C, 2 is D. Keep going and 9 is D again, an octave higher. In Cm9, D rubs against E♭. That rub is the ache.",
+        examples: ["ninth"],
+        heard: Heard(
+          .file, "Both C minor songs にほしか released as MIDI lean on minor ninths.", Links.roomMIDI,
+          Links.lyricMIDI),
+        tryIt: Step(.live, "Play B♭2 D3 E♭3 G3 on Keys and C2 on Bass."),
+        question: Question(
+          "What is the 9 of F?", ["A♭", "G", "E♭"], answer: 1,
+          because: "The 9 is one step above the root. One step above F is G.")),
+      Lesson(
+        "alter", "What ♯9 and ♭13 mean",
+        "The number finds a note, counting up the root's major scale. The sign moves it a half step. The 9 of G is A, so ♯9 is A♯, the same key as B♭. The 13 is E, so ♭13 is E♭.",
+        examples: ["idea-alter"],
+        tryIt: Step(.live, "Play G7, then add B♭ on top, then swap D for E♭."),
+        question: Question(
+          "The 9 of C is D. What is the ♭9?", ["D♭", "D♯", "B♭"], answer: 0,
+          because: "Flat means a half step lower, so D becomes D♭.")),
+      Lesson(
+        "fifth", "Leave out the 5th",
+        "The root names the chord. The 3rd sets the mood. The 7th adds direction. A plain 5th mostly backs up the root, so it is the first note to drop when a chord feels crowded.",
+        examples: ["idea-fifth"],
+        heard: Heard(
+          .file, "にほしか's G chords with E♭ in them leave out D, the 5th.", Links.roomMIDI),
+        tryIt: Step(.live, "Play G7(♯9♭13) with D3 added, then without it."),
+        question: Question(
+          "Which note can you usually drop first?", ["The 3rd", "The 7th", "The 5th"], answer: 2,
+          because: "The 3rd and 7th carry the character. The 5th adds the least.")),
+      Lesson(
+        "slash", "Change the floor",
+        "D♭/F means a D♭ chord with F in the bass. The keys stay the same, but a new bass note changes how the chord leans.",
+        examples: ["loop-float"],
+        heard: Heard(
+          .file, "部屋に照らされた光 keeps Cm9 in the keys while the bass moves to G.", Links.roomMIDI),
+        tryIt: Step(.live, "Hold Cm9 on Keys. Move the bass from C to G."),
+        question: Question(
+          "What does A♭/B♭ mean?",
+          [
+            "A♭ and B♭ chords in turn", "An A♭ chord with B♭ in the bass",
+            "A B♭ chord with A♭ on top",
+          ], answer: 1,
+          because: "The chord comes first. The bass note comes after the slash.")),
     ]),
   Stage(
-    id: 2, title: "Harmony", outcome: "You can write a loop in C minor and one in E♭ major.",
+    id: 2, title: "Moving chords", outcome: "You can explain why a loop pulls, and write your own.",
     lessons: [
       Lesson(
-        "ninth", "The chord with a bruise in it",
-        goal: "Hear and play Cm9 instead of plain C minor.",
-        why:
-          "Minor ninths carry both C minor songs にほしか released as MIDI, and one opens the Machine Love chorus. The ninth sits a half step from the third, which gives the chord its ache.",
-        evidence: .file,
-        steps: [
-          Step(.ears, "Play the example. Listen for the rub between D and E♭ in the second chord."),
-          Step(.live, "On Keys, play B♭2 D3 E♭3 G3. On Bass, play C2."),
-          Step(.live, "Move every note up a fourth to get Fm9. Try both orders."),
-          Step(.live, "Remove the C from your Keys part if it is there. The bass already has it."),
-        ],
-        doneWhen: "You can play Cm9 and Fm9 without looking them up.",
-        examples: ["ninth"], sources: [Links.roomMIDI]),
+        "pull", "Home, away, pull",
+        "Most loops use three jobs. Cm is home. Fm moves away. G7 pulls back. Once you hear the jobs, you can swap in other chords that do the same one.",
+        examples: ["idea-pull"],
+        tryIt: Step(.live, "Play Cm9, Fm9, G7. Stop there and feel it hang."),
+        question: Question(
+          "Which chord most wants to go to Cm?", ["G7", "Fm9", "A♭maj7"], answer: 0,
+          because: "G7 is the pull. Stopping on it feels unfinished.")),
       Lesson(
-        "night", "にほしか's minor loop",
-        goal: "Build a loop that never settles.",
-        why:
-          "部屋に照らされた光 circles Fm9, altered G7, Cm9, G7. It starts away from home and leaves home as soon as it arrives.",
-        evidence: .file,
-        steps: [
-          Step(.ears, "Play the example, then the song. Tap when you hear C minor arrive."),
-          Step(.live, "Save the MIDI, drag it into Live and replace the rhythm with your own."),
-          Step(.live, "Start the loop on Cm9 instead. Notice how much calmer it gets."),
-          Step(.live, "Pick the version you prefer and save it as a clip called Night Loop."),
-        ],
-        doneWhen: "Your loop can repeat for a minute without you wanting to change it.",
-        examples: ["night"], sources: [Links.room, Links.roomMIDI]),
+        "borrowed", "The borrowed B",
+        "C minor has B♭, which gives you a soft Gm7. Raise B♭ to B and it becomes G7. That B sits a half step under C and wants to rise into it.",
+        examples: ["idea-borrowed"],
+        tryIt: Step(.live, "Play Gm7 to Cm9, then G7 to Cm9. Change only B♭ to B."),
+        question: Question(
+          "Which note makes G7 pull to C minor?", ["D", "G", "B"], answer: 2,
+          because: "B is a half step below C, so it leans upward.")),
       Lesson(
-        "augmented", "The three notes they share",
-        goal: "Use G–B–E♭ to add one strange moment.",
-        why:
-          "These three notes are inside にほしか's altered G7 and inside the fourth chord of Haraguchi's イガク. にほしか uses them to fall into C minor. In イガク they sit in a different key.",
-        evidence: .file,
-        steps: [
-          Step(.ears, "Play the example: the three notes, the full chord, then home."),
-          Step(.live, "In Night Loop, hold G B E♭ for two extra beats before Cm9."),
-          Step(.live, "Try the same three notes going to E♭maj9 instead."),
-          Step(.ears, "Play the イガク chord MIDI and find the bar with G, B, E♭ and G♭."),
-        ],
-        doneWhen: "Your loop has one chord that makes you lean in, and only one.",
-        examples: ["augmented"], sources: [Links.igakuFiles, Links.roomMIDI]),
+        "augmented", "The tense G",
+        "G7(♯9♭13) keeps the B that pulls, then adds E♭ and B♭ from C minor. It is tense, but it still sounds like your key.",
+        examples: ["augmented"],
+        heard: Heard(
+          .file,
+          "にほしか uses this chord. Its G, B and E♭ also sit inside the fourth chord of Haraguchi's イガク.",
+          Links.roomMIDI, Links.igakuFiles),
+        tryIt: Step(.live, "Swap a plain G7 in a loop for B2 E♭3 F3 B♭3 over G1."),
+        question: Question(
+          "In G B E♭ F B♭, which note is outside C minor?", ["E♭", "B", "B♭"], answer: 1,
+          because: "Only B is borrowed. The rest belong to the key.")),
       Lesson(
-        "door", "The A♭ door",
-        goal: "Step outside the key and come back.",
-        why:
-          "B♭m9 to E♭7 ends the loop of リリックコンプレックス. The Machine Love chorus takes nearly the same turn. Both point at A♭, which belongs to your key.",
-        evidence: .file,
-        steps: [
-          Step(.ears, "Play the example and listen for D♭ in bars 2 and 4. It is not in C minor."),
-          Step(.live, "Write four bars that start on Cm9 and reach A♭maj7 in bar 3."),
-          Step(.live, "Use bar 4 for B♭m9 and E♭7. Then loop back to Cm9."),
-          Step(.live, "Bring E♭7 in an eighth note early, as the original does."),
-        ],
-        doneWhen: "You can point to both bars where the colour changes.",
-        examples: ["door"], sources: [Links.lyric, Links.lyricMIDI]),
+        "night", "Start away from home",
+        "This loop begins on Fm9, not Cm9. Home arrives in the middle, then G7 pushes you out again. That is why it can repeat without feeling finished.",
+        examples: ["night"],
+        heard: Heard(.file, "These are the main chords of 部屋に照らされた光.", Links.room, Links.roomMIDI),
+        tryIt: Step(.live, "Play the loop starting from Cm9. Hear how much calmer it is."),
+        question: Question(
+          "Why does this loop feel restless?",
+          ["It is very fast", "It never plays Cm9", "It starts and ends away from home"], answer: 2,
+          because: "It passes through home without resting there.")),
       Lesson(
-        "bright", "The same notes, in E♭ major",
-        goal: "Turn the key toward the light with only the bass.",
-        why:
-          "E♭ major and C minor share their notes. The Machine Love chorus holds one keyboard shape while the bass moves from F to B♭, then a second while it moves from E♭ to C.",
-        evidence: .measured,
-        steps: [
-          Step(.ears, "Play the example. The right hand changes only once, in bar 3."),
-          Step(.live, "Play the two shapes on Keys and the four bass notes on Bass."),
-          Step(.live, "Loop only bars 3 and 4. Decide which one feels like home."),
-          Step(.live, "Write your own bass line under the same two shapes."),
-        ],
-        doneWhen: "You have one loop that lands on E♭ and one that lands on C.",
-        examples: ["bright"], sources: [Links.machineLove, Links.jamieStems]),
+        "door", "Pull to any chord",
+        "G7 pulls to C. The same trick works anywhere: go up a 5th from your target and play a 7 chord. For A♭, that is E♭7. Its D♭ is outside the key and falls into C.",
+        examples: ["door"],
+        heard: Heard(
+          .file, "E♭7 to A♭maj7 is the turn in the middle of リリックコンプレックス.", Links.lyric,
+          Links.lyricMIDI),
+        tryIt: Step(.live, "Play E♭7 to A♭maj7. Then try C7 to Fm9."),
+        question: Question(
+          "Which chord pulls to Fm?", ["C7", "F7", "B♭7"], answer: 0,
+          because: "C is a 5th above F. C7 pulls to F the way G7 pulls to C.")),
+      Lesson(
+        "twofive", "Set up the pull",
+        "Put a minor chord a 5th above your 7 chord and the pull gets a runway. For E♭7, that is B♭m9. So B♭m9, E♭7, A♭maj7 falls like three steps down.",
+        examples: ["idea-twofive"],
+        heard: Heard(
+          .file, "B♭m9 to E♭7 closes the リリックコンプレックス loop. There it skips A♭ and lands on Cm9.",
+          Links.lyricMIDI),
+        tryIt: Step(.live, "Play B♭m9, E♭7, then choose A♭maj7 or Cm9."),
+        question: Question(
+          "Which bass note sets up G7 this way?", ["A♭", "D", "B♭"], answer: 1,
+          because: "D is a 5th above G.")),
+      Lesson(
+        "drop", "Slide by a half step",
+        "Two chords can connect just because their bass notes touch. F♯dim7 is outside the key, but its bass slides one half step down into Fm9, so it sounds planned.",
+        examples: ["loop-drop"],
+        heard: Heard(.file, "部屋に照らされた光 makes this slide around bars 20 and 24.", Links.roomMIDI),
+        tryIt: Step(.live, "Put F♯dim7 before any Fm9 in your loop."),
+        question: Question(
+          "Why does F♯dim7 to Fm9 sound smooth?",
+          ["Both are major", "They share a root", "The bass moves one half step"], answer: 2,
+          because: "A half-step slide in the bass glues them together.")),
+      Lesson(
+        "passing", "Small chords between big ones",
+        "A passing chord lasts half a beat or so. It is not a stop, only a step on the way. Here D♭/E♭ and D♭/F walk the bass up to A♭.",
+        examples: ["loop-every-step"],
+        heard: Heard(.file, "リリックコンプレックス does this each time it reaches A♭.", Links.lyricMIDI),
+        tryIt: Step(
+          .live, "Before a chord change, add one half-beat chord with a bass note in between."),
+        question: Question(
+          "What is a passing chord for?",
+          ["Joining two bigger chords", "Ending the song", "Replacing the bass line"], answer: 0,
+          because: "It fills the gap and makes the arrival feel earned.")),
+      Lesson(
+        "bright", "One shape, two chords",
+        "Hold one shape in the keys and move only the bass. Each bass note turns the same shape into a new chord. It is an easy way to sound rich.",
+        examples: ["bright"],
+        heard: Heard(
+          .measured, "The Machine Love chorus uses two shapes over four bass notes.",
+          Links.machineLove, Links.jamieStems),
+        tryIt: Step(.live, "Hold B♭2 D3 F3 G3. Play E♭ in the bass, then C."),
+        question: Question(
+          "You keep the keys and change the bass. What happens?",
+          ["Nothing changes", "You get a new chord", "The key must change"], answer: 1,
+          because: "We hear a chord from its bass note up.")),
+      Lesson(
+        "order", "Same chords, new order",
+        "You do not need more chords for a new section. Reorder the ones you have, and let one new chord stand out.",
+        examples: ["loop-whole-section"],
+        heard: Heard(
+          .file,
+          "Bars 17 to 24 of 部屋に照らされた光 reshuffle the loop's chords and add A♭maj9 and F♯dim7.",
+          Links.roomMIDI),
+        tryIt: Step(.live, "Take your four chords and start from the third."),
+        question: Question(
+          "What is the simplest way to get a new section?",
+          ["Add ten new chords", "Change the tempo", "Reorder the chords you have"], answer: 2,
+          because: "Listeners know the sounds already, so a new order feels fresh and related.")),
     ]),
   Stage(
-    id: 3, title: "Groove", outcome: "Your loop moves, even with simple drums.",
+    id: 3, title: "Groove", outcome: "You can make a loop move with a few hits.",
     lessons: [
       Lesson(
-        "swing", "Move the note, not the volume",
-        goal: "Make a beat groove by placement alone.",
-        why:
-          "In 部屋に照らされた光 the lead notes almost all have the same velocity. The feel comes from late offbeat 16ths.",
-        evidence: .file,
-        steps: [
-          Step(.ears, "Compare the straight and swung examples. The volumes are identical."),
-          Step(.live, "Program a kick, snare and 16th hats with every velocity equal."),
-          Step(.live, "Switch the grid to triplet 16ths and move each offbeat 16th later."),
-          Step(.live, "Swing the melody and keys by the same amount."),
-        ],
-        doneWhen: "You nod along with all velocities still equal.",
-        examples: ["straight", "swung"], sources: [Links.room, Links.roomStems]),
+        "grid", "Sixteen slots",
+        "One bar has four beats, and each beat splits into four. That gives 16 slots. Beats land on slots 1, 5, 9 and 13. The rest is where groove lives.",
+        examples: ["straight"],
+        tryIt: Step(.live, "Put a kick on slots 1 and 9, and a snare on 5 and 13."),
+        question: Question(
+          "Which slot is beat 3?", ["3", "9", "12"], answer: 1,
+          because: "Each beat takes four slots, so beat 3 starts on slot 9.")),
       Lesson(
-        "dodge", "Let the bass dodge the kick",
-        goal: "Get a clear low end by arranging instead of processing.",
-        why:
-          "Haraguchi built the bass of 「イ三」 from a pitched kick that never lands on the normal kick, and says clearing the low range matters more than effects.",
-        evidence: .said,
-        steps: [
-          Step(.ears, "Play the example and notice that kick and bass take turns."),
-          Step(.live, "Write a kick pattern first. Then place bass notes only in the gaps."),
-          Step(.live, "Cut lows from Keys and Lead with EQ Eight, starting near 150 Hz."),
-          Step(.live, "Put Utility on the Bass and set Width to 0%."),
-        ],
-        doneWhen: "You can hear every kick and every bass note on small speakers.",
-        examples: ["dodge"], sources: [Links.haraguchiTips]),
+        "swing", "Late, not louder",
+        "Swing delays every second 16th a little. Nothing gets louder. Only the timing changes, and the beat starts to bounce.",
+        examples: ["straight", "swung"],
+        heard: Heard(
+          .file, "部屋に照らされた光 swings its 16ths while the lead stays at almost one volume.",
+          Links.roomMIDI),
+        tryIt: Step(.live, "Delay every second 16th in your hats. Leave the velocities alone."),
+        question: Question(
+          "What does swing change?", ["The volume", "The tempo", "When the offbeat notes land"],
+          answer: 2,
+          because: "It moves the in-between notes later.")),
       Lesson(
-        "drumslast", "Write the drums last",
-        goal: "Find a beat you would not have programmed first.",
-        why:
-          "Haraguchi often writes harmony, melody and bass before drums. A finished beat pulls everything else into its grid.",
-        evidence: .said,
-        steps: [
-          Step(.live, "Mute the drums. Loop your keys, bass and any melody."),
-          Step(.paper, "Mark the beats that already feel strong."),
-          Step(.live, "Add only a kick and one short sound, supporting those beats."),
-          Step(.live, "Stop as soon as it moves. Fewer drums is a valid answer."),
-        ],
-        doneWhen: "Muting the drums hurts, but the loop still works.",
-        sources: [Links.haraguchiOrder, Links.thirtyMinutes]),
+        "early", "Arrive early",
+        "Change chord an eighth note before the bar line and the music leans forward. Your ear expects the change on beat 1, so early feels urgent.",
+        examples: ["loop-every-step"],
+        heard: Heard(.file, "E♭7 and B♭m9 both come in early in リリックコンプレックス.", Links.lyricMIDI),
+        tryIt: Step(.live, "Pull one chord in your loop an eighth note earlier."),
+        question: Question(
+          "What does an early chord do?",
+          ["Pushes the music forward", "Slows the song down", "Changes the key"], answer: 0,
+          because: "It lands before you expect it, which adds energy.")),
+      Lesson(
+        "dodge", "Take turns",
+        "Kick and bass share the same low space. If they start together, they blur. Put bass notes in the gaps between kicks and both stay clear.",
+        examples: ["dodge"],
+        heard: Heard(
+          .said, "Haraguchi built the bass of 「イ三」 so that it never lands on the normal kick.",
+          Links.haraguchiTips),
+        tryIt: Step(.live, "Write a kick first, then place bass notes only in the gaps."),
+        question: Question(
+          "Kick and bass sound muddy. What do you try first?",
+          ["Turn both up", "Move the bass off the kick", "Add reverb"], answer: 1,
+          because: "Better timing fixes it before any effect does.")),
+      Lesson(
+        "drumslast", "Fewer drums",
+        "Chords, bass and melody already have strong moments. Drums only need to support those. Written last, they usually end up simpler and fit better.",
+        heard: Heard(
+          .said, "Haraguchi often writes harmony, melody and bass before the drums.",
+          Links.haraguchiOrder, Links.thirtyMinutes),
+        tryIt: Step(.live, "Mute your drums. Add back only a kick and one short sound."),
+        question: Question(
+          "Why write drums last?",
+          [
+            "Drums are less important", "It saves computer power",
+            "They can support what is already there",
+          ], answer: 2,
+          because: "You can hear where the song needs a push.")),
     ]),
   Stage(
-    id: 4, title: "Teto", outcome: "Teto sings your chorus and sounds intended.",
+    id: 4, title: "Melody and voice", outcome: "You can write a hook and make Teto sing it.",
     lessons: [
       Lesson(
-        "hook", "Write a hook for a machine",
-        goal: "Write a four-bar melody that uses repeated notes.",
-        why:
-          "In リリックコンプレックス the commonest move in the melody is no move at all: the same note again, in quick 16ths. Small steps come next.",
-        evidence: .file,
-        steps: [
-          Step(.ears, "Play the example. Count how often the pitch stays put."),
-          Step(.live, "Over your A♭ door loop, write a rhythm on one note, C4 in Live."),
-          Step(.live, "Change a few notes by one step. Start the phrase just before the bar."),
-          Step(.live, "Add one bigger leap, and put it on your most important moment."),
-        ],
-        doneWhen: "You can sing it back an hour later.",
-        examples: ["hook"], sources: [Links.lyric, Links.lyricMIDI]),
+        "chordtones", "Safe notes and spicy notes",
+        "Notes inside the chord sound settled. Notes outside it sound restless and want to step to a neighbour. A good melody uses both.",
+        examples: ["hook"],
+        tryIt: Step(.live, "Over Fm9, hold A♭. Then hold B♭ and let it fall to A♭."),
+        question: Question(
+          "Which note sounds most settled over Fm?", ["A♭", "B♭", "B"], answer: 0,
+          because: "A♭ is the 3rd of F minor, so it is part of the chord.")),
       Lesson(
-        "words", "Hide two meanings in one title",
-        goal: "Write a title and eight short lines in Japanese.",
-        why:
-          "にほしか's titles often say two things. いえない is both 言えない and 癒えない. 囚囚がつかない swaps the kanji in 収拾がつかない.",
-        evidence: .file,
-        steps: [
-          Step(.paper, "List five words for one small, specific feeling."),
-          Step(.paper, "For each, look for a homophone or a kanji you can swap."),
-          Step(.paper, "Write eight lines. Start three of them the same way."),
-          Step(.paper, "Say them out loud. Fix any line where the melody fights the pitch accent."),
-        ],
-        doneWhen: "Someone who reads Japanese notices the second meaning without being told.",
-        sources: [Links.ienai, Links.haraguchiOrder]),
+        "hook", "Repeat the note",
+        "A hook does not need to jump around. Repeating one note in a catchy rhythm is easy to remember, and it suits a synthetic voice. Then one leap stands out.",
+        examples: ["hook"],
+        heard: Heard(
+          .file, "In リリックコンプレックス the commonest melody move is the same note again.", Links.lyric,
+          Links.lyricMIDI),
+        tryIt: Step(.live, "Write a rhythm on C4. Move only two notes by one step."),
+        question: Question(
+          "What makes a leap stand out?",
+          ["Many other leaps", "Small moves around it", "A faster tempo"], answer: 1,
+          because: "Contrast does it. One leap among repeats gets noticed.")),
       Lesson(
-        "import", "Give the melody to Teto",
-        goal: "Move your hook from Live into Synthesizer V.",
-        why:
-          "Haraguchi writes the melody on a synth, then imports the MIDI. That method was described for Miku in VOCALOID, but the order works here too.",
-        evidence: .said,
-        steps: [
-          Step(.live, "Right-click your hook clip and export it as a MIDI file."),
-          Step(.synthV, "Import the MIDI, pick Teto, and match the project tempo to Live."),
-          Step(.synthV, "Enter your lyrics in kana, one mora per note."),
-          Step(.synthV, "Leave tiny gaps between notes you want to sound crisp."),
-          Step(.synthV, "Render to WAV and drop it at the same bar in Live."),
-        ],
-        doneWhen: "The vocal lines up with your lead synth when both play.",
-        examples: ["hook"], sources: [Links.haraguchiMiku]),
+        "falling", "New chord, new feeling",
+        "The same melody note means something different over each bass note. So you can keep a melody still and let the harmony tell the story.",
+        examples: ["falling"],
+        heard: Heard(
+          .listener,
+          "An analysis of 『イ三』 describes one melody over a bass that falls by half steps.",
+          Links.haraguchiAnalysis),
+        tryIt: Step(.live, "Hold G in the melody and walk the bass down from C."),
+        question: Question(
+          "The melody stays on G. What can change its feeling?",
+          ["Nothing", "Only the volume", "The chord under it"], answer: 2,
+          because: "We hear a note against what is below it.")),
       Lesson(
-        "tuning", "Tune like a machine on purpose",
-        goal: "Hear what instant pitch changes do to a voice.",
-        why:
-          "The ROT FOR CLOUT vocal file sets note transitions to zero, so Teto jumps between notes. Jamie Paige also asks for no automatic pitch. にほしか has not published a tuning method.",
-        evidence: .file,
-        steps: [
-          Step(.synthV, "Duplicate your vocal so you can compare two versions."),
-          Step(.synthV, "On the copy, turn off automatic pitch and set transition times to zero."),
-          Step(.synthV, "Add vibrato by hand to two long notes only."),
-          Step(.ears, "Compare. Keep the instant version for lines that should bite."),
-        ],
-        doneWhen: "You chose a transition style per phrase, for a reason.",
-        sources: [Links.jamiePitch, Links.jamieStems]),
+        "words", "Two meanings in one title",
+        "Japanese is full of words that sound the same. Swap the kanji and one title says two things at once.",
+        heard: Heard(
+          .file, "にほしか's いえない can be 言えない (can't say) or 癒えない (won't heal).", Links.ienai),
+        tryIt: Step(.ears, "Play いえない and listen for both meanings."),
+        question: Question(
+          "How does いえない hold two meanings?",
+          ["Two words share one sound", "It is slang", "It is sung twice"], answer: 0,
+          because: "Written in kana, it does not choose between them.")),
       Lesson(
-        "quarter", "Climb by quarter tones",
-        goal: "Make a repeated phrase rise through the cracks.",
-        why:
-          "ROT FOR CLOUT repeats a chorus phrase that climbs in quarter tones. The file shows notes detuned by exactly 50 cents.",
-        evidence: .file,
-        steps: [
-          Step(.synthV, "Write five short notes on the same pitch."),
-          Step(.synthV, "Detune the second by 50 cents. Raise the third by a half step."),
-          Step(.synthV, "Continue: a half step plus 50 cents, then a whole step."),
-          Step(.live, "Put it right before your chorus and keep the chord still underneath."),
-        ],
-        doneWhen: "It sounds like rising panic instead of a mistake.",
-        sources: [Links.rotForClout, Links.rotNotes]),
+        "import", "One mora, one note",
+        "Japanese lyrics are counted in mora, not syllables. きょう is two: きょ and う. Start with one note for each, then join notes only where you want a smoother line.",
+        heard: Heard(
+          .said,
+          "Haraguchi writes the tune on a synth first, then imports it. That was described for Miku.",
+          Links.haraguchiMiku),
+        tryIt: Step(.synthV, "Import a short melody as MIDI and type one kana per note."),
+        question: Question(
+          "How many notes does とうきょう start with?", ["2", "4", "5"], answer: 1,
+          because: "と・う・きょ・う is four mora.")),
       Lesson(
-        "sections", "One Teto per section",
-        goal: "Change the voice when the song changes.",
-        why:
-          "In ROT FOR CLOUT, the verse uses Cute at 150 and the pre-chorus uses Mellow at 150 with more breath. Tension stays at 0.74.",
-        evidence: .file,
-        steps: [
-          Step(.synthV, "Split verse, pre-chorus and chorus into separate groups or tracks."),
-          Step(
-            .synthV, "Give each its own vocal mode. Names and ranges depend on your voicebank."),
-          Step(.synthV, "Add a harmony above or below the chorus using notes from the chord."),
-          Step(.live, "Turn the harmony down until you miss it only when it is muted."),
-        ],
-        doneWhen: "You can tell which section is playing from the voice alone.",
-        sources: [Links.jamieStems]),
+        "tuning", "Slide or jump",
+        "A person slides between notes. Set that slide to zero and the voice jumps, which sounds like a machine. Neither is wrong. It is a style choice.",
+        heard: Heard(
+          .file,
+          "The ROT FOR CLOUT vocal file has transitions at zero. にほしか has not shared a tuning method.",
+          Links.jamiePitch, Links.jamieStems),
+        tryIt: Step(.synthV, "Copy a phrase and set the transition times to zero. Compare."),
+        question: Question(
+          "What makes a voice sound more robotic?",
+          ["More breath", "Longer slides", "Instant jumps between notes"], answer: 2,
+          because: "Real voices cannot change pitch instantly.")),
+      Lesson(
+        "quarter", "Between the keys",
+        "A half step is 100 cents. Detune a note by 50 cents and it falls between two piano keys. Climb that way and it feels like rising panic.",
+        heard: Heard(
+          .file, "ROT FOR CLOUT has a chorus phrase that climbs in 50-cent steps.",
+          Links.rotForClout, Links.rotNotes),
+        tryIt: Step(.synthV, "Repeat one note four times. Raise each by 50 cents more."),
+        question: Question(
+          "How far is 50 cents?", ["Half of a half step", "A whole step", "An octave"], answer: 0,
+          because: "100 cents is one piano key, so 50 is halfway.")),
+      Lesson(
+        "sections", "A voice for each section",
+        "Changing the voice tells people the song has moved on. A bright verse and a soft, breathy pre-chorus feel like two places.",
+        heard: Heard(
+          .file,
+          "ROT FOR CLOUT uses Cute in the verse, then Mellow with more breath in the pre-chorus.",
+          Links.jamieStems),
+        tryIt: Step(.synthV, "Give your verse and chorus different vocal modes."),
+        question: Question(
+          "Why change the voice between sections?",
+          ["To hide mistakes", "To mark a new part of the song", "To save time"], answer: 1,
+          because: "The ear notices a new voice even before new chords.")),
     ]),
   Stage(
-    id: 5, title: "Sound", outcome: "You have a small palette that sounds like you.",
+    id: 5, title: "Sound", outcome: "You know what each knob is for.",
     lessons: [
       Lesson(
-        "palette", "Choose five sounds",
-        goal: "Limit the song to five sounds with different jobs.",
-        why:
-          "人マニア keeps few sounds playing at once and gives unrelated samples drum roles, according to one producer's analysis. Contrast does the work.",
-        evidence: .listener,
-        steps: [
-          Step(.live, "Pick one each: soft keys, blunt bass, bright pluck, dry drum, odd noise."),
-          Step(.live, "Build the pluck in Drift with a short decay and no sustain."),
-          Step(.live, "Solo pairs. Replace any two sounds that could be mistaken for each other."),
-          Step(.live, "Save the set of tracks as your own template."),
-        ],
-        doneWhen: "You can name each sound's job in one word.",
-        sources: [Links.hitoManiaColumn]),
+        "envelope", "The shape of a sound",
+        "Attack is how fast a sound starts. Decay is how fast it falls. Sustain is the level it holds. A pluck has a fast attack, a short decay and no sustain.",
+        tryIt: Step(.live, "In Drift, set sustain to zero and shorten the decay."),
+        question: Question(
+          "You want a pluck. What do you do with sustain?",
+          ["Turn it down", "Turn it up", "Leave it at half"], answer: 0,
+          because: "With no sustain, the sound dies away by itself.")),
       Lesson(
-        "snare", "Build a snare from a kick",
-        goal: "Make a drum nobody else has.",
-        why:
-          "Haraguchi turned the attack of a kick into a snare with saturation, reverb and heavy transient shaping. The chain below is a shorter version for Live Standard.",
-        evidence: .said,
-        steps: [
-          Step(.live, "Load a kick in Simpler and shorten it until only the click is left."),
-          Step(.live, "Add Saturator, then Reverb at about 25% wet with a short decay."),
-          Step(
-            .live, "Add Drum Buss and raise Transients. Without Drum Buss, use Overdrive."),
-          Step(.live, "Cut the lows with EQ Eight and resample the result to a new clip."),
-        ],
-        doneWhen: "It works as a snare in your loop.",
-        sources: [Links.haraguchiTips]),
+        "palette", "Few sounds, big contrast",
+        "Five sounds that differ are stronger than twenty that blend. Give each one a job: soft, blunt, bright, dry, odd.",
+        heard: Heard(
+          .listener, "One producer's analysis says 人マニア keeps only a few sounds playing at once.",
+          Links.hitoManiaColumn),
+        tryIt: Step(.live, "Solo two sounds. If you could mix them up, replace one."),
+        question: Question(
+          "What makes a small palette work?",
+          ["Expensive plugins", "Each sound is clearly different", "Everything is loud"], answer: 1,
+          because: "Contrast lets every sound be heard.")),
       Lesson(
-        "room", "Make a tiny metal room",
-        goal: "Turn a plain sound into a strange space.",
-        why:
-          "Haraguchi sets Live's Reverb to its smallest values, 0.5 ms predelay, 200 ms decay and 0.22 size, then stacks copies in a row.",
-        evidence: .said,
-        steps: [
-          Step(.live, "Put Reverb on a short piano note and use the three values above."),
-          Step(.live, "Duplicate the Reverb two or three times in a row."),
-          Step(.live, "Turn your speakers down first, then raise the level at the end."),
-          Step(.live, "Use it on one sound only, so the space feels like an object."),
-        ],
-        doneWhen: "The original piano is hard to recognise.",
-        sources: [Links.haraguchiTips]),
+        "snare", "Saturation adds bite",
+        "Saturation bends a sound and creates new, higher overtones. A dull hit gets brighter and seems louder. That is how a kick can turn into a snare.",
+        heard: Heard(
+          .said,
+          "Haraguchi made a snare from the attack of a kick with saturation, reverb and transient shaping.",
+          Links.haraguchiTips),
+        tryIt: Step(.live, "Shorten a kick to its click, then add Saturator."),
+        question: Question(
+          "What does saturation add?", ["Echoes", "Silence", "New overtones"], answer: 2,
+          because: "Those overtones are why it cuts through.")),
       Lesson(
-        "chops", "Play a voice like a drum",
-        goal: "Turn speech into rhythm.",
-        why:
-          "Haraguchi chops traditional spoken and sung recordings with Beats warp and pitches them up. Jamie Paige reused vocal chops from an older song in ROT FOR CLOUT.",
-        evidence: .said,
-        steps: [
-          Step(.live, "Record yourself saying one short sentence."),
-          Step(.live, "Set the clip to Beats warp and pitch it up five to twelve semitones."),
-          Step(.live, "Slice it to a new MIDI track and play the slices like a kit."),
-          Step(.live, "Replace two hats or one snare with a slice."),
-        ],
-        doneWhen: "The voice adds rhythm, even though the words are gone.",
-        sources: [Links.haraguchiInterview, Links.rotNotes]),
+        "room", "Tiny rooms sound like metal",
+        "Reverb is thousands of fast echoes. Make the room tiny and they arrive so close together that you hear a metallic tone instead of a space.",
+        heard: Heard(
+          .said, "Haraguchi uses Live's Reverb at its smallest size and stacks copies in a row.",
+          Links.haraguchiTips),
+        tryIt: Step(
+          .live, "Turn your speakers down. Set Reverb to its smallest size and shortest decay."),
+        question: Question(
+          "A tiny reverb sounds like what?", ["Something metallic", "A cathedral", "Nothing"],
+          answer: 0,
+          because: "The echoes are so close that they blend into a tone.")),
       Lesson(
-        "falling", "Hold the note, drop the floor",
-        goal: "Make one melody note mean six different things.",
-        why:
-          "An analysis of Haraguchi's 『イ三』 describes one melody set over a bass that falls by half steps.",
-        evidence: .listener,
-        steps: [
-          Step(.ears, "Play the example. The top note never changes."),
-          Step(.live, "Add one note in the middle of each pair to turn it into a chord."),
-          Step(.live, "Put it before a chorus so the bass falls into Cm9 or E♭maj9."),
-        ],
-        doneWhen: "The held note feels different over each bass note.",
-        examples: ["falling"], sources: [Links.haraguchiAnalysis]),
+        "chops", "A voice can be a drum",
+        "Consonants are short bursts of noise, just like hats and snares. Cut a voice into slices and you can play it as a kit.",
+        heard: Heard(
+          .said, "Haraguchi chops old spoken and sung recordings and pitches them up.",
+          Links.haraguchiInterview),
+        tryIt: Step(.live, "Slice a spoken sentence to a new MIDI track and play it."),
+        question: Question(
+          "Why do voice slices work as drums?",
+          ["Voices are always in key", "Consonants are short noise bursts", "They have no pitch"],
+          answer: 1,
+          because: "A sharp t or k acts like a hat.")),
+      Lesson(
+        "mix", "Make room for the voice",
+        "Two sounds in the same range hide each other. Words live mostly in the middle, so cut the keys a little there instead of turning the vocal up.",
+        heard: Heard(
+          .measured,
+          "In previews, にほしか's songs put more energy in the middle and less in the deep bass than the other two.",
+          Links.sad),
+        tryIt: Step(.live, "Put EQ Eight on Keys and dip 1 to 3 kHz a little."),
+        question: Question(
+          "The words are hard to hear. What do you try first?",
+          ["Add more reverb", "Turn everything up", "Cut the keys where the voice sits"], answer: 2,
+          because: "Clearing space beats adding volume.")),
     ]),
   Stage(
-    id: 6, title: "Songs", outcome: "Three finished songs, the last one entirely yours.",
+    id: 6, title: "Songs", outcome: "You can turn a loop into a finished song.",
     lessons: [
       Lesson(
-        "layers", "Add, and rarely remove",
-        goal: "Turn a loop into a minute of music.",
-        why:
-          "In the stems of 部屋に照らされた光, parts join about every eight bars and most of them stay. The vocal ends early and the band plays on.",
-        evidence: .measured,
-        steps: [
-          Step(.ears, "Play the example and name each part as it joins."),
-          Step(.live, "Copy your loop across 24 bars and delete almost everything from the start."),
-          Step(.live, "Bring in one new part every four or eight bars."),
-          Step(.live, "End the vocal before the music ends. Let the band have the last word."),
-        ],
-        doneWhen: "Every eight bars has something the last eight did not.",
-        examples: ["layers"], sources: [Links.roomStems]),
+        "layers", "Add one thing at a time",
+        "A loop becomes a song when something changes. The easiest change is adding one part every eight bars. The chords can stay the same.",
+        examples: ["layers"],
+        heard: Heard(
+          .measured, "In 部屋に照らされた光 parts join about every eight bars, and most stay.",
+          Links.roomStems),
+        tryIt: Step(.live, "Copy your loop for 24 bars. Start with only the keys."),
+        question: Question(
+          "How do you keep a repeating loop interesting?",
+          ["Add or remove a part", "Repeat it louder", "Never repeat it"], answer: 0,
+          because: "One clear change every few bars is enough.")),
       Lesson(
-        "break", "Break the groove, then land",
-        goal: "Make the chorus feel bigger without making it louder.",
-        why:
-          "Haraguchi describes a B section that deliberately upsets the groove, so the chorus lands on a plain, straight beat.",
-        evidence: .said,
-        steps: [
-          Step(.live, "Write four bars before the chorus and take out the steady kick."),
-          Step(.live, "Move the accents to unexpected places, or leave one beat empty."),
-          Step(.live, "Start the chorus with a kick on every beat."),
-        ],
-        doneWhen: "The first beat of the chorus feels like landing.",
-        sources: [Links.haraguchiGroove]),
+        "break", "Trip, then land",
+        "Upset the beat before the chorus: drop the kick, leave a gap, shift an accent. A plain, steady beat then feels huge.",
+        heard: Heard(
+          .said,
+          "Haraguchi describes breaking the groove before the chorus of 人マニア, then landing it straight.",
+          Links.haraguchiGroove),
+        tryIt: Step(.live, "Remove the kick for the four bars before your chorus."),
+        question: Question(
+          "How can a chorus feel bigger without more volume?",
+          ["Add ten layers", "Unsettle the part before it", "Make it longer"], answer: 1,
+          because: "The contrast does the work.")),
       Lesson(
-        "mix", "Mix around the voice",
-        goal: "Keep every word clear.",
-        why:
-          "In store previews, にほしか's songs put more of their energy where the voice sits, and less in the sub-bass, than the other two artists.",
-        evidence: .measured,
-        steps: [
-          Step(.live, "Turn everything down. Bring up the vocal first, then drums, then bass."),
-          Step(.live, "Add the other parts until the words begin to blur, then back off."),
-          Step(.live, "Where Keys and vocal clash, cut Keys a little between 1 and 3 kHz."),
-          Step(.ears, "Listen on laptop speakers and earphones. Fix what disappears."),
-        ],
-        doneWhen: "You can follow the lyrics on laptop speakers.",
-        sources: [Links.sad]),
+        "chorusfirst", "Start with the best part",
+        "Finish the chorus first. The verse is then the chorus with things taken away, so they belong together and the chorus still wins.",
+        heard: Heard(
+          .said, "Jamie Paige describes finishing one full chorus first, then working outward.",
+          Links.jamieInterview),
+        tryIt: Step(.live, "Copy your chorus. Remove half the parts and call it a verse."),
+        question: Question(
+          "What is a quick way to write a verse?",
+          ["Use a new key", "Write ten new parts", "Take parts away from the chorus"], answer: 2,
+          because: "It leaves the chorus somewhere to grow.")),
       Lesson(
-        "song1", "Song 1: C minor, under 90 seconds",
-        goal: "Finish something small.",
-        why:
-          "Half of the にほしか tracks measured are about 2:10 or shorter, and several are under 90 seconds. A short song is a real song.",
-        evidence: .measured,
-        steps: [
-          Step(.live, "Use Night Loop or the A♭ door. Keep one loop for the whole song."),
-          Step(.synthV, "Write one verse and one chorus for Teto."),
-          Step(.live, "Arrange it with the layers lesson. Use your five sounds."),
-          Step(.live, "Export it, wait a day, and fix no more than three things."),
-          Step(.paper, "Give it a title with two meanings."),
-        ],
-        doneWhen: "There is a WAV file you would play for a friend."),
+        "short", "Short songs count",
+        "You do not need four minutes. One verse and two choruses can be a whole song, and finishing teaches you more than starting again.",
+        heard: Heard(
+          .measured, "Half of the にほしか tracks measured are about 2:10 or shorter.",
+          Links.nihoshikaPage),
+        tryIt: Step(.live, "Arrange one loop into 60 seconds with a beginning and an end."),
+        question: Question(
+          "What is the best goal for a first song?",
+          ["Finish a short one", "Make it four minutes", "Make it perfect"], answer: 0,
+          because: "Every finished song teaches you the parts a loop cannot.")),
       Lesson(
-        "song2", "Song 2: E♭ major, chorus first",
-        goal: "Write from the best part outward.",
-        why:
-          "Jamie Paige describes finishing one full chorus first, then building the rest of the song around it.",
-        evidence: .said,
-        steps: [
-          Step(.live, "Finish eight bars of chorus, with vocal, drums and every main sound."),
-          Step(.live, "Write a verse by removing things from the chorus."),
-          Step(.live, "Add the A♭ door once, where it will surprise someone."),
-          Step(.synthV, "Give each section its own Teto."),
-          Step(.live, "Hide a few notes of the chorus melody in the intro."),
-        ],
-        doneWhen: "The verse makes you want the chorus.",
-        examples: ["bright"], sources: [Links.jamieInterview]),
-      Lesson(
-        "song3", "Song 3: yours",
-        goal: "Break one rule from each artist.",
-        why: "The point of learning their habits is to choose which ones to keep.",
-        evidence: .idea,
-        steps: [
-          Step(.paper, "Reread your notes from the first stage. Pick the feeling to aim for."),
-          Step(.paper, "Choose one habit from each artist to keep, and one to break."),
-          Step(.live, "Move between C minor and E♭ major at least once."),
-          Step(.live, "Finish it, then ask one person which moment they remember."),
-          Step(.paper, "Publish it, or write down what would make you ready to."),
-        ],
-        doneWhen: "It sounds like someone who loves those three, and is not any of them.",
-        examples: ["door", "bright"]),
+        "yours", "Keep one, break one",
+        "Style is a set of choices. Keep one habit from each artist and break another on purpose. What is left over starts to sound like you.",
+        tryIt: Step(.live, "Start with one にほしか loop. Change one chord and the whole rhythm."),
+        question: Question(
+          "How do you turn influence into your own style?",
+          [
+            "Copy one song exactly", "Choose what to keep and what to change",
+            "Avoid listening to others",
+          ], answer: 1,
+          because: "Choosing is the style.")),
     ]),
 ]
 

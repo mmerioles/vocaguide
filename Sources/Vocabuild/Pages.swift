@@ -15,13 +15,13 @@ struct TodayView: View {
   }
 
   var body: some View {
-    Page(title: "Today", subtitle: "One lesson, one small thing made.") {
+    Page(title: "Today", subtitle: "One small idea at a time.") {
       if let next = store.progress.nextLesson(in: allLessons) {
         nextLesson(next)
       } else {
         Panel {
           Text("Every lesson is done").font(.title2.bold())
-          Text("Start song four. Your notes and chords are still here when you want them.")
+          Text("The chords and loops are still here when you want them.")
         }
       }
       Panel {
@@ -52,8 +52,8 @@ struct TodayView: View {
   private func nextLesson(_ next: Lesson) -> some View {
     Panel {
       Text(next.title).font(.title.bold())
-      Text(next.goal).font(.title3)
-      Button(store.progress.finishedSteps.isEmpty ? "Start here" : "Continue") {
+      Text(next.idea).font(.title3).lineSpacing(4)
+      Button(store.progress.finishedLessons.isEmpty ? "Start here" : "Continue") {
         open("lesson:\(next.id)")
       }
       .buttonStyle(.borderedProminent)
@@ -67,7 +67,7 @@ struct RoadmapView: View {
   @Environment(ProgressStore.self) private var store
 
   var body: some View {
-    Page(title: "Roadmap", subtitle: "Six stages, from listening to three finished songs.") {
+    Page(title: "Roadmap", subtitle: "\(allLessons.count) short lessons, one idea each.") {
       ForEach(curriculum) { stage in
         VStack(alignment: .leading, spacing: 10) {
           HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -97,10 +97,7 @@ struct RoadmapView: View {
         Image(systemName: done ? "checkmark.circle.fill" : "circle")
           .foregroundStyle(done ? Theme.accent : Theme.quiet)
           .accessibilityLabel(done ? "Done" : "Not done")
-        VStack(alignment: .leading, spacing: 2) {
-          Text(lesson.title).fontWeight(.medium)
-          Text(lesson.goal).foregroundStyle(Theme.quiet)
-        }
+        Text(lesson.title).fontWeight(.medium)
         Spacer()
         Image(systemName: "chevron.right").foregroundStyle(Theme.quiet).accessibilityHidden(true)
       }
@@ -197,7 +194,9 @@ private struct Rating: View {
 
 struct ChordsView: View {
   @Environment(Player.self) private var player
-  @AppStorage("loopMood") private var mood = Mood.artists
+  @AppStorage("loopMood") private var mood = Mood.nihoshika
+  @AppStorage("chordSong") private var songID = "heya"
+  @State private var problem: String?
 
   var body: some View {
     Page(
@@ -210,6 +209,7 @@ struct ChordsView: View {
         "Note names follow Live, where middle C is C3. Other programs may call the same note C4."
       )
       .foregroundStyle(Theme.quiet)
+      nihoshikaSection
       Text("\(loops.count) loops to steal from").font(.title2.bold())
       Picker("Mood", selection: $mood) {
         ForEach(Mood.allCases) { Text($0.rawValue).tag($0) }
@@ -220,6 +220,34 @@ struct ChordsView: View {
       LazyVStack(spacing: 14) {
         ForEach(loops.filter { $0.mood == mood }) {
           ExampleView(example: $0.example, evidence: $0.evidence)
+        }
+      }
+    }
+  }
+
+  private var nihoshikaSection: some View {
+    VStack(alignment: .leading, spacing: 14) {
+      Text("にほしか\u{2019}s chords").font(.title2.bold())
+      Picker("Song", selection: $songID) {
+        ForEach(nihoshikaChords) { Text($0.title).tag($0.id) }
+      }
+      .pickerStyle(.segmented)
+      .labelsHidden()
+      .onChange(of: songID) { player.stop() }
+      if let song = nihoshikaChords.first(where: { $0.id == songID }) {
+        HStack {
+          VStack(alignment: .leading, spacing: 4) {
+            Text(song.note).foregroundStyle(Theme.quiet)
+            EvidenceLabel(evidence: .file)
+          }
+          Spacer()
+          SaveMIDIButton(
+            title: "Save all \(song.chords.count) as MIDI…", example: song.example,
+            problem: $problem)
+        }
+        if let problem { Text(problem).foregroundStyle(Theme.warning) }
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 210), spacing: 12)], spacing: 12) {
+          ForEach(song.chords) { chord in chordButton(chord) }
         }
       }
     }
@@ -246,36 +274,5 @@ struct ChordsView: View {
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
-  }
-}
-
-struct NotesView: View {
-  let open: (String) -> Void
-  @Environment(ProgressStore.self) private var store
-
-  private var written: [(lesson: Lesson, text: String)] {
-    allLessons.compactMap { lesson in
-      store.progress.lessonNotes[lesson.id].map { (lesson, $0) }
-    }
-  }
-
-  var body: some View {
-    Page(title: "Notes", subtitle: "Everything you wrote while learning.") {
-      if written.isEmpty {
-        Panel {
-          Text("Nothing here yet. Notes you write in a lesson are collected on this page.")
-          Button("Start with listening") { open("lesson:listen") }
-        }
-      }
-      ForEach(written, id: \.lesson.id) { entry in
-        Panel {
-          Button(entry.lesson.title) { open("lesson:\(entry.lesson.id)") }
-            .buttonStyle(.link)
-            .foregroundStyle(Theme.accent)
-            .font(.headline)
-          Text(entry.text).textSelection(.enabled)
-        }
-      }
-    }
   }
 }

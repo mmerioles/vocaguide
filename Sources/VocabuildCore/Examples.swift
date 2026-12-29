@@ -171,6 +171,6 @@ public enum Examples {
 
   public static func chord(_ chord: Chord) -> Example {
     example(
-      chord.name, chord.name, chord.feeling, tempo: 90, bars: 1, notes: comp([chord], hits: long))
+      chord.id, chord.name, chord.feeling, tempo: 90, bars: 1, notes: comp([chord], hits: long))
   }
 }
