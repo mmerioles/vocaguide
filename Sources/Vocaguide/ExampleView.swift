@@ -9,6 +9,8 @@ struct ExampleView: View {
   @Environment(Player.self) private var player
   @State private var problem: String?
   @State private var showsMelody: Bool
+  /// One switch for every example, so it stays on while browsing songs.
+  @AppStorage("showsDrums") private var showsDrums = false
 
   init(example: Example, evidence: Evidence? = nil, canWriteMelody: Bool = true) {
     original = example
@@ -18,11 +20,13 @@ struct ExampleView: View {
   }
 
   private var example: Example {
-    canToggleMelody ? original.melody(showsMelody) : original
+    let tune = canToggleMelody ? original.melody(showsMelody) : original
+    return canAddDrums && showsDrums ? tune.addingDrums() : tune
   }
   private var canToggleMelody: Bool {
     !original.chords.isEmpty && (original.hasMelody || canWriteMelody)
   }
+  private var canAddDrums: Bool { !original.chords.isEmpty && !original.hasDrums }
   private var isPlaying: Bool { player.playingID == example.id }
 
   var body: some View {
@@ -54,8 +58,17 @@ struct ExampleView: View {
             )
             .onChange(of: showsMelody) { if isPlaying { player.restart(example) } }
         }
+        if canAddDrums {
+          Toggle("Drums", isOn: $showsDrums).toggleStyle(.checkbox)
+            .help("Add a simple beat written by this app")
+            .onChange(of: showsDrums) { if isPlaying { player.restart(example) } }
+        }
         Spacer()
         SaveMIDIButton(title: "Save MIDI…", example: example, problem: $problem)
+      }
+      if canAddDrums && showsDrums && !canWriteMelody {
+        Text("The drums are a simple beat by this app, not the song's own.")
+          .font(.caption).foregroundStyle(Theme.quiet)
       }
       if let message = problem ?? player.problem {
         Text(message).foregroundStyle(Theme.warning)

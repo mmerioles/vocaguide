@@ -36,6 +36,7 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 - Every finished lesson adds a piece to one growing track, with a soft chime that can be turned off.
 - Playback: one-shot, loop, switching and fast clicks checked with muted output.
 - 45 loops, each with an optional melody.
+- A Drums checkbox, off at first, adds one simple beat by this app to any chord example: tests check that nothing else changes, and a screenshot shows it on a song.
 - Real rhythm and bass for 107 of 108 songs and a real melody for 105, kept outside the repository: every song loads in a test, the three corrected MIDI songs are unchanged after installation, and the checks are in `docs/RESEARCH.md`. 囚囚がつかない and 常日頃から have no melody, and 幽艶 has chord names only. 29 of 368 sections have no bass. Not checked by ear.
 - Chord catalog of 108 songs, section by section, on a Chords page with one tab per artist and one for general loops: a test checks each chord name against its notes, and a separate script compared the Exact songs with the released MIDI. Not checked by ear.
 - MIDI export: all 11 examples open in an independent reader.
