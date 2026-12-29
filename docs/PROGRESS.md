@@ -28,7 +28,7 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 
 ## Done
 
-- Added the MIDI Steps logo to the README and app. Verified the signed release bundle, all 10 icon sizes, 36 tests and lint.
+- Applied the original blue and mint ribbon V to the README and app. Verified the signed release bundle, all 10 icon sizes, 36 tests and lint.
 
 - Checked 1,719 bass notes across 14 にほしか instrumentals. Lowered 20 estimates in アガリ症 and five in 着包み by an octave after checking harmonics, stereo channels and repeats. Local backups are in review/pass3. Only these pitches changed, all 15,164 exported notes read back, and 36 tests and lint passed.
 
