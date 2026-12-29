@@ -13,7 +13,7 @@ struct VocabuildApp: App {
         .environment(store)
         .environment(player)
         .preferredColorScheme(.dark)
-        .tint(Theme.red)
+        .tint(Theme.accent)
         .foregroundStyle(Theme.text)
         .frame(minWidth: 860, minHeight: 560)
     }
@@ -49,7 +49,8 @@ struct RootView: View {
     } detail: {
       VStack(spacing: 0) {
         if let problem = store.problem {
-          Text(problem).padding().frame(maxWidth: .infinity).background(Theme.red)
+          Text(problem).padding().frame(maxWidth: .infinity).foregroundStyle(Theme.background)
+            .background(Theme.warning)
         }
         content
       }

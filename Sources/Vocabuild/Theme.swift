@@ -2,44 +2,21 @@ import SwiftUI
 import VocabuildCore
 
 enum Theme {
-  static let background = Color(red: 0.098, green: 0.090, blue: 0.102)
-  static let panel = Color(red: 0.145, green: 0.133, blue: 0.149)
-  static let line = Color(red: 0.255, green: 0.231, blue: 0.259)
-  static let text = Color(red: 0.957, green: 0.933, blue: 0.929)
-  static let quiet = Color(red: 0.706, green: 0.667, blue: 0.682)
-  static let red = Color(red: 0.898, green: 0.263, blue: 0.369)
-  static let pink = Color(red: 0.973, green: 0.627, blue: 0.671)
+  static let background = Color(red: 0.110, green: 0.114, blue: 0.122)
+  static let panel = Color(red: 0.153, green: 0.157, blue: 0.169)
+  static let line = Color(red: 0.263, green: 0.271, blue: 0.290)
+  static let text = Color(red: 0.925, green: 0.929, blue: 0.937)
+  static let quiet = Color(red: 0.667, green: 0.678, blue: 0.702)
+  static let accent = Color(red: 0.545, green: 0.690, blue: 0.851)
+  static let warning = Color(red: 0.918, green: 0.725, blue: 0.459)
 
   static func color(for part: Part) -> Color {
     switch part {
     case .keys: Color(red: 0.55, green: 0.66, blue: 0.86)
     case .bass: Color(red: 0.48, green: 0.74, blue: 0.64)
-    case .lead: red
+    case .lead: Color(red: 0.80, green: 0.66, blue: 0.86)
     case .drums: Color(red: 0.86, green: 0.72, blue: 0.46)
     }
-  }
-}
-
-/// A tapering curl, after Teto's twin drills.
-struct Drill: Shape {
-  func path(in rect: CGRect) -> Path {
-    var path = Path()
-    let turns = 5
-    let height = rect.height / CGFloat(turns)
-    for turn in 0..<turns {
-      let width = rect.width * (1 - CGFloat(turn) / CGFloat(turns + 1))
-      let left = rect.midX - width / 2
-      let top = rect.minY + CGFloat(turn) * height
-      path.move(to: CGPoint(x: left, y: top + height * 0.15))
-      path.addQuadCurve(
-        to: CGPoint(x: left + width, y: top + height * 0.45),
-        control: CGPoint(x: rect.midX, y: top - height * 0.1))
-      path.addQuadCurve(
-        to: CGPoint(x: left + width * 0.1, y: top + height * 0.95),
-        control: CGPoint(x: rect.midX + width * 0.2, y: top + height * 1.25))
-      path.closeSubpath()
-    }
-    return path
   }
 }
 
@@ -82,7 +59,7 @@ struct EvidenceLabel: View {
   var body: some View {
     Label(evidence.rawValue, systemImage: symbol)
       .font(.caption)
-      .foregroundStyle(evidence == .idea ? Theme.quiet : Theme.pink)
+      .foregroundStyle(evidence == .idea ? Theme.quiet : Theme.accent)
   }
 
   private var symbol: String {
@@ -105,7 +82,7 @@ struct SourceLinks: View {
         Link(destination: source.url) {
           Label(source.title, systemImage: "arrow.up.right.square")
         }
-        .foregroundStyle(Theme.pink)
+        .foregroundStyle(Theme.accent)
       }
     }
   }

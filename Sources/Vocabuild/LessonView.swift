@@ -73,10 +73,10 @@ private struct StepRow: View {
     Button(action: toggle) {
       HStack(alignment: .firstTextBaseline, spacing: 12) {
         Image(systemName: isDone ? "checkmark.circle.fill" : "circle")
-          .foregroundStyle(isDone ? Theme.red : Theme.quiet)
+          .foregroundStyle(isDone ? Theme.accent : Theme.quiet)
           .font(.title3)
         Text(step.tool.rawValue)
-          .foregroundStyle(Theme.pink)
+          .foregroundStyle(Theme.accent)
           .frame(width: 64, alignment: .leading)
         Text(step.text)
           .foregroundStyle(isDone ? Theme.quiet : Theme.text)

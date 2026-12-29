@@ -38,7 +38,7 @@ struct ExampleView: View {
           .help("Save a MIDI file with one track per part, ready to drag into Live")
       }
       if let message = problem ?? player.problem {
-        Text(message).foregroundStyle(Theme.pink)
+        Text(message).foregroundStyle(Theme.warning)
       }
     }
   }

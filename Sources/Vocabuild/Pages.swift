@@ -50,29 +50,15 @@ struct TodayView: View {
   }
 
   private func nextLesson(_ next: Lesson) -> some View {
-    HStack(spacing: 24) {
-      VStack(alignment: .leading, spacing: 10) {
-        Text(next.title).font(.title.bold())
-        Text(next.goal).font(.title3)
-        Button(store.progress.finishedSteps.isEmpty ? "Start here" : "Continue") {
-          open("lesson:\(next.id)")
-        }
-        .buttonStyle(.borderedProminent)
-        .tint(Theme.background)
-        .controlSize(.large)
-        .padding(.top, 6)
+    Panel {
+      Text(next.title).font(.title.bold())
+      Text(next.goal).font(.title3)
+      Button(store.progress.finishedSteps.isEmpty ? "Start here" : "Continue") {
+        open("lesson:\(next.id)")
       }
-      Spacer()
-      HStack(spacing: 14) {
-        Drill().frame(width: 40, height: 116).scaleEffect(x: -1).rotationEffect(.degrees(8))
-        Drill().frame(width: 40, height: 116).rotationEffect(.degrees(-8))
-      }
-      .foregroundStyle(Theme.text.opacity(0.9))
-      .accessibilityHidden(true)
+      .buttonStyle(.borderedProminent)
+      .controlSize(.large)
     }
-    .foregroundStyle(.white)
-    .padding(26)
-    .background(Color(red: 0.70, green: 0.14, blue: 0.25), in: RoundedRectangle(cornerRadius: 14))
   }
 }
 
@@ -85,7 +71,7 @@ struct RoadmapView: View {
       ForEach(curriculum) { stage in
         VStack(alignment: .leading, spacing: 10) {
           HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Text("\(stage.id)").foregroundStyle(Theme.red)
+            Text("\(stage.id)").foregroundStyle(Theme.accent)
             Text(stage.title)
           }
           .font(.title2.bold())
@@ -109,7 +95,7 @@ struct RoadmapView: View {
     } label: {
       HStack(spacing: 12) {
         Image(systemName: done ? "checkmark.circle.fill" : "circle")
-          .foregroundStyle(done ? Theme.red : Theme.quiet)
+          .foregroundStyle(done ? Theme.accent : Theme.quiet)
           .accessibilityLabel(done ? "Done" : "Not done")
         VStack(alignment: .leading, spacing: 2) {
           Text(lesson.title).fontWeight(.medium)
@@ -176,7 +162,7 @@ struct ArtistsView: View {
       ForEach(artist.studyLessonIDs.compactMap(lesson)) { lesson in
         Button(lesson.title) { open("lesson:\(lesson.id)") }
           .buttonStyle(.link)
-          .foregroundStyle(Theme.pink)
+          .foregroundStyle(Theme.accent)
       }
       Text("Listen and read").font(.headline)
       SourceLinks(sources: artist.sources)
@@ -196,9 +182,8 @@ private struct Rating: View {
         Button {
           choose(number)
         } label: {
-          Drill()
-            .fill(number <= value ? Theme.red : Theme.line)
-            .frame(width: 14, height: 26)
+          Image(systemName: number <= value ? "circle.fill" : "circle")
+            .foregroundStyle(number <= value ? Theme.accent : Theme.quiet)
             .padding(4)
             .contentShape(Rectangle())
         }
@@ -256,7 +241,7 @@ struct ChordsView: View {
       .padding(14)
       .background(Theme.panel, in: RoundedRectangle(cornerRadius: 10))
       .overlay {
-        RoundedRectangle(cornerRadius: 10).stroke(Theme.red, lineWidth: isPlaying ? 2 : 0)
+        RoundedRectangle(cornerRadius: 10).stroke(Theme.accent, lineWidth: isPlaying ? 2 : 0)
       }
       .contentShape(Rectangle())
     }
@@ -286,7 +271,7 @@ struct NotesView: View {
         Panel {
           Button(entry.lesson.title) { open("lesson:\(entry.lesson.id)") }
             .buttonStyle(.link)
-            .foregroundStyle(Theme.pink)
+            .foregroundStyle(Theme.accent)
             .font(.headline)
           Text(entry.text).textSelection(.enabled)
         }
