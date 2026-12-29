@@ -27,3 +27,13 @@ private let sample = """
   #expect(section.chords[0].bass == 29)
   #expect(section.melody(false).notes.count == 7)
 }
+
+@Test func previewPositionsKeepPartialBars() throws {
+  let data = sample.replacingOccurrences(
+    of: #""from": 9"#, with: #""from": 9.625, "preview": true"#)
+  let notes = try JSONDecoder().decode([String: SongNotes].self, from: Data(data.utf8))
+  let song = try #require(Artist.nihoshika.songs.first { $0.id == "heya" })
+  let real = try #require(notes["heya"])
+  let section = try #require(song.playing(real).sections.first)
+  #expect(section.caption == "From bar 9, beat \(3.5.formatted()) of the preview.")
+}

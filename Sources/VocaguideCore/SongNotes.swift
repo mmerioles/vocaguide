@@ -19,8 +19,9 @@ public struct SongNotes: Codable, Sendable {
     public let name: String
     public let loop: String
     public let bars: Int
-    /// The bar of the song where this section starts.
+    /// One-based bar position in the song or preview.
     public let from: Double
+    public let preview: Bool?
     public let keys: [Strike]
     public let bass: [Strike]
     public let melody: [Strike]
@@ -45,7 +46,7 @@ extension Song {
   public func playing(_ real: SongNotes) -> Song {
     let sections = real.sections.map { section in
       VocaguideCore.example(
-        "\(id)-\(section.name)", section.name, "From bar \(section.from.formatted()) of the song.",
+        "\(id)-\(section.name)", section.name, section.position,
         tempo: real.tempo, bars: section.bars, chords: section.realChords,
         notes: section.notes(.keys, section.keys, velocity: 80) + section.notes(.bass, section.bass)
           + section.notes(.lead, section.melody))
@@ -60,6 +61,14 @@ extension Song {
 }
 
 extension SongNotes.Section {
+  fileprivate var position: String {
+    let source = preview == true ? "preview" : "song"
+    let bar = from.rounded(.down)
+    let beat = 1 + (from - bar) * 4
+    let offset = beat == 1 ? "" : ", beat \(beat.formatted())"
+    return "From bar \(bar.formatted())\(offset) of the \(source)."
+  }
+
   /// Each named chord with the voicing the song first gives it, or a plain one if none is struck.
   fileprivate var realChords: [Chord] {
     var start = 0.0
