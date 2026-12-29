@@ -10,3 +10,11 @@ A native macOS app of lessons and a roadmap for learning to produce Vocaloid son
 make setup
 make run
 ```
+
+## Usage
+
+Start on Today and follow the roadmap. Each lesson has steps, notes, and examples you can play or save as MIDI for Live.
+
+```sh
+open build/Vocabuild.app
+```

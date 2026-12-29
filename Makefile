@@ -1,13 +1,14 @@
 .PHONY: setup run test lint
 
 setup:
-	@echo 'not set up yet'; exit 1
+	swift package resolve
 
 run:
-	@echo 'not set up yet'; exit 1
+	./scripts/bundle.sh
+	open build/Vocabuild.app
 
 test:
-	@echo 'not set up yet'; exit 1
+	swift test --parallel
 
 lint:
-	@echo 'not set up yet'; exit 1
+	swift format lint --strict --recursive Package.swift Sources Tests

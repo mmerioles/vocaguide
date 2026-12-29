@@ -1,0 +1,104 @@
+import AVFoundation
+import Observation
+import VocabuildCore
+
+@MainActor @Observable
+final class ProgressStore {
+  private(set) var progress = LessonProgress()
+  private(set) var problem: String?
+  private let file: URL
+
+  init(file: URL) {
+    self.file = file
+    do {
+      progress = try loadProgress(from: file)
+    } catch {
+      problem =
+        "Your saved progress could not be read, so nothing will be saved until this is fixed. The file is \(file.path). \(error.localizedDescription)"
+    }
+  }
+
+  func change(_ edit: (inout LessonProgress) -> Void) {
+    guard problem == nil else { return }
+    var updated = progress
+    edit(&updated)
+    do {
+      try saveProgress(updated, to: file)
+      progress = updated
+    } catch {
+      problem = "Your progress could not be saved. \(error.localizedDescription)"
+    }
+  }
+}
+
+@MainActor @Observable
+final class Player {
+  private(set) var playingID: String?
+  private(set) var startedAt: Date?
+  private(set) var problem: String?
+  var isLooping = true
+
+  private let engine = AVAudioEngine()
+  private let node = AVAudioPlayerNode()
+  private var request = 0
+
+  init() {
+    engine.attach(node)
+  }
+
+  func toggle(_ example: Example) {
+    if playingID == example.id { stop() } else { play(example) }
+  }
+
+  func stop() {
+    request += 1
+    node.stop()
+    playingID = nil
+    startedAt = nil
+  }
+
+  private func play(_ example: Example) {
+    stop()
+    problem = nil
+    playingID = example.id
+    let current = request
+    let loops = isLooping
+    Task {
+      let samples = await Task.detached { render(example) }.value
+      guard current == request else { return }
+      do {
+        try start(samples, example: example, loops: loops, request: current)
+      } catch {
+        stop()
+        problem = "Sound could not start. \(error.localizedDescription)"
+      }
+    }
+  }
+
+  private func start(_ samples: [Float], example: Example, loops: Bool, request current: Int)
+    throws
+  {
+    // A loop has to end exactly on the bar, so the fading tail is left out.
+    let loopLength = Int(example.beats * 60 / example.tempo * 44_100)
+    let audible = loops ? Array(samples.prefix(loopLength)) : samples
+    guard let format = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 1),
+      let buffer = AVAudioPCMBuffer(
+        pcmFormat: format, frameCapacity: AVAudioFrameCount(audible.count)),
+      let channel = buffer.floatChannelData?[0]
+    else { throw CocoaError(.featureUnsupported) }
+    buffer.frameLength = AVAudioFrameCount(audible.count)
+    for (index, sample) in audible.enumerated() { channel[index] = sample }
+
+    engine.connect(node, to: engine.mainMixerNode, format: format)
+    if !engine.isRunning { try engine.start() }
+    node.scheduleBuffer(
+      buffer, at: nil, options: loops ? .loops : [], completionCallbackType: .dataPlayedBack
+    ) { [weak self] _ in
+      Task { @MainActor in
+        if self?.request == current { self?.stop() }
+      }
+    }
+    node.play()
+    startedAt = .now
+  }
+}

@@ -4,12 +4,21 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 
 ## Now
 
-- Researching the three artists before any app design.
+- Nothing in progress.
 
 ## Next
 
-- Write docs/RESEARCH.md, then the roadmap, then the app.
+- Adjust lessons after the first few are tried in Live and Synthesizer V.
 
 ## Open questions
 
+- Which Synthesizer V version and Teto voicebank are in use? The scan found neither on this Mac.
+- Which にほしか song and moment matter most? It could reshape stage 1.
+- Are Vocoder, Corpus and Drum Buss available in this copy of Live?
+
 ## Done
+
+- Research on the three artists: `docs/RESEARCH.md`.
+- App with 28 lessons in 6 stages: `make test` passes 13 tests, `make lint` is clean, five pages checked by screenshot.
+- Playback: one-shot, loop, switching and fast clicks checked with muted output.
+- MIDI export: all 11 examples open in an independent reader.
