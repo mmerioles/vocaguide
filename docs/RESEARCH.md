@@ -49,6 +49,7 @@ Nobody listened to the songs to write this. Audio was measured, never heard. Art
 - The B section breaks the groove, then the chorus lands straight. (said) <https://plugplus.rittor-music.co.jp/learning/interview/kenkai/sasuke3/>
 - Miku: melody on a synth, import MIDI, short separated notes, few parameter edits. (said) <https://plugplus.rittor-music.co.jp/hint/article/vocaloid/20th_sasuke/>
 - 人マニア gives unrelated samples drum roles and keeps few sounds at once. (critic) <https://plugplus.rittor-music.co.jp/learning/article/kenkai/hitomania/>
+- 人マニア MIDI, bars 11 and 12: F♯9sus4, G9/D, Adim7, E♭aug/D, two beats each. (file)
 - Released files forbid reposting. Link, never bundle.
 
 ## Jamie Paige (she/it)

@@ -2,11 +2,21 @@ import SwiftUI
 import VocabuildCore
 
 struct ExampleView: View {
-  let example: Example
-  var evidence: Evidence?
+  let original: Example
+  let evidence: Evidence?
   @Environment(Player.self) private var player
   @State private var problem: String?
+  @State private var showsMelody: Bool
 
+  init(example: Example, evidence: Evidence? = nil) {
+    original = example
+    self.evidence = evidence
+    _showsMelody = State(initialValue: example.hasMelody)
+  }
+
+  private var example: Example {
+    original.chords.isEmpty ? original : original.melody(showsMelody)
+  }
   private var isPlaying: Bool { player.playingID == example.id }
 
   var body: some View {
@@ -31,6 +41,13 @@ struct ExampleView: View {
         }
         .buttonStyle(.borderedProminent)
         Toggle("Loop", isOn: $player.isLooping).toggleStyle(.checkbox).disabled(isPlaying)
+        if !original.chords.isEmpty {
+          Toggle("Melody", isOn: $showsMelody).toggleStyle(.checkbox)
+            .help(
+              original.hasMelody ? "Turn the melody on or off" : "Add a melody written by this app"
+            )
+            .onChange(of: showsMelody) { if isPlaying { player.restart(example) } }
+        }
         Spacer()
         SaveMIDIButton(title: "Save MIDI…", example: example, problem: $problem)
       }

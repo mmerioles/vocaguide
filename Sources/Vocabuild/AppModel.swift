@@ -76,6 +76,11 @@ final class Player {
     if playingID == example.id { stop() } else { play(example) }
   }
 
+  /// Starts again from the top after an example's notes change.
+  func restart(_ example: Example) {
+    play(example)
+  }
+
   func stop() {
     request += 1
     node.stop()

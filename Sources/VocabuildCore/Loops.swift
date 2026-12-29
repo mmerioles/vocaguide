@@ -1,6 +1,7 @@
 public enum Mood: String, CaseIterable, Identifiable, Sendable {
   case nihoshika = "にほしか"
-  case artists = "Jamie + Haraguchi"
+  case jamie = "Jamie Paige"
+  case haraguchi = "原口沙輔"
   case dark = "Dark"
   case bittersweet = "Bittersweet"
   case bright = "Bright"
@@ -99,8 +100,9 @@ private let bMaj7 = chord("Bmaj7", 47, 58, 63, 66)
 public let loops: [Loop] =
   [
     reuse("night", .nihoshika, .file), reuse("door", .nihoshika, .file),
-    reuse("bright", .artists, .measured),
-  ] + nihoshikaLoops + artistLoops + darkLoops + bittersweetLoops + brightLoops + strangeLoops
+    reuse("bright", .jamie, .measured),
+  ] + nihoshikaLoops + jamieLoops + haraguchiLoops + darkLoops + bittersweetLoops + brightLoops
+  + strangeLoops
 
 private let nihoshikaLoops = [
   loop(
@@ -184,34 +186,37 @@ private let nihoshikaLoops = [
     ]),
 ]
 
-private let artistLoops = [
+private let jamieLoops = [
   loop(
     "machine-turn", "The chorus turns away",
-    "Jamie Paige, the second half of the Machine Love chorus, ending with the A♭ door.",
-    .artists, .measured, tempo: 175, .push,
+    "The second half of the Machine Love chorus, ending with the A♭ door.",
+    .jamie, .measured, tempo: 175, .push,
     [
       (Chords.fMinor9Open, 4), (Chords.aFlatOverB, 2), (abm7OverB, 2), (cm7, 4), (bbm9, 2),
       (eb9Sus, 2),
     ]),
   loop(
     "machine-sway", "Sway and darken",
-    "Jamie Paige, Machine Love, just after the chorus. The last half bar goes minor.",
-    .artists, .measured, tempo: 175, .offbeat,
+    "Machine Love, just after the chorus. The last half bar goes minor.",
+    .jamie, .measured, tempo: 175, .offbeat,
     [(ebMaj9, 4), (abMaj7, 4), (ebMaj9, 4), (abMaj7, 2), (abm7OverB, 2)]),
   loop(
     "rot", "The ROT chorus, in your key",
-    "Jamie Paige, ROT FOR CLOUT, from a listener's transcription, moved from D minor.",
-    .artists, .listener, tempo: 172, .stabs,
+    "ROT FOR CLOUT, from a listener's transcription, moved from D minor.",
+    .jamie, .listener, tempo: 172, .stabs,
     [(fm7, 2), (db7, 2), (gm7, 2), (c7, 2), (fm7, 2), (db7, 2), (cm9, 2), (cm7, 2)]),
   loop(
     "falling-for-you", "Always moving",
-    "Jamie Paige, I Wish That I Could Fall, from a listener's transcription, moved to E♭.",
-    .artists, .listener, tempo: 140, .push,
+    "I Wish That I Could Fall, from a listener's transcription, moved to E♭.",
+    .jamie, .listener, tempo: 140, .push,
     [(fm9, 2), (bb6, 2), (cm7, 2), (bbm9, 2), (abMaj9, 2), (bb6, 2), (ebMaj9, 2), (cm7, 2)]),
+]
+
+private let haraguchiLoops = [
   loop(
     "igaku", "Dense and hovering",
-    "Haraguchi, the イガク loop moved down three half steps. The last chord is augmented.",
-    .artists, .file, tempo: 170, .stabs,
+    "The イガク loop moved down three half steps. The last chord is augmented.",
+    .haraguchi, .file, tempo: 170, .stabs,
     [
       (chord("F13sus4", 41, 60, 63, 67, 70, 74), 4),
       (chord("Bmaj7(♯11)/G♭", 42, 59, 63, 66, 70, 77), 4), (gm11, 4),
@@ -219,9 +224,17 @@ private let artistLoops = [
     ]),
   loop(
     "outside", "One shape, sliding",
-    "Haraguchi, the start of the 外のヒト chorus, from a listener's transcription, moved to C minor.",
-    .artists, .listener, tempo: 140, .stabs,
+    "The start of the 外のヒト chorus, from a listener's transcription, moved to C minor.",
+    .haraguchi, .listener, tempo: 140, .stabs,
     [(cm9, 4), (chord("F♯m9", 42, 57, 61, 64, 68), 4), (gm9, 4), (abMaj9, 4)]),
+  loop(
+    "hitomania", "Four strange steps",
+    "人マニア, bars 11 and 12 of the released MIDI, in its own key. No chord feels like home.",
+    .haraguchi, .file, tempo: 152, .stabs,
+    [
+      (chord("F♯9sus4", 42, 61, 68, 76, 83), 2), (chord("G9/D", 50, 67, 71, 77, 81), 2),
+      (chord("Adim7", 45, 66, 72, 75, 78), 2), (chord("E♭aug/D", 38, 63, 67, 71), 2),
+    ]),
 ]
 
 private let darkLoops = [

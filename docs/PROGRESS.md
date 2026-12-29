@@ -24,5 +24,5 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 - Piano roll with a row for every half step and a name on every note, checked by screenshot.
 - Every finished lesson adds a piece to one growing track, with a soft chime that can be turned off.
 - Playback: one-shot, loop, switching and fast clicks checked with muted output.
-- 44 loops, and chords for 35 にほしか songs (3 exact, the rest estimated): a test checks each chord name against its notes.
+- 45 loops grouped by artist and mood, each with an optional melody, and chords for 35 にほしか songs (3 exact, the rest estimated): a test checks each chord name against its notes.
 - MIDI export: all 11 examples open in an independent reader.
