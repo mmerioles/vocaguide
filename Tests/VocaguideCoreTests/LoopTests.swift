@@ -73,3 +73,8 @@ private func root(_ name: Substring) -> (pitch: Int, rest: Substring)? {
   let shown = Artist.allCases.flatMap(\.loops) + loops.filter { Mood.general.contains($0.mood) }
   #expect(Set(shown.map(\.id)) == Set(loops.map(\.id)))
 }
+
+@Test func isonshouLinksToTheInstrumentalUsedForStudy() throws {
+  let song = try #require(Artist.nihoshika.songs.first { $0.title == "イ存症" })
+  #expect(song.url == "https://music.apple.com/jp/album/1826222543?i=1826222898")
+}

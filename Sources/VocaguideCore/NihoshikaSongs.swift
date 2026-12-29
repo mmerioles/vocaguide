@@ -305,7 +305,7 @@ let readNihoshikaSongs: [Song] = [
     ]),
   Song(
     "イ存症", .nihoshika, .rough, .measured, tempo: 110,
-    url: "https://vocadb.net/Ar/145014",
+    url: "https://music.apple.com/jp/album/1826222543?i=1826222898",
     note:
       "Measured from the official instrumental's 30-second store preview; the sixteen-beat phrase comes round three times with different endings, each read from one pass.",
     sections: [
