@@ -12,7 +12,8 @@ public struct LessonProgress: Codable, Equatable, Sendable {
   public static let gaps = [1, 3, 7, 14, 30, 60]
 
   public var reviews: [String: Review] = [:]
-  public var practiceDays: Set<Int> = []
+  /// How many cards were answered on each day.
+  public var answers: [Int: Int] = [:]
 
   public init() {}
 
@@ -28,7 +29,7 @@ public struct LessonProgress: Codable, Equatable, Sendable {
 
   /// A right answer moves a lesson further away. A wrong one brings it back to the start.
   public mutating func answer(_ lesson: Lesson, isRight: Bool, on day: Int) {
-    practiceDays.insert(day)
+    answers[day, default: 0] += 1
     guard var review = reviews[lesson.id] else {
       if isRight { reviews[lesson.id] = Review(step: 0, due: day + Self.gaps[0], learned: day) }
       return

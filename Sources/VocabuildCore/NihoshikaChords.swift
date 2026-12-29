@@ -1,10 +1,40 @@
-/// The chords of one song, with the exact notes of the released MIDI.
+/// The chords of one song.
 public struct SongChords: Identifiable, Sendable {
+  public enum Trust: String, CaseIterable, Sendable {
+    case exact = "Exact"
+    case clear = "Clear"
+    case rough = "Rough"
+  }
+
   public let id: String
   public let title: String
   public let note: String
   public let tempo: Double
+  public let trust: Trust
+  public let evidence: Evidence
   public let chords: [Chord]
+  public let loop: Example?
+
+  init(
+    id: String, title: String, note: String, tempo: Double, trust: Trust = .exact,
+    evidence: Evidence? = nil, chords: [Chord], loop: [Chord] = []
+  ) {
+    self.id = id
+    self.title = title
+    self.note = note
+    self.tempo = tempo
+    self.trust = trust
+    self.evidence = evidence ?? (trust == .exact ? .file : .measured)
+    self.chords = chords
+    let beats = loop.reduce(0) { $0 + $1.beats }
+    self.loop =
+      loop.isEmpty
+      ? nil
+      : VocabuildCore.example(
+        "\(id)-loop", "One pass through the chords", "The rhythm and voicings are this app's.",
+        tempo: tempo, bars: Int((beats / 4).rounded(.up)), chords: loop,
+        notes: comp(loop, hits: [(beat: 0, length: 3.9), (beat: 4, length: 3.9)]))
+  }
 
   /// Every chord held for one bar, for saving as a single MIDI file.
   public var example: Example {
@@ -18,7 +48,7 @@ private func chord(_ name: String, _ bass: Int, _ keys: [Int], _ feeling: String
   Chord(name, bass: bass, keys: keys, feeling: feeling)
 }
 
-public let nihoshikaChords = [
+let exactSongs = [
   SongChords(
     id: "heya", title: "部屋に照らされた光", note: "In C minor, as released.", tempo: 110,
     chords: [
@@ -76,3 +106,5 @@ public let nihoshikaChords = [
       chord("E♭m9", 51, [61, 65, 66, 70], "The surprise ending"),
     ]),
 ]
+
+public let nihoshikaSongs = exactSongs + surveyedSongs

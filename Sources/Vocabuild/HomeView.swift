@@ -29,7 +29,7 @@ struct HomeView: View {
           }
         }
       }
-      WeekView(days: store.progress.practiceDays, today: today)
+      HeatmapView()
       TrackView()
       HStack(spacing: 24) {
         Stepper("New lessons a day: \(newPerDay)", value: $newPerDay, in: 1...5)
@@ -56,34 +56,5 @@ struct HomeView: View {
       Text(label).foregroundStyle(Theme.quiet)
     }
     .accessibilityElement(children: .combine)
-  }
-}
-
-struct WeekView: View {
-  let days: Set<Int>
-  let today: Int
-
-  var body: some View {
-    HStack(spacing: 14) {
-      ForEach((today - 6)...today, id: \.self) { day in
-        VStack(spacing: 6) {
-          Circle()
-            .fill(days.contains(day) ? Theme.accent : Theme.panel)
-            .overlay { Circle().stroke(day == today ? Theme.accent : Theme.line) }
-            .frame(width: 20, height: 20)
-          Text(name(of: day)).font(.caption).foregroundStyle(Theme.quiet)
-        }
-        .accessibilityElement()
-        .accessibilityLabel("\(name(of: day)), \(days.contains(day) ? "practiced" : "no practice")")
-      }
-      Spacer()
-      Text(days.count == 1 ? "1 day practiced" : "\(days.count) days practiced")
-        .foregroundStyle(Theme.quiet)
-    }
-  }
-
-  private func name(of day: Int) -> String {
-    let date = Date.now.addingTimeInterval(Double(day - today) * 86_400)
-    return date.formatted(.dateTime.weekday(.abbreviated))
   }
 }

@@ -20,8 +20,9 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 
 - Research on the three artists: `docs/RESEARCH.md`.
 - App with 51 one-idea lessons in 4 decks, studied in daily sessions with spaced reviews: `make test` passes, `make lint` is clean, a session with a missed card was run in a test copy.
+- Study heatmap with streaks and planned reviews on Home, checked by screenshot with made-up data.
 - Piano roll with a row for every half step and a name on every note, checked by screenshot.
 - Every finished lesson adds a piece to one growing track, with a soft chime that can be turned off.
 - Playback: one-shot, loop, switching and fast clicks checked with muted output.
-- 44 loops and 43 にほしか chords on the Chords page: a test checks each chord name against its notes.
+- 44 loops, and chords for 35 にほしか songs (3 exact, the rest estimated): a test checks each chord name against its notes.
 - MIDI export: all 11 examples open in an independent reader.

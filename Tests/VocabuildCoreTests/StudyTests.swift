@@ -39,7 +39,7 @@ private let first = allLessons[0]
   var progress = LessonProgress()
   progress.answer(first, isRight: false, on: 1)
   #expect(!progress.isDone(first))
-  #expect(progress.practiceDays == [1])
+  #expect(progress.answers == [1: 1])
 }
 
 @Test func newLessonsStopAtTheDailyLimit() {
@@ -58,4 +58,23 @@ private let first = allLessons[0]
   #expect(session.fraction == 0.5)
   session.next(wasRight: true)
   #expect(session.cards.isEmpty && session.fraction == 1)
+}
+
+@Test func streaksCountDaysInARow() {
+  var progress = LessonProgress()
+  #expect(StudyHistory(progress, today: 20).longestStreak == 0)
+  progress.answers = [1: 5, 2: 5, 3: 5, 4: 5, 10: 2, 11: 2]
+  #expect(StudyHistory(progress, today: 11).currentStreak == 2)
+  #expect(StudyHistory(progress, today: 12).currentStreak == 2)
+  #expect(StudyHistory(progress, today: 13).currentStreak == 0)
+  #expect(StudyHistory(progress, today: 13).longestStreak == 4)
+  #expect(StudyHistory(progress, today: 13).dailyAverage == 4)
+}
+
+@Test func plannedReviewsLeaveOutTodayAndOverdue() {
+  var progress = LessonProgress()
+  for (index, due) in [4, 5, 6, 6].enumerated() {
+    progress.reviews["\(index)"] = Review(step: 0, due: due, learned: 1)
+  }
+  #expect(plannedReviews(progress, after: 5) == [6: 2])
 }

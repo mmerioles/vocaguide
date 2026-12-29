@@ -32,6 +32,15 @@ Nobody listened to the songs to write this. Audio was measured, never heard. Art
 - Lyrics often deal with anxiety and self-blame, and a few songs touch on suicidal thoughts.
 - Files: MIDI <https://bit.ly/3BJEVmn>, stems <https://bit.ly/3W1ft3h>, リリック MIDI <http://bit.ly/3ZmWUrK>, レイトネス instrumental and drums <https://drive.google.com/drive/folders/1HxspG19eQUHT7yhCUKoVdqtCy8oWDYUd>. The レイのつぶやき readme forbids commercial use and redistribution.
 
+### Estimated chords
+
+- 31 songs were estimated from official instrumentals: four whole songs, the rest 30-second store previews. (measured)
+- Method: constant-Q spectrum, overtones removed by non-negative least squares, then chord templates with a separate bass score.
+- Checked against the three MIDI songs, each left out of tuning in turn. Bass note right: 95%, 80%, 72%. Major, minor or dominant also right: 82%, 73%, 36%. The last is レイのつぶやき.
+- "Clear" and "rough" come from the average gap between the best and second-best root. With only three songs to check, the cut-off is a judgement.
+- アガリ症 uses a listener's chart, <https://music-chord.com/songs/アガリ症-にほしか/>. The estimate found most of the same roots.
+- Averaging repeats of a loop made results worse and was dropped.
+
 ## 原口沙輔 (Haraguchi Sasuke)
 
 - Ableton Live, mostly stock devices. (said) <https://www.snrec.jp/entry/ex/interview/haraguchi-sasuke_isan>

@@ -23,10 +23,10 @@ private func root(_ name: Substring) -> (pitch: Int, rest: Substring)? {
 }
 
 @Test func everyLoopChordIsSpelledTheWayItIsNamed() throws {
-  for chord in Chords.palette + loops.flatMap(\.example.chords)
-    + nihoshikaChords.flatMap(\.chords)
-    + conceptExamples.flatMap(\.chords)
-  {
+  let inLoops = loops.flatMap(\.example.chords)
+  let inSongs = nihoshikaSongs.flatMap { $0.chords + ($0.loop?.chords ?? []) }
+  let inLessons = conceptExamples.flatMap(\.chords)
+  for chord in Chords.palette + inLoops + inSongs + inLessons {
     let name = chord.name.replacing(" augmented", with: "aug").replacing(" (open)", with: "")
     let halves = name.split(separator: "/")
     let top = try #require(root(halves[0]))
@@ -52,8 +52,9 @@ private func root(_ name: Substring) -> (pitch: Int, rest: Substring)? {
 }
 
 @Test func songChordsAreDistinctAndExportOnePerBar() {
-  for song in nihoshikaChords {
+  for song in nihoshikaSongs {
     #expect(Set(song.chords.map(\.id)).count == song.chords.count)
+    if let loop = song.loop { #expect(loop.notes.allSatisfy { $0.end <= loop.beats }) }
     #expect(song.example.beats == Double(song.chords.count * 4))
     #expect(song.example.notes.allSatisfy { $0.end <= song.example.beats })
   }

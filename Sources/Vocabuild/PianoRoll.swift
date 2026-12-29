@@ -119,11 +119,10 @@ struct PianoRoll: View {
         Text(chord.name).font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.text))
       let natural = label.measure(in: size)
       let scale = min(1, width / natural.width)
-      context.draw(
-        label,
-        in: CGRect(
-          x: x(beat, size) + 4, y: (chordLane - natural.height * scale) / 2,
-          width: natural.width * scale, height: natural.height * scale))
+      var scaled = context
+      scaled.translateBy(x: x(beat, size) + 4, y: chordLane / 2)
+      scaled.scaleBy(x: scale, y: scale)
+      scaled.draw(label, at: .zero, anchor: .leading)
       beat += chord.beats
       index += 1
     }

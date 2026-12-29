@@ -4,7 +4,6 @@ import VocabuildCore
 struct SessionView: View {
   @State var session: StudySession
   let close: () -> Void
-  @Environment(ProgressStore.self) private var store
   @Environment(Player.self) private var player
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -31,7 +30,7 @@ struct SessionView: View {
 
   private var finished: some View {
     Page(title: "Nice work", subtitle: "That is one more day of practice.") {
-      WeekView(days: store.progress.practiceDays, today: dayNumber())
+      HeatmapView()
       TrackView()
       Button("Done", action: close)
         .buttonStyle(.borderedProminent)
