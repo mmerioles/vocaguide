@@ -212,6 +212,7 @@ private struct Rating: View {
 
 struct ChordsView: View {
   @Environment(Player.self) private var player
+  @AppStorage("loopMood") private var mood = Mood.artists
 
   var body: some View {
     Page(
@@ -224,8 +225,18 @@ struct ChordsView: View {
         "Note names follow Live, where middle C is C3. Other programs may call the same note C4."
       )
       .foregroundStyle(Theme.quiet)
-      Text("Loops to steal from").font(.title2.bold())
-      ForEach(["night", "door", "bright"].compactMap(Examples.find)) { ExampleView(example: $0) }
+      Text("\(loops.count) loops to steal from").font(.title2.bold())
+      Picker("Mood", selection: $mood) {
+        ForEach(Mood.allCases) { Text($0.rawValue).tag($0) }
+      }
+      .pickerStyle(.segmented)
+      .labelsHidden()
+      .onChange(of: mood) { player.stop() }
+      LazyVStack(spacing: 14) {
+        ForEach(loops.filter { $0.mood == mood }) {
+          ExampleView(example: $0.example, evidence: $0.evidence)
+        }
+      }
     }
   }
 

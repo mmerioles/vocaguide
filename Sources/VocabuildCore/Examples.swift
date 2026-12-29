@@ -10,7 +10,7 @@ public enum Chords {
   public static let fMinor9 = Chord(
     "Fm9", bass: 41, keys: [56, 60, 63, 67], feeling: "Leaning away from home")
   public static let alteredG = Chord(
-    "G7(♭13)", bass: 43, keys: [59, 63, 65, 70], feeling: "Tense, with G–B–E♭ inside")
+    "G7(♯9♭13)", bass: 43, keys: [59, 63, 65, 70], feeling: "Tense, with G–B–E♭ inside")
   public static let g7 = Chord("G7", bass: 43, keys: [59, 62, 65, 67], feeling: "Pulls to C minor")
   public static let eFlat7 = Chord(
     "E♭7", bass: 39, keys: [58, 61, 63, 67], feeling: "Opens the door to A♭")
@@ -35,11 +35,11 @@ public enum Chords {
   ]
 }
 
-private func lasting(_ chord: Chord, _ beats: Double) -> Chord {
+func lasting(_ chord: Chord, _ beats: Double) -> Chord {
   Chord(chord.name, bass: chord.bass, keys: chord.keys, beats: beats, feeling: chord.feeling)
 }
 
-private func example(
+func example(
   _ id: String, _ title: String, _ caption: String, tempo: Double, bars: Int,
   chords: [Chord] = [], notes: [Note]
 ) -> Example {

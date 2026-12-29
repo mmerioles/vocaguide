@@ -19,6 +19,7 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 ## Done
 
 - Research on the three artists: `docs/RESEARCH.md`.
-- App with 28 lessons in 6 stages: `make test` passes 13 tests, `make lint` is clean, five pages checked by screenshot.
+- App with 28 lessons in 6 stages: `make test` passes, `make lint` is clean, five pages checked by screenshot.
 - Playback: one-shot, loop, switching and fast clicks checked with muted output.
+- 37 loops on the Chords page: a test checks each chord name against its notes.
 - MIDI export: all 11 examples open in an independent reader.

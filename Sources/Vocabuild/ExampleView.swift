@@ -3,6 +3,7 @@ import VocabuildCore
 
 struct ExampleView: View {
   let example: Example
+  var evidence: Evidence?
   @Environment(Player.self) private var player
   @State private var problem: String?
 
@@ -15,6 +16,7 @@ struct ExampleView: View {
         VStack(alignment: .leading, spacing: 4) {
           Text(example.title).font(.headline)
           Text(example.caption).foregroundStyle(Theme.quiet)
+          if let evidence { EvidenceLabel(evidence: evidence) }
         }
         Spacer()
         Text("\(Int(example.tempo)) BPM").foregroundStyle(Theme.quiet).monospacedDigit()
@@ -59,8 +61,13 @@ struct ExampleView: View {
 struct ChordStrip: View {
   let chords: [Chord]
 
+  private var columns: [GridItem] {
+    let count = chords.count > 5 ? 4 : chords.count
+    return Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .topLeading), count: count)
+  }
+
   var body: some View {
-    HStack(alignment: .top, spacing: 8) {
+    LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
       ForEach(Array(chords.enumerated()), id: \.offset) { _, chord in
         VStack(alignment: .leading, spacing: 3) {
           Text(chord.name).fontWeight(.semibold)

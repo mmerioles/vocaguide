@@ -23,7 +23,7 @@ Nobody listened to the songs to write this. Audio was measured, never heard. Art
 - No interview, plugin list, or tuning method was found. Any such setting in the app is a suggestion.
 - **部屋に照らされた光**, 110 BPM (file): Fm9, altered G7, Cm9, G7. Swung 16ths. Lead velocity stays at 96. Parts are added about every 8 bars and mostly stay. The lead vocal ends near bar 26 of 44 and the band continues.
 - **リリックコンプレックス**, 161 BPM (file): Cm9, E♭7, A♭maj7, B♭m9–E♭7. The melody centres on C while the loop pulls toward A♭. Repeated notes are the commonest melodic move.
-- **レイのつぶやき**, 123 BPM (file): C♯m7, F♯m9, C♯/D♯, Dmaj9, with a mainly stepwise 16th-note vocal.
+- **レイのつぶやき**, 123 BPM (file): C♯m7, F♯m9, C♯/D♯, Dmaj9, with a mainly stepwise 16th-note vocal. A later section runs F♯m9, Bm9, C♯7(♯5), F♯m9, with Em9 as a one-time ending.
 - Median length of 40 tracks: 2:10. Jamie Paige: 3:43 (29 tracks). Haraguchi: 2:37 (25). (measured, store listings)
 - In 30-second previews, にほしか puts more energy in 250 Hz–2 kHz (42% against 30% and 35%) and less below 90 Hz (25% against 40% and 43%). (measured)
 - 部屋に照らされた光 vocal: median glide between notes about 0.07 s over 70 glides. The singer is 可不, not Synthesizer V. (measured)
