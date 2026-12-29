@@ -4,42 +4,47 @@ This snapshot compares Vocaguide with the [artist’s uploads](https://www.youtu
 
 ## Vocaguide
 
-The first three MIDI studies cover selected sections. The other 29 entries had chord charts at the time of review and now have private transcriptions too. 生気地なし, なんで食べちゃったんだろ and 最期で最後 were added after this review.
+All 35 songs loaded. Exporting and reading back 88 sections preserved 15,164 notes within half an export tick. The last column counts sections with a lead line. It does not measure pitch accuracy.
 
-| Song | YouTube reference | Study source |
-| --- | --- | --- |
-| [レイのつぶやき](https://vocadb.net/S/640216) | [Channel](https://www.youtube.com/watch?v=RXeNlroNW_U) | MIDI |
-| [部屋に照らされた光](https://vocadb.net/S/456856) | [Channel](https://www.youtube.com/watch?v=kGGqhekMox8) | MIDI |
-| [リリックコンプレックス](https://vocadb.net/S/486158) | [Channel](https://www.youtube.com/watch?v=Uv-KsU9IuT0) | MIDI |
-| [アガリ症](https://vocadb.net/S/631976) | [Channel](https://www.youtube.com/watch?v=QQdddUKUkko) | Chart |
-| [囚囚がつかない](https://vocadb.net/S/782379) | [Channel](https://www.youtube.com/watch?v=P0fdol9Xg9Q) | Chart |
-| [いえない](https://vocadb.net/S/776375) | [Channel](https://www.youtube.com/watch?v=CVFmiIareJs) | Chart |
-| [着包み](https://vocadb.net/S/408078) | [Channel](https://www.youtube.com/watch?v=WNQNCJgJOmg) | Chart |
-| [没](https://vocadb.net/S/442792) | [Channel](https://www.youtube.com/watch?v=cykpM1w7PmU) | Chart |
-| [不安](https://vocadb.net/S/406178) | [Channel](https://www.youtube.com/watch?v=SzWbAtKozmU) | Chart |
-| [夜の自販機](https://vocadb.net/S/377775) | [Channel](https://www.youtube.com/watch?v=ws0Y6Vn_eZI) | Chart |
-| [猫になって現実逃避でもするか。](https://vocadb.net/S/455670) | [Channel](https://www.youtube.com/watch?v=P3H7N34rPZE) | Chart |
-| [常日頃から](https://vocadb.net/S/644034) | [Channel](https://www.youtube.com/watch?v=Ll6yM6xxII8) | Chart |
-| [レイトネス](https://vocadb.net/S/683506) | [にほしか](https://www.youtube.com/watch?v=RkTWiu78Xh4) | Chart |
-| [現在心行形](https://vocadb.net/S/541761) | [Channel](https://www.youtube.com/watch?v=juAyGWIo93U) | Chart |
-| [脆弱性](https://vocadb.net/S/434242) | [Channel](https://www.youtube.com/watch?v=1kONV6YKh9Q) | Chart |
-| [怪段](https://vocadb.net/S/647339) | [Channel](https://www.youtube.com/watch?v=8MxHLJ9NsWA) | Chart |
-| [8月3X日](https://vocadb.net/S/807703) | [Channel](https://www.youtube.com/watch?v=Q9WqjIg6DO0) | Chart |
-| [7月6日](https://vocadb.net/S/647521) | [Channel](https://www.youtube.com/watch?v=pQgEv8Sj1mo) | Chart |
-| [灰桜色](https://vocadb.net/S/693741) | [Channel](https://www.youtube.com/watch?v=AiKNP-5y4_8) | Chart |
-| [完璧主義](https://vocadb.net/S/406824) | [Channel](https://www.youtube.com/watch?v=PLd7L4P3NmI) | Chart |
-| [一分間だけください](https://vocadb.net/S/619865) | [Channel](https://www.youtube.com/watch?v=qxGk6g1Pdf4) | Chart |
-| [罪悪感と矛盾な自我と共に](https://vocadb.net/S/462795) | [Channel](https://www.youtube.com/watch?v=Qoulq67CHug) | Chart |
-| [完全に不完全](https://vocadb.net/S/807705) | [nihosika - Topic](https://www.youtube.com/watch?v=XxoetM1neGk) | Chart |
-| [かくしごと](https://vocadb.net/S/502281) | [Channel](https://www.youtube.com/watch?v=mktEC1pyMz8) | Chart |
-| [なりたい不具合バスタイム](https://vocadb.net/S/537598) | [Channel](https://www.youtube.com/watch?v=R-dmt6uI_e8) | Chart |
-| [上手くいかない](https://vocadb.net/S/543905) | [Channel](https://www.youtube.com/watch?v=X-dOzydi4sI) | Chart |
-| [最近やな夢を見ます](https://vocadb.net/S/629890) | [nihosika - Topic](https://www.youtube.com/watch?v=p5zaIpHIxDo) | Chart |
-| [成仏できない](https://vocadb.net/S/546053) | [Channel](https://www.youtube.com/watch?v=mkTKssdms9A) | Chart |
-| [10,000](https://vocadb.net/S/535805) | [Channel](https://www.youtube.com/watch?v=_TSNRx9yHTI) | Chart |
-| [アンハッピーバースデイ](https://vocadb.net/S/629888) | [nihosika - Topic](https://www.youtube.com/watch?v=3HH4NWV6VnE) | Chart |
-| [あの小鳥のように](https://vocadb.net/S/570924) | [Channel](https://www.youtube.com/watch?v=cL91a4FOH9Y) | Chart |
-| [イ存症](https://music.apple.com/jp/album/1826222543?i=1826222898) | No confirmed video | Chart |
+The three MIDI studies match the selected tracks after the study octave changes. For the other 32 songs, the review compared pitch energy at the written times with nearby times in 71 sections. Six sections had only saved detections for keys and bass. These comparisons can flag timing issues but cannot prove every note. Preview positions count from the clip’s beat grid.
+
+| Song | YouTube reference | Checked against | Sections with melody |
+| --- | --- | --- | --- |
+| [レイのつぶやき](https://vocadb.net/S/640216) | [Channel](https://www.youtube.com/watch?v=RXeNlroNW_U) | MIDI | 4/4 |
+| [部屋に照らされた光](https://vocadb.net/S/456856) | [Channel](https://www.youtube.com/watch?v=kGGqhekMox8) | MIDI | 3/3 |
+| [リリックコンプレックス](https://vocadb.net/S/486158) | [Channel](https://www.youtube.com/watch?v=Uv-KsU9IuT0) | MIDI | 4/4 |
+| [アガリ症](https://vocadb.net/S/631976) | [Channel](https://www.youtube.com/watch?v=QQdddUKUkko) | Recording | 1/2 |
+| [囚囚がつかない](https://vocadb.net/S/782379) | [Channel](https://www.youtube.com/watch?v=P0fdol9Xg9Q) | Recording | 0/2 |
+| [いえない](https://vocadb.net/S/776375) | [Channel](https://www.youtube.com/watch?v=CVFmiIareJs) | Recording | 1/3 |
+| [着包み](https://vocadb.net/S/408078) | [Channel](https://www.youtube.com/watch?v=WNQNCJgJOmg) | Recording | 1/2 |
+| [没](https://vocadb.net/S/442792) | [Untitled upload](https://www.youtube.com/watch?v=cykpM1w7PmU) · [Remaster](https://www.youtube.com/watch?v=UW1l5MIB0_M) | Recording | 2/3 |
+| [不安](https://vocadb.net/S/406178) | [Channel](https://www.youtube.com/watch?v=SzWbAtKozmU) | Recording | 2/3 |
+| [夜の自販機](https://vocadb.net/S/377775) | [Channel](https://www.youtube.com/watch?v=ws0Y6Vn_eZI) | Recording | 2/2 |
+| [猫になって現実逃避でもするか。](https://vocadb.net/S/455670) | [Channel](https://www.youtube.com/watch?v=P3H7N34rPZE) | Recording | 1/2 |
+| [常日頃から](https://vocadb.net/S/644034) | [Channel](https://www.youtube.com/watch?v=Ll6yM6xxII8) | Recording | 0/2 |
+| [レイトネス](https://vocadb.net/S/683506) | [にほしか](https://www.youtube.com/watch?v=RkTWiu78Xh4) | Recording | 2/3 |
+| [現在心行形](https://vocadb.net/S/541761) | [Channel](https://www.youtube.com/watch?v=juAyGWIo93U) | Recording and saved detections | 2/4 |
+| [脆弱性](https://vocadb.net/S/434242) | [Channel](https://www.youtube.com/watch?v=1kONV6YKh9Q) | Recording | 1/2 |
+| [怪段](https://vocadb.net/S/647339) | [Channel](https://www.youtube.com/watch?v=8MxHLJ9NsWA) | Preview | 2/3 |
+| [8月3X日](https://vocadb.net/S/807703) | [Untitled upload](https://www.youtube.com/watch?v=Q9WqjIg6DO0) · [Album track](https://www.youtube.com/watch?v=vgcq5ZC6yOo) | Saved detections | 2/3 |
+| [7月6日](https://vocadb.net/S/647521) | [Channel](https://www.youtube.com/watch?v=pQgEv8Sj1mo) | Recording and saved detections | 1/2 |
+| [灰桜色](https://vocadb.net/S/693741) | [Channel](https://www.youtube.com/watch?v=AiKNP-5y4_8) | Preview | 3/3 |
+| [完璧主義](https://vocadb.net/S/406824) | [Channel](https://www.youtube.com/watch?v=PLd7L4P3NmI) | Recording | 2/2 |
+| [一分間だけください](https://vocadb.net/S/619865) | [Channel](https://www.youtube.com/watch?v=qxGk6g1Pdf4) | Recording | 3/3 |
+| [罪悪感と矛盾な自我と共に](https://vocadb.net/S/462795) | [Channel](https://www.youtube.com/watch?v=Qoulq67CHug) | Preview | 2/4 |
+| [完全に不完全](https://vocadb.net/S/807705) | [nihosika - Topic](https://www.youtube.com/watch?v=XxoetM1neGk) | Preview | 1/2 |
+| [かくしごと](https://vocadb.net/S/502281) | [Channel](https://www.youtube.com/watch?v=mktEC1pyMz8) | Recording | 2/2 |
+| [なりたい不具合バスタイム](https://vocadb.net/S/537598) | [Channel](https://www.youtube.com/watch?v=R-dmt6uI_e8) | Recording | 2/3 |
+| [上手くいかない](https://vocadb.net/S/543905) | [Channel](https://www.youtube.com/watch?v=X-dOzydi4sI) | Preview | 3/3 |
+| [最近やな夢を見ます](https://vocadb.net/S/629890) | [nihosika - Topic](https://www.youtube.com/watch?v=p5zaIpHIxDo) | Preview | 2/2 |
+| [成仏できない](https://vocadb.net/S/546053) | [Channel](https://www.youtube.com/watch?v=mkTKssdms9A) | Preview | 2/2 |
+| [10,000](https://vocadb.net/S/535805) | [Untitled upload](https://www.youtube.com/watch?v=_TSNRx9yHTI) · [Topic](https://www.youtube.com/watch?v=uOLa-EDqYiE) | Preview | 1/1 |
+| [アンハッピーバースデイ](https://vocadb.net/S/629888) | [nihosika - Topic](https://www.youtube.com/watch?v=3HH4NWV6VnE) | Preview | 2/2 |
+| [あの小鳥のように](https://vocadb.net/S/570924) | [Channel](https://www.youtube.com/watch?v=cL91a4FOH9Y) | Preview | 3/3 |
+| [イ存症](https://music.apple.com/jp/album/1826222543?i=1826222898) | No confirmed video | Preview | 1/2 |
+| [最期で最後](https://vocadb.net/S/462794) | [YouTube](https://www.youtube.com/watch?v=6mHU3nU9AdE) | Preview | 2/2 |
+| [生気地なし](https://vocadb.net/S/647340) | [YouTube](https://www.youtube.com/watch?v=XCeOa8BYUrg) | Preview | 2/2 |
+| [なんで食べちゃったんだろ](https://vocadb.net/S/807702) | [YouTube](https://www.youtube.com/watch?v=J5evasjd-c4) | Preview | 1/1 |
 
 ## Other channel uploads
 
@@ -60,7 +65,6 @@ These include alternate versions, collaborations, announcements and remixes. Che
 | [「レイトネス / 重音テトSV【MV】」を投稿しました](https://www.youtube.com/watch?v=2B-XXxjCnM0) | Unresolved | Review |
 | [レイトネス / 重音テトSV 【MV】](https://www.youtube.com/watch?v=dGJoTxcZFvg) | [レイトネス](https://vocadb.net/S/730562) | Remaster |
 | [えいえん特異点 Remix](https://www.youtube.com/watch?v=AfX-HvALmDU) | [えいえん特異点](https://vocadb.net/S/647506) | Remix |
-| [生気地なし / 可不](https://www.youtube.com/watch?v=XCeOa8BYUrg) | [生気地なし](https://vocadb.net/S/647340) | Original |
 | [世界は踊る、されど廻らず。Remix](https://www.youtube.com/watch?v=_VknwbkxNYA) | [世界は踊る、されど廻らず。](https://vocadb.net/S/645471) | Remix |
 | [解独剤 Remix](https://www.youtube.com/watch?v=oJjU7liP3VQ) | [解独剤](https://vocadb.net/S/639766) | Remix |
 | [Tablets](https://www.youtube.com/watch?v=6Xwzq-r7_dg) | Unresolved | Review |
@@ -79,7 +83,6 @@ These include alternate versions, collaborations, announcements and remixes. Che
 | [コウメ太夫 Remix](https://www.youtube.com/watch?v=ecYYicWrCEA) | Unresolved | Review |
 | [インパクトパイモンぬいぐるみランチブレイク人形ピロぬいぐるみピロ…](https://www.youtube.com/watch?v=NaKGiJWoh84) | [インパクトパイモンぬいぐるみランチブレイク人形ピロぬいぐるみピローひなまつりアニメ周辺オープンコスプレ小道具ピローギフトバースデー超やわらかいぬいぐるみ小さな人形クッションゲームの周りぬいぐるみコスプレ人形少女少年アニメファンクリスマスプレゼント](https://vocadb.net/S/413986) | Original |
 | [Untitled iX5oTYcNFCc](https://www.youtube.com/watch?v=iX5oTYcNFCc) | [没 (旧ver.)](https://vocadb.net/S/535736) | Remix |
-| [最期で最後 / 可不](https://www.youtube.com/watch?v=6mHU3nU9AdE) | [最期で最後](https://vocadb.net/S/462794) | Original |
 | [；；](https://www.youtube.com/watch?v=kaBJrK3tIZs) | [；；](https://vocadb.net/S/460719) | Original |
 | [黒塗り世界宛て書簡 Remix](https://www.youtube.com/watch?v=r1I9sdNtwcM) | [黒塗り世界宛て書簡](https://vocadb.net/S/452199) | Remix |
 | [.](https://www.youtube.com/watch?v=ddl0EZXKEME) | [.](https://vocadb.net/S/420933) | Original |
