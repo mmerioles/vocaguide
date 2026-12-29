@@ -18,10 +18,31 @@ let readNihoshikaSongs: [Song] = [
     "没", .nihoshika, .clear, .measured, tempo: 131,
     url: "https://vocadb.net/S/442792",
     note:
-      "Measured from two official instrumental previews; the main loop repeats in both the current and the older version, and the other section appears only in the older one.",
+      "Read from the artist's full instrumental, taking what most repeats agree on. Both loops come round six times. The key change near the end is read from one pass.",
     sections: [
-      ("Main loop", "Dmaj9:4 D♭7:2 F♯m9:2 Dmaj7:4 D♭7:2 F♯m7:1.5 E7:0.5"),
-      ("Older version, other section", "E7:2 D9:2 Cmaj7:2 D6:1.5 E7:0.5 E7:2 D9:2 Cmaj7:2 Bm7:2"),
+      ("First loop", "Cmaj7:2 D6:1.5 E7:2.5 D7:2 Cmaj7:2 Bm7:2 Em7:2 D9sus4:2"),
+      ("Second loop", "D♭7:2 F♯m7:1.5 E:0.5 Dmaj9:4 D♭7:2 F♯m9/D♭:2 Dmaj7:4"),
+      ("Key change", "D♭7:2 F♯m7:2 D♭maj7:4 C7:2 Fm7:2 D♭maj9:4"),
+    ]),
+  Song(
+    "猫になって現実逃避でもするか。", .nihoshika, .clear, .measured, tempo: 146,
+    url: "https://vocadb.net/S/455670",
+    note:
+      "Read from the artist's full instrumental, taking what most repeats agree on. The main loop comes round 14 times. One short passage was unclear and is left out.",
+    sections: [
+      ("Main loop", "Fm9:4 G7:4 Cm7:2 Gm7:2 Cm7:2 Gm7:2"),
+      ("Second loop", "Fm9:2 G7:2 Cm7:2 A7:2 Fm7:2 G7:2 Cm7:4"),
+      ("Intro", "E♭maj9:2 B♭:2 F9sus4:2 G7:2 Fm9:4 G7:4"),
+      ("Before the loop returns", "Fm9:8 E♭maj9:4 Cm:2 E♭aug:2"),
+    ]),
+  Song(
+    "完璧主義", .nihoshika, .clear, .measured, tempo: 168,
+    url: "https://vocadb.net/S/406824",
+    note:
+      "Read from the artist's full instrumental, taking what most repeats agree on. The whole piece is one loop played six times. The last bar changes on some passes.",
+    sections: [
+      ("Main loop", "E♭maj7:4 D7:4 Cm9:2 Dm7:2 G7:3 D7:1"),
+      ("Main loop, other ending", "E♭maj7:4 D7:4 Cm9:2 Dm7:2 G7:2 C7:2"),
     ]),
   Song(
     "罪悪感と矛盾な自我と共に", .nihoshika, .clear, .measured, tempo: 110,
@@ -32,6 +53,25 @@ let readNihoshikaSongs: [Song] = [
       ("Main loop", "Fm9:2 G7:2 Cm9:2 B♭m9:2 A♭maj7:2 G7:2 Cm9:2 G7(♭13):2"),
       ("Second loop", "Fm9:2 G7:2 Cm9:2 B♭m9:2 A♭maj7:2 G7:2 Cm9:3 B♭add9:1"),
       ("Third loop", "Cm7:2 F7:1 B♭7:1 Am7♭5:2 A♭maj7:2 G7:2 Cm7:2"),
+    ]),
+  Song(
+    "かくしごと", .nihoshika, .clear, .measured, tempo: 110,
+    url: "https://vocadb.net/S/502281",
+    note:
+      "Read from the artist's full instrumental, taking what most repeats agree on. The main loop comes round seven times. A few one-time passages are left out.",
+    sections: [
+      ("Main loop", "Fm9:2 G7(♯9♭13):2 Cm7:2 G7:2 Fm9:2 G7:2 Cm7:2 Gm7:2"),
+      ("Second loop", "A♭m6:2 B♭6:2 Cm7:4 Fm9:2 G:2 Cm7:2 G7:2"),
+      ("Last loop", "Gm7:2 Fm9:2 G7:2 Cm7:2"),
+    ]),
+  Song(
+    "なりたい不具合バスタイム", .nihoshika, .clear, .measured, tempo: 171,
+    url: "https://vocadb.net/S/537598",
+    note:
+      "Read from the artist's full instrumental, taking what most repeats agree on. The song starts in D♭ minor and drops a half step to C minor. The E♭m11 is the least certain chord.",
+    sections: [
+      ("First loop, in D♭ minor", "D♭m:4 Eadd9:1 F♯m9:1.5 A♭7:1.5 D♭m:2 B9sus4:3 F♯m9:1.5 A♭7:1.5"),
+      ("Second loop, in C minor", "Cm:2 E♭m11:3 Fm9:1.5 G7:1.5 Cm7:2.5 B♭9sus4:2.5 Fm9:1.5 G7:1.5"),
     ]),
   Song(
     "レイトネス", .nihoshika, .rough, .measured, tempo: 151,
@@ -76,40 +116,31 @@ let readNihoshikaSongs: [Song] = [
     "着包み", .nihoshika, .rough, .measured, tempo: 110,
     url: "https://vocadb.net/S/408078",
     note:
-      "Measured from the official instrumental's 30-second store preview; the loop is clear in its second half, but the B chords with F♯ in the bass could be read another way.",
+      "Read from the artist's full instrumental, taking what most repeats agree on. The bass is steady, but some B chords could be major or minor.",
     sections: [
-      ("Main loop", "F♯:2 B:2 F♯:2 Gmaj7:2 F♯:2 B/F♯:2 F♯:2 Em9:2"),
-      ("Second loop", "Em9:2 F♯7:2 Bm9:2 F♯7:2"),
+      ("Intro", "Bmaj9/F♯:4 Em9:2 F♯7:2"),
+      ("Main loop", "Gmaj7:2 F♯:2 Bm9:2 F♯:2"),
+      ("Bridge", "Em9:2 F♯7:2 Bm9:2 Am9:1 F♯7:1 Em9:2 F♯:2 Gmaj7:2 F♯:2"),
+      ("Last loop", "B:2 B/F♯:2 Em9:2 F♯:2 B/F♯:4 Gmaj7:2 F♯:2"),
     ]),
   Song(
     "不安", .nihoshika, .rough, .measured, tempo: 174,
     url: "https://vocadb.net/S/406178",
     note:
-      "Measured from the official instrumental's 30-second store preview; the bass stays near F♯ for long stretches, so some chord changes above it may be missed.",
+      "Read from the artist's full instrumental, taking what most repeats agree on. The B chord in the first loop shows no clear third.",
     sections: [
-      ("Main loop", "F♯7:2 Bm9:3 F♯7:1 Gmaj7:2 F♯7:6 Bm9:2"),
-      ("Second loop", "F♯7:2 Bm9:3 F♯7:1 Eadd9:4 F♯7:4 Bm9:2"),
-      ("Third loop", "Bm9:4 F♯7:2 Gmaj7:4 F♯7:4 Bm9:2"),
+      ("First loop", "B9sus4:2 F♯7:2 Gmaj7:3 F♯7:5 B9sus4:4"),
+      ("Second loop", "F♯7:4 Bm9:6 F♯7:2 Gmaj7:3 Em9:1"),
     ]),
   Song(
     "夜の自販機", .nihoshika, .rough, .measured, tempo: 174,
     url: "https://vocadb.net/S/377775",
     note:
-      "Measured from the official instrumental's 30-second store preview; the first two loops come round twice, the third is read from one pass.",
+      "Read from the artist's full instrumental, taking what most repeats agree on. Changes often land an eighth note early and are written on the beat. Only the sections that repeat are given.",
     sections: [
-      ("Main loop", "A6:2 F♯m9:1.5 E9sus4:0.5 Dmaj7:2 D♭7:2"),
-      ("Second loop", "E9sus4:2 D♭m7:2 Bm9:2 E6:2"),
-      ("Third loop", "E♭m7:2 A♭m7:1.5 D♭7:0.5 Bm9:2 E6:2"),
-    ]),
-  Song(
-    "猫になって現実逃避でもするか。", .nihoshika, .rough, .measured, tempo: 146,
-    url: "https://vocadb.net/S/455670",
-    note:
-      "Measured from the official instrumental's 30-second store preview; the same phrase comes twice with small changes; the chord on an A bass is the least certain.",
-    sections: [
-      ("Main loop", "Fm9:2 G7:2 Cm7:2 F7/A:2 A♭maj7:2 G7:2 Cm7:4"),
-      ("Second loop", "Fm9:2 G7:2 Cm9:2 A7:2 Fm7:2 G7:2 Cm7:4"),
-      ("Third loop", "Fm9:4 G7:4"),
+      ("First loop", "Bm9:2 Faug:2 A6:2 E9sus4:2 Dmaj7:2 D♭7:2 E9sus4:2 D♭m7:2"),
+      ("Second loop", "Bm9:2 E6:2 E♭m7:2 A♭m7:1 D♭7:1 Bm9:2 E9:2 F♯m7:2 D♭m7:2"),
+      ("Third loop", "Bm9:1 F7:1 Emaj9:2 E♭7:1 D♭9:3 Dmaj7:2 E9:2 F♯m:3 E9sus4:1"),
     ]),
   Song(
     "常日頃から", .nihoshika, .rough, .measured, tempo: 105,
@@ -140,10 +171,13 @@ let readNihoshikaSongs: [Song] = [
     "脆弱性", .nihoshika, .rough, .measured, tempo: 130,
     url: "https://vocadb.net/S/434242",
     note:
-      "Measured from the official instrumental's 30-second store preview; the program agreed with itself poorly, but the loop is almost identical on every repeat.",
+      "Read from the artist's full instrumental, taking what most repeats agree on. The bass is the same on every repeat. The F chords move between major and minor, so check those by ear.",
     sections: [
-      ("Main loop", "F7:2 Cm7:1 F7:1 D♭maj7:1.5 C7:1 F7:1.5"),
-      ("Second loop", "F9sus4:2 Cm7:1 F7:1 D♭maj7:1.5 C7:1 Fmaj9:1.5"),
+      ("Main loop", "F7:2 Cm7:1 F7:1 D♭maj7:1 C7:1.5 F7:1.5"),
+      (
+        "Second loop",
+        "F9sus4:2 Cm7:1 F7:1 D♭maj7:1 C7:1.5 C7/F:1.5 F:2 Cm6:1 F9sus4:1 D♭maj7:1 C7:1.5 F9sus4:1.5"
+      ),
     ]),
   Song(
     "怪段", .nihoshika, .rough, .measured, tempo: 120,
@@ -178,15 +212,6 @@ let readNihoshikaSongs: [Song] = [
       ),
     ]),
   Song(
-    "完璧主義", .nihoshika, .rough, .measured, tempo: 168,
-    url: "https://vocadb.net/S/406824",
-    note:
-      "Measured from the official instrumental's 30-second store preview; the loop repeats almost unchanged, with two different endings.",
-    sections: [
-      ("Main loop", "E♭maj7:4 D7:4 Cm9:2 Dm7:2 G7:3 D7:1"),
-      ("Second loop", "E♭maj7:4 D7:4 Cm9:2 Dm7:2 G7:2 C7:2"),
-    ]),
-  Song(
     "灰桜色", .nihoshika, .rough, .measured, tempo: 200,
     url: "https://vocadb.net/S/693741",
     note:
@@ -217,24 +242,6 @@ let readNihoshikaSongs: [Song] = [
         "F♯m9:2 Bm9:1.5 Dmaj7:1.5 D♭7:2 F♯m9:2 Bm9:1.5 Dmaj7:1.5 D♭7:2 F♯m9:2 Bm9:1.5 Dmaj7:1.5 D♭7:2 F♯m9:2 Bm9:1.5 Dmaj7:1.5 D♭7:2"
       ),
       ("Second loop", "Bm9:1 Dmaj7:2 D♭7:2.5 F♯m9:2.5"),
-    ]),
-  Song(
-    "かくしごと", .nihoshika, .rough, .measured, tempo: 110,
-    url: "https://vocadb.net/S/502281",
-    note:
-      "Measured from the official instrumental's 30-second store preview; the eight-beat loop repeats about five times, the second loop is read from one pass.",
-    sections: [
-      ("Main loop", "Fm9:2 G7:2 Cm7:2 Gm7:1 G7:1"),
-      ("Second loop", "Fm9:2 G7:2 Cm7:2 Fm9:2 A♭m6:2 B♭6:2 Cm7:4"),
-    ]),
-  Song(
-    "なりたい不具合バスタイム", .nihoshika, .rough, .measured, tempo: 171,
-    url: "https://vocadb.net/S/537598",
-    note:
-      "Measured from the official instrumental's 30-second store preview; the bass line is clear and both loops repeat.",
-    sections: [
-      ("Main loop", "Cm7:2 B♭6:2 Fm9:2 G7:2"),
-      ("Second loop", "Cm7:2 E♭m11:2.5 Fm9:1.5 G7:2"),
     ]),
   Song(
     "上手くいかない", .nihoshika, .rough, .measured, tempo: 140,
