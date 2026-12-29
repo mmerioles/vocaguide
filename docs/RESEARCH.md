@@ -69,10 +69,13 @@ The app plays each song's own notes from `songs.json` in its Application Support
 
 - Exact parts come from released MIDI and Synth V projects. The rest are read from stems, or from official instrumentals and 30-second previews.
 - にほしか's piapro instrumentals cover nine songs.
-- Voice, bass and other instruments are separated with [Demucs](https://github.com/adefossez/demucs). Sung notes are read with two sizes of [GAME](https://github.com/openvpi/GAME), and chords with [Basic Pitch](https://github.com/spotify/basic-pitch).
+- Voice, bass and other instruments are separated with [Demucs](https://github.com/adefossez/demucs). Chords are read with [Basic Pitch](https://github.com/spotify/basic-pitch). Sung notes in the にほしか songs, four 原口沙輔 songs and ten Jamie Paige songs are read with two sizes of [GAME](https://github.com/openvpi/GAME). The other 35 Jamie Paige stem songs were read earlier with a simpler pitch tracker.
 - On three にほしか songs with released MIDI, notes found by all four readings were right 92 to 98% of the time, three of four 65 to 82%, and two of four 39 to 52%.
 - A separate pitch tracker compared 2,418 melody notes in 26 songs with the separated or released voice: 97.5% had the same note name. This cannot catch errors made by the separation itself.
 - In every section of the 32 にほしか songs read from audio, the written harmony fits the recording better than the same notes in any other key. Chord notes outside the named chord were dropped, so a wrong name also gives wrong notes.
+- Rhythm was tested by moving each にほしか section's chord hits up to three steps and comparing with the recording. The written place won in 53 of 71 sections. Real MIDI won in 5 of 7, so a loss is a warning, not proof. Six more sections could not be tested because their recordings were no longer at hand. Seven songs say that their hits are less certain.
+- In six にほしか songs the vocal and instrumental previews come from different places. Four of them had been read from both together, and were read again from the vocal preview only.
+- The 44 Jamie Paige songs outside FLAVOR FOLEY only had checks of format and chord fit after they were read, not a second comparison with the recording.
 - Nobody checked these parts by ear.
 
 ## 原口沙輔 (Haraguchi Sasuke)

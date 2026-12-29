@@ -4,7 +4,7 @@ let readNihoshikaSongs: [Song] = [
     "アガリ症", .nihoshika, .clear, .measured, tempo: 104,
     url: "https://vocadb.net/S/631976",
     note:
-      "Worked out from the artist's own instrumental and a short official preview with the voice. The bass often moves a little before the chord. Watch the step down from F♯m through Fm to E.",
+      "Worked out from the artist's own instrumental and a short official preview with the voice. The bass often moves a little before the chord. Watch the step down from F♯m through Fm to E. The recording is crowded here, so the exact chord hits are less certain than the chords.",
     sections: [
       (
         "Main loop (intro, verse)",
@@ -47,7 +47,7 @@ let readNihoshikaSongs: [Song] = [
     "完璧主義", .nihoshika, .clear, .measured, tempo: 168,
     url: "https://vocadb.net/S/406824",
     note:
-      "Worked out from the artist's own instrumental and an official preview with the voice. The whole piece is one four-bar loop. Only the end of the loop changes: sometimes D7, sometimes C7.",
+      "Worked out from the artist's own instrumental and an official preview with the voice. The whole piece is one four-bar loop. Only the end of the loop changes: sometimes D7, sometimes C7. The recording is crowded here, so the exact chord hits are less certain than the chords.",
     sections: [
       (
         "Main loop, first time",
@@ -107,7 +107,7 @@ let readNihoshikaSongs: [Song] = [
     "レイトネス", .nihoshika, .rough, .measured, tempo: 151,
     url: "https://vocadb.net/S/683506",
     note:
-      "Worked out from the artist's own instrumental, which has no drums, and a short official preview with the voice. The bass reaches each new chord a little early, so listen to it leading the way. Bars are counted from the first bar line, which comes one beat after the file starts.",
+      "Worked out from the artist's own instrumental, which has no drums, and a short official preview with the voice. The bass reaches each new chord a little early, so listen to it leading the way. Bars are counted from the first bar line, which comes one beat after the file starts. The recording is crowded here, so the exact chord hits are less certain than the chords.",
     sections: [
       ("Main loop", "A♭maj7:2 G7:2 Cm7:2 Am7:2 A♭maj7:2 G7:2 Cm7:2 Am7:2"),
       ("Sung section", "A♭maj7:2 G7:2 Cm7:4 A♭maj7:2 G7:2 E♭m6/F♯:2 Fm7:2"),
@@ -145,7 +145,7 @@ let readNihoshikaSongs: [Song] = [
     "着包み", .nihoshika, .rough, .measured, tempo: 110,
     url: "https://vocadb.net/S/408078",
     note:
-      "Worked out from the artist's own instrumental and a short official preview with the voice. In the sung part the B chord turns major, which brightens the song.",
+      "Worked out from the artist's own instrumental and a short official preview with the voice. In the sung part the B chord turns major, which brightens the song. The recording is crowded here, so the exact chord hits are less certain than the chords.",
     sections: [
       (
         "Main loop",
@@ -160,7 +160,7 @@ let readNihoshikaSongs: [Song] = [
     "不安", .nihoshika, .rough, .measured, tempo: 174,
     url: "https://vocadb.net/S/406178",
     note:
-      "Worked out from the artist's own instrumental and a short official preview with the voice. The long B chord often leaves out its third, so it sounds neither major nor minor.",
+      "Worked out from the artist's own instrumental and a short official preview with the voice. The long B chord often leaves out its third, so it sounds neither major nor minor. The recording is crowded here, so the exact chord hits are less certain than the chords.",
     sections: [
       ("Main loop", "Gmaj7:4 F♯m7:4 B9sus4:6 F♯7(♭13):2 Gmaj7:4 F♯m7:4 B9sus4:6 F♯m7:2"),
       (
@@ -200,7 +200,7 @@ let readNihoshikaSongs: [Song] = [
     "最期で最後", .nihoshika, .rough, .measured, tempo: 138,
     url: "https://vocadb.net/S/462794",
     note:
-      "The chords, bass and tune are measured from the 30-second store previews, so a few notes may be off.",
+      "The chords, bass and tune are measured from the 30-second store previews, so a few notes may be off. The recording is crowded here, so the exact chord hits are less certain than the chords.",
     sections: [
       ("Main loop", "Gm9:3 Daug:1 Cm9:2 D7:2 Gm9:3 Daug:1 Cm9:2 D7:2"),
       ("Main loop, second time", "Gm9:3 Daug:1 Cm9:2 D7:2 Gm9:3 Daug:1 Cm9:2 D7:2"),
@@ -238,7 +238,7 @@ let readNihoshikaSongs: [Song] = [
     "怪段", .nihoshika, .rough, .measured, tempo: 120,
     url: "https://vocadb.net/S/647339",
     note:
-      "The chords, bass and tune are measured from the 30-second store previews, so a few notes may be off. The break has no singing.",
+      "The chords, bass and tune are measured from the 30-second store previews, so a few notes may be off. The break has no singing. The recording is crowded here, so the exact chord hits are less certain than the chords.",
     sections: [
       ("Verse", "Fm9:2 G7:2 Cm9:2 A9sus4:2 A♭maj9:2 G7(♭9):2 Cm7:2.5 B♭add9:1.5"),
       ("Verse, second half", "Fm9:2 G7:2 Cm9:1 Bm7:1 A9sus4:2 A♭maj9:2 G7(♭9):2 C9:4"),

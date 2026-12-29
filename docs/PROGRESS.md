@@ -11,6 +11,8 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 - Check chord notes independently of chord names. Songs read from full recordings only keep pitches that fit the chart. The chord hits that were added at chord changes without being heard are now removed.
 - Check alignment before comparing vocal and instrumental editions. Apple lists different durations for 罪悪感と矛盾な自我と共に, 現在心行形, 最近やな夢を見ます, 10,000, アンハッピーバースデイ, 最期で最後 and リリックコンプレックス.
 
+- Check the chord hits of the seven にほしか songs whose notes call them less certain: 着包み, アガリ症, 不安, 完璧主義, レイトネス, 怪談 and 最期で最後.
+
 - Read the にほしか melodies again from full songs with vocals. Most now cover only a 30-second preview.
 
 - Adjust lessons after the first few are tried in Live and Synthesizer V.
@@ -30,10 +32,10 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 - Research on the three artists: `docs/RESEARCH.md`.
 - App with 51 one-idea lessons in 4 decks, studied in daily sessions with spaced reviews: `make test` passes, `make lint` is clean, a session with a missed card was run in a test copy.
 - Study heatmap with streaks and planned reviews on Home, checked by screenshot with made-up data.
-- Piano roll with a row for every half step and a name on every note, checked by screenshot.
+- Piano roll with a row for every half step and a name on or beside every note. Busy sections scroll sideways and follow playback. The names were checked by screenshot.
 - Every finished lesson adds a piece to one growing track, with a soft chime that can be turned off.
 - Playback: one-shot, loop, switching and fast clicks checked with muted output.
 - 45 loops, each with an optional melody.
-- Real rhythm and bass for 107 of 108 songs and a real melody for 105, kept outside the repository: every song loads in a test, the three corrected MIDI songs are unchanged after installation, and the checks are in `docs/RESEARCH.md`. 囚囚がつかない and 常日頃から have no melody, and 幽艶 has chord names only. Not checked by ear.
+- Real rhythm and bass for 107 of 108 songs and a real melody for 105, kept outside the repository: every song loads in a test, the three corrected MIDI songs are unchanged after installation, and the checks are in `docs/RESEARCH.md`. 囚囚がつかない and 常日頃から have no melody, and 幽艶 has chord names only. 29 of 368 sections have no bass. Not checked by ear.
 - Chord catalog of 108 songs, section by section, on a Chords page with one tab per artist and one for general loops: a test checks each chord name against its notes, and a separate script compared the Exact songs with the released MIDI. Not checked by ear.
 - MIDI export: all 11 examples open in an independent reader.
