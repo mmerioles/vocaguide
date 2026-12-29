@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/Vocaguide.png" alt="Vocaguide" width="128" height="128"></p>
+
 <h1 align="center">vocaguide</h1>
 
 <p align="center">learn to make vocaloid songs, one small build at a time</p>
