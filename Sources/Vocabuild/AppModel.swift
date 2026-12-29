@@ -40,10 +40,36 @@ final class Player {
 
   private let engine = AVAudioEngine()
   private let node = AVAudioPlayerNode()
+  private let chimeNode = AVAudioPlayerNode()
   private var request = 0
 
   init() {
     engine.attach(node)
+    engine.attach(chimeNode)
+    chimeNode.volume = 0.3
+  }
+
+  /// Plays over silence only, so it never clashes with a loop.
+  func ring(_ chime: Example) {
+    guard playingID == nil else { return }
+    Task {
+      let samples = await Task.detached { render(chime) }.value
+      guard playingID == nil else { return }
+      do {
+        try startChime(samples)
+      } catch {
+        problem = "Sound could not start. \(error.localizedDescription)"
+      }
+    }
+  }
+
+  private func startChime(_ samples: [Float]) throws {
+    let buffer = try makeBuffer(samples)
+    engine.connect(chimeNode, to: engine.mainMixerNode, format: buffer.format)
+    if !engine.isRunning { try engine.start() }
+    chimeNode.stop()
+    chimeNode.scheduleBuffer(buffer, completionHandler: nil)
+    chimeNode.play()
   }
 
   func toggle(_ example: Example) {
@@ -81,15 +107,9 @@ final class Player {
     // A loop has to end exactly on the bar, so the fading tail is left out.
     let loopLength = Int(example.beats * 60 / example.tempo * 44_100)
     let audible = loops ? Array(samples.prefix(loopLength)) : samples
-    guard let format = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 1),
-      let buffer = AVAudioPCMBuffer(
-        pcmFormat: format, frameCapacity: AVAudioFrameCount(audible.count)),
-      let channel = buffer.floatChannelData?[0]
-    else { throw CocoaError(.featureUnsupported) }
-    buffer.frameLength = AVAudioFrameCount(audible.count)
-    for (index, sample) in audible.enumerated() { channel[index] = sample }
-
-    engine.connect(node, to: engine.mainMixerNode, format: format)
+    let buffer = try makeBuffer(audible)
+    chimeNode.stop()
+    engine.connect(node, to: engine.mainMixerNode, format: buffer.format)
     if !engine.isRunning { try engine.start() }
     node.scheduleBuffer(
       buffer, at: nil, options: loops ? .loops : [], completionCallbackType: .dataPlayedBack
@@ -100,5 +120,16 @@ final class Player {
     }
     node.play()
     startedAt = .now
+  }
+
+  private func makeBuffer(_ samples: [Float]) throws -> AVAudioPCMBuffer {
+    guard let format = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 1),
+      let buffer = AVAudioPCMBuffer(
+        pcmFormat: format, frameCapacity: AVAudioFrameCount(samples.count)),
+      let channel = buffer.floatChannelData?[0]
+    else { throw CocoaError(.featureUnsupported) }
+    buffer.frameLength = AVAudioFrameCount(samples.count)
+    for (index, sample) in samples.enumerated() { channel[index] = sample }
+    return buffer
   }
 }

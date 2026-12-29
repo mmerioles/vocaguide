@@ -5,7 +5,6 @@ struct TodayView: View {
   let open: (String) -> Void
   @Environment(ProgressStore.self) private var store
 
-  private var doneCount: Int { allLessons.filter(store.progress.isDone).count }
   private var favourite: Trait? {
     traits.filter { store.progress.traitRatings[$0.id, default: 0] >= 4 }
       .max {
@@ -24,11 +23,7 @@ struct TodayView: View {
           Text("The chords and loops are still here when you want them.")
         }
       }
-      Panel {
-        ProgressView(value: Double(doneCount), total: Double(allLessons.count)) {
-          Text("\(doneCount) of \(allLessons.count) lessons done")
-        }
-      }
+      TrackView()
       if let favourite, let target = lesson(favourite.lessonID) {
         Panel {
           Text("You love: \(favourite.title.lowercased())").font(.headline)
@@ -73,6 +68,8 @@ struct RoadmapView: View {
           HStack(alignment: .firstTextBaseline, spacing: 10) {
             Text("\(stage.id)").foregroundStyle(Theme.accent)
             Text(stage.title)
+            Spacer()
+            StageMeter(stage: stage)
           }
           .font(.title2.bold())
           Text(stage.outcome).foregroundStyle(Theme.quiet)
@@ -105,7 +102,23 @@ struct RoadmapView: View {
       .padding(.vertical, 11)
       .contentShape(Rectangle())
     }
-    .buttonStyle(.plain)
+    .buttonStyle(SoftPress())
+  }
+}
+
+private struct StageMeter: View {
+  let stage: Stage
+  @Environment(ProgressStore.self) private var store
+
+  var body: some View {
+    let done = stage.lessons.filter(store.progress.isDone).count
+    HStack(spacing: 4) {
+      ForEach(stage.lessons.indices, id: \.self) { index in
+        Capsule().fill(index < done ? Theme.accent : Theme.line).frame(width: 12, height: 4)
+      }
+    }
+    .accessibilityElement()
+    .accessibilityLabel("\(done) of \(stage.lessons.count) done")
   }
 }
 
@@ -273,6 +286,6 @@ struct ChordsView: View {
       }
       .contentShape(Rectangle())
     }
-    .buttonStyle(.plain)
+    .buttonStyle(SoftPress())
   }
 }

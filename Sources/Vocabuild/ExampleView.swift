@@ -94,6 +94,8 @@ struct ChordStrip: View {
 struct PianoRoll: View {
   let example: Example
   let startedAt: Date?
+  /// Notes still to be earned, drawn faintly.
+  var missing: [Note] = []
 
   var body: some View {
     TimelineView(.animation(paused: startedAt == nil)) { timeline in
@@ -125,16 +127,17 @@ struct PianoRoll: View {
 
   private func drawNotes(in context: GraphicsContext, size: CGSize) {
     // Rows show only pitches in use, so drums and melody both stay readable.
-    let rows = Array(Set(example.notes.map(\.pitch))).sorted(by: >)
+    let rows = Array(Set((example.notes + missing).map(\.pitch))).sorted(by: >)
     let height = min(14, (size.height - 12) / Double(rows.count))
     let top = (size.height - height * Double(rows.count)) / 2
-    for note in example.notes {
+    for (note, opacity) in missing.map({ ($0, 0.1) }) + example.notes.map({ ($0, 1.0) }) {
       guard let row = rows.firstIndex(of: note.pitch) else { continue }
       let box = CGRect(
         x: size.width * note.beat / example.beats + 1, y: top + height * Double(row) + 1,
         width: max(3, size.width * note.length / example.beats - 2), height: max(2, height - 2))
       context.fill(
-        Path(roundedRect: box, cornerRadius: 2), with: .color(Theme.color(for: note.part)))
+        Path(roundedRect: box, cornerRadius: 2),
+        with: .color(Theme.color(for: note.part).opacity(opacity)))
     }
   }
 }

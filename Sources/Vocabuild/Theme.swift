@@ -20,6 +20,21 @@ enum Theme {
   }
 }
 
+/// Lifts a little under the pointer and gives when pressed.
+struct SoftPress: ButtonStyle {
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @State private var isHovered = false
+
+  func makeBody(configuration: Configuration) -> some View {
+    configuration.label
+      .brightness(isHovered ? 0.035 : 0)
+      .scaleEffect(configuration.isPressed && !reduceMotion ? 0.98 : 1)
+      .animation(.snappy(duration: 0.18), value: configuration.isPressed)
+      .animation(.easeOut(duration: 0.15), value: isHovered)
+      .onHover { isHovered = $0 }
+  }
+}
+
 struct Panel<Content: View>: View {
   @ViewBuilder let content: Content
 
