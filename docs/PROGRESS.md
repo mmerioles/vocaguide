@@ -8,10 +8,13 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 
 ## Next
 
+- Preserve the preview flag and fractional positions if rebuilding songs.json. The private review/pass2/positions.py file records the mapping for 32 sections.
+- Six sections across 現在心行形, 8月3X日 and 7月6日 need original audio for another check. Only cached pitch detections remained for those section comparisons.
+
 - Check chord notes independently of chord names. Songs read from full recordings only keep pitches that fit the chart. The chord hits that were added at chord changes without being heard are now removed.
 - Check alignment before comparing vocal and instrumental editions. Apple lists different durations for 罪悪感と矛盾な自我と共に, 現在心行形, 最近やな夢を見ます, 10,000, アンハッピーバースデイ, 最期で最後 and リリックコンプレックス.
 
-- Check the chord hits of the seven にほしか songs whose notes call them less certain: 着包み, アガリ症, 不安, 完璧主義, レイトネス, 怪談 and 最期で最後.
+- Check the chord hits of the seven にほしか songs whose notes call them less certain: 着包み, アガリ症, 不安, 完璧主義, レイトネス, 怪段 and 最期で最後.
 
 - Read the にほしか melodies again from full songs with vocals. Most now cover only a 30-second preview.
 
@@ -24,6 +27,9 @@ Mark something done only with proof: a passing test, a clean build, a screenshot
 - Are Vocoder, Corpus and Drum Buss available in this copy of Live?
 
 ## Done
+
+- Reviewed 35 にほしか songs in docs/NIHOSHIKA.md, checked 34 YouTube references and read back all 15,164 notes in 88 exported sections. The three MIDI entries still match the checked data.
+- Corrected preview labels for 32 sections including four mid-bar starts. Verified the installed labels and unchanged music, 36 tests, lint and the release build.
 
 - Indexed 63 distinct YouTube uploads in docs/NIHOSHIKA.md and verified 31 catalog video references. Fixed the remaining イ存症 link against Apple track 1826222898. The regression test failed before the fix, then 33 tests and lint passed.
 
